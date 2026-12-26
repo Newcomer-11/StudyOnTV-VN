@@ -1,15 +1,15 @@
 {
-  "runtimeVersion": "1.4.24",
-  "runtimeCode": 32,
+  "runtimeVersion": "1.4.25",
+  "runtimeCode": 33,
   "minHostApi": 5,
   "maxHostApi": 6,
-  "notes": "修复不计时应用转入后台后继续免计时导致后续看电视不再计时的问题，补齐后台悬浮窗防劫持与同屏视频核验",
-  "publishedAt": "2026-12-26T12:59:40.920Z",
+  "notes": "优化远程控制响应速度，设备状态变更实时同步到家长端，显著降低远程连接流量消耗",
+  "publishedAt": "2026-12-26T15:18:46.105Z",
   "apk": {
-    "name": "StudyOnTV-Runtime-v1.4.24.apk",
-    "url": "https://raw.githubusercontent.com/chadyi/StudyOnTV/14e482a5898e64cb7ea73ed92223e684f5307ac5/StudyOnTV-Runtime-v1.4.24.apk",
-    "sha256": "6e14c303a36eb3658b95316a34edaa3ffbb2f956da15eebf29458b043f2f3796",
-    "size": 2222200,
+    "name": "StudyOnTV-Runtime-v1.4.25.apk",
+    "url": "https://raw.githubusercontent.com/chadyi/StudyOnTV/ca62a37980ac320e8f7f7184cc622090b77886f3/StudyOnTV-Runtime-v1.4.25.apk",
+    "sha256": "d3bf4adba2b791733d681e4bb3f15519b70df54dca7aaaa801f6c48b8dd3013e",
+    "size": 2224192,
     "pgyerUrl": "https://www.pgyer.com/studyontvruntime",
     "pgyerAppKey": "e15bb53f548ca68a5375c88b84933048"
   }
