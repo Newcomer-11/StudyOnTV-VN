@@ -1,15 +1,15 @@
 {
-  "runtimeVersion": "1.4.25",
-  "runtimeCode": 33,
+  "runtimeVersion": "1.4.27",
+  "runtimeCode": 35,
   "minHostApi": 5,
   "maxHostApi": 6,
-  "notes": "优化远程控制响应速度，设备状态变更实时同步到家长端，显著降低远程连接流量消耗",
-  "publishedAt": "2026-12-26T15:18:46.105Z",
+  "notes": "修复远程连接偶发命中旧节点缓存提示正在维护中的问题，并优化设备状态实时同步与远程流量消耗",
+  "publishedAt": "2026-12-26T15:31:16.526Z",
   "apk": {
-    "name": "StudyOnTV-Runtime-v1.4.25.apk",
-    "url": "https://raw.githubusercontent.com/chadyi/StudyOnTV/ca62a37980ac320e8f7f7184cc622090b77886f3/StudyOnTV-Runtime-v1.4.25.apk",
-    "sha256": "d3bf4adba2b791733d681e4bb3f15519b70df54dca7aaaa801f6c48b8dd3013e",
-    "size": 2224192,
+    "name": "StudyOnTV-Runtime-v1.4.27.apk",
+    "url": "https://raw.githubusercontent.com/chadyi/StudyOnTV/f73f10573f4063c499fe818ae184ff3377413790/StudyOnTV-Runtime-v1.4.27.apk",
+    "sha256": "d400fa9520a1dc9461db49697170ac0d96195aede752860f2e94436c90f23743",
+    "size": 2224801,
     "pgyerUrl": "https://www.pgyer.com/studyontvruntime",
     "pgyerAppKey": "e15bb53f548ca68a5375c88b84933048"
   }
