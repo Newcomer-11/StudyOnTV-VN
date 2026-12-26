@@ -4,6 +4,9 @@ import com.studyontv.host.HostBridge
 import org.json.JSONArray
 import org.json.JSONObject
 import java.security.SecureRandom
+import java.util.Collections
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import javax.crypto.Cipher
 import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.SecretKeySpec
@@ -18,7 +21,7 @@ object RelayEndpointConfig {
     const val AAD_PREFIX = "sotv-relay-endpoint"
     private const val KV_CACHE_KEY = "rt_relay_endpoint_cache_v1"
     private const val CACHE_TTL_MS = 15L * 60L * 1000L
-    private const val FORCE_COOLDOWN_MS = 60L * 1000L
+    private const val FORCE_COOLDOWN_MS = 15L * 1000L
 
     val CDN_URLS = listOf(
         "https://cdn.jsdelivr.net/gh/chadyi/StudyOnTV@main/data/channel-meta.json",
@@ -191,9 +194,16 @@ object RelayEndpointConfig {
         return parsed
     }
 
+    internal fun isOlderThan(candidate: ResolvedEndpoint, baseline: ResolvedEndpoint): Boolean {
+        val c = candidate.updatedAt.trim()
+        val b = baseline.updatedAt.trim()
+        if (c.isEmpty() || b.isEmpty()) return false
+        return c < b
+    }
+
     /**
-     * 经宿主受控 HTTP 通道拉取最新加密中继配置；EU 隐私版严格跳过。
-     * @return 当有效中继地址或维护态发生变化时返回 true。
+     * 经宿主受控 HTTP 通道并发拉取全部 CDN 镜像，按 updatedAt 取最新版本，避免单个边缘节点残留旧缓存导致回退到已下线服务器。
+     * EU 隐私版严格跳过。
      */
     fun refresh(
         bridge: HostBridge,
@@ -203,6 +213,7 @@ object RelayEndpointConfig {
     ): Boolean {
         if (bridge.env.localOnly) return false
         val keyBytes = decodeKey(keyRaw) ?: return false
+        if (urls.isEmpty()) return false
         val now = System.currentTimeMillis()
         val minInterval = if (force) FORCE_COOLDOWN_MS else CACHE_TTL_MS
         if (lastFetchedAt > 0L && now - lastFetchedAt < minInterval) return false
@@ -211,39 +222,66 @@ object RelayEndpointConfig {
             val freshNow = System.currentTimeMillis()
             if (lastFetchedAt > 0L && freshNow - lastFetchedAt < minInterval) return false
             lastFetchedAt = freshNow
+
+            val results = Collections.synchronizedList(ArrayList<Pair<ResolvedEndpoint, String>>())
+            val latch = CountDownLatch(urls.size)
             for (url in urls) {
-                val rawResp = try {
-                    val req = JSONObject()
-                        .put("method", "GET")
-                        .put("url", url)
-                        .put("timeoutMs", 5_000)
-                        .toString()
-                    bridge.httpRequest(req)
-                } catch (_: Exception) {
-                    ""
-                }
-                if (rawResp.isBlank()) continue
-                val respObj = try { JSONObject(rawResp) } catch (_: Exception) { continue }
-                if (!respObj.optBoolean("ok", false) || respObj.optInt("status", 0) !in 200..299) continue
-                val body = respObj.optString("body").trim()
-                val resolved = decryptEnvelope(body, keyBytes, source = url) ?: continue
-                val prev = cached
-                cached = resolved
-                bridge.kvSet(KV_CACHE_KEY, body, childScoped = false)
-                val changed = prev == null ||
-                    prev.relayUrl != resolved.relayUrl ||
-                    prev.maintenance != resolved.maintenance ||
-                    prev.maintenanceMessage != resolved.maintenanceMessage
-                if (changed) {
-                    bridge.log(
-                        "info",
-                        "RemoteRelay",
-                        "endpoint updated via $url maintenance=${resolved.maintenance} hasUrl=${resolved.relayUrl.isNotEmpty()}"
-                    )
-                }
-                return changed
+                Thread({
+                    try {
+                        val rawResp = try {
+                            val req = JSONObject()
+                                .put("method", "GET")
+                                .put("url", url)
+                                .put("timeoutMs", 4_500)
+                                .toString()
+                            bridge.httpRequest(req)
+                        } catch (_: Exception) {
+                            ""
+                        }
+                        if (rawResp.isNotBlank()) {
+                            val respObj = try { JSONObject(rawResp) } catch (_: Exception) { null }
+                            if (respObj != null && respObj.optBoolean("ok", false) && respObj.optInt("status", 0) in 200..299) {
+                                val body = respObj.optString("body").trim()
+                                val resolved = decryptEnvelope(body, keyBytes, source = url)
+                                if (resolved != null) results.add(resolved to body)
+                            }
+                        }
+                    } finally {
+                        latch.countDown()
+                    }
+                }, "sotv-ep-fetch").apply { isDaemon = true }.start()
             }
-            return false
+            try { latch.await(5_000L, TimeUnit.MILLISECONDS) } catch (_: InterruptedException) { }
+
+            val snapshot = synchronized(results) { ArrayList(results) }
+            if (snapshot.isEmpty()) return false
+            var bestPair = snapshot[0]
+            for (i in 1 until snapshot.size) {
+                val cand = snapshot[i]
+                if (isOlderThan(bestPair.first, cand.first)) {
+                    bestPair = cand
+                }
+            }
+            val resolved = bestPair.first
+            val body = bestPair.second
+            val prev = cached
+            if (prev != null && isOlderThan(resolved, prev)) {
+                return false
+            }
+            cached = resolved
+            bridge.kvSet(KV_CACHE_KEY, body, childScoped = false)
+            val changed = prev == null ||
+                prev.relayUrl != resolved.relayUrl ||
+                prev.maintenance != resolved.maintenance ||
+                prev.maintenanceMessage != resolved.maintenanceMessage
+            if (changed) {
+                bridge.log(
+                    "info",
+                    "RemoteRelay",
+                    "endpoint updated via ${resolved.source} updatedAt=${resolved.updatedAt} maintenance=${resolved.maintenance}"
+                )
+            }
+            return changed
         }
     }
 

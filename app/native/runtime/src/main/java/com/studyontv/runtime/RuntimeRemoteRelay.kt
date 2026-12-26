@@ -76,6 +76,7 @@ object RuntimeRemoteRelay {
     @Volatile private var lastActivityAt: Long = 0L
     @Volatile private var onlineParents: Int = 0
     @Volatile private var cachedUiHash: String? = null
+    @Volatile private var useBuiltInFallback: Boolean = false
 
     private val generation = AtomicLong(0L)
     private val lastEventPushAt = AtomicLong(0L)
@@ -368,7 +369,12 @@ object RuntimeRemoteRelay {
         }
         if (resetBackoff) backoffSec.set(2)
 
-        val relayUrl = target.relayUrl
+        val builtIn = RemoteRelayCrypto.DEFAULT_RELAY_URL
+        val relayUrl = if (target.usingOfficial && useBuiltInFallback && builtIn.isNotEmpty() && builtIn != target.relayUrl) {
+            builtIn
+        } else {
+            target.relayUrl
+        }
         val ecdh = RemoteRelayCrypto.EphemeralEcdh()
         val wsReady = java.util.concurrent.CountDownLatch(1)
         val listener = object : HostWebSocketListener {
@@ -546,6 +552,9 @@ object RuntimeRemoteRelay {
         if (currentBridge != null && !currentBridge.env.localOnly && !workerPool.isShutdown &&
             RelayEndpointConfig.isOfficialUrl(config.relayUrl, config.customUrl)
         ) {
+            if (connectedAt == 0L && RemoteRelayCrypto.DEFAULT_RELAY_URL.isNotEmpty()) {
+                useBuiltInFallback = !useBuiltInFallback
+            }
             workerPool.execute {
                 if (RelayEndpointConfig.refresh(currentBridge, force = true)) {
                     onEndpointRefreshed(currentBridge)

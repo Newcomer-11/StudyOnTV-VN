@@ -4,6 +4,9 @@ import com.studyontv.parent.host.ParentHostBridge
 import org.json.JSONArray
 import org.json.JSONObject
 import java.security.SecureRandom
+import java.util.Collections
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import javax.crypto.Cipher
 import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.SecretKeySpec
@@ -18,7 +21,7 @@ object ParentRelayEndpoint {
     const val AAD_PREFIX = "sotv-relay-endpoint"
     private const val KV_CACHE_KEY = "rt_parent_relay_endpoint_cache_v1"
     private const val CACHE_TTL_MS = 15L * 60L * 1000L
-    private const val FORCE_COOLDOWN_MS = 60L * 1000L
+    private const val FORCE_COOLDOWN_MS = 15L * 1000L
 
     val CDN_URLS = listOf(
         "https://cdn.jsdelivr.net/gh/chadyi/StudyOnTV@main/data/channel-meta.json",
@@ -193,6 +196,24 @@ object ParentRelayEndpoint {
         return parsed
     }
 
+    internal fun isOlderThan(candidate: ResolvedEndpoint, baseline: ResolvedEndpoint): Boolean {
+        val c = candidate.updatedAt.trim()
+        val b = baseline.updatedAt.trim()
+        if (c.isEmpty() || b.isEmpty()) return false
+        return c < b
+    }
+
+    /** 当缓存的旧 CDN 地址不可达而内置默认地址实测连通时，立即切回内置可用地址避免卡死维护态。 */
+    fun promoteWorkingRelayUrl(workingUrl: String) {
+        val norm = ParentRemoteCrypto.normalizeRelayUrl(workingUrl, defaultRelayUrl = "") ?: return
+        val prev = cached
+        cached = if (prev != null) {
+            prev.copy(relayUrl = norm, maintenance = false, source = "builtin_fallback")
+        } else {
+            ResolvedEndpoint(relayUrl = norm, maintenance = false, source = "builtin_fallback")
+        }
+    }
+
     fun refresh(
         bridge: ParentHostBridge,
         force: Boolean = false,
@@ -201,6 +222,7 @@ object ParentRelayEndpoint {
     ): Boolean {
         if (bridge.env.localOnly) return false
         val keyBytes = decodeKey(keyRaw) ?: return false
+        if (urls.isEmpty()) return false
         val now = System.currentTimeMillis()
         val minInterval = if (force) FORCE_COOLDOWN_MS else CACHE_TTL_MS
         if (lastFetchedAt > 0L && now - lastFetchedAt < minInterval) return false
@@ -209,39 +231,67 @@ object ParentRelayEndpoint {
             val freshNow = System.currentTimeMillis()
             if (lastFetchedAt > 0L && freshNow - lastFetchedAt < minInterval) return false
             lastFetchedAt = freshNow
+
+            // 并发查询全部 CDN 镜像，按 updatedAt 取最新版本，防止单个边缘节点残留旧缓存把客户端回滚到已下线服务器
+            val results = Collections.synchronizedList(ArrayList<Pair<ResolvedEndpoint, String>>())
+            val latch = CountDownLatch(urls.size)
             for (url in urls) {
-                val rawResp = try {
-                    val req = JSONObject()
-                        .put("method", "GET")
-                        .put("url", url)
-                        .put("timeoutMs", 5_000)
-                        .toString()
-                    bridge.httpRequest(req)
-                } catch (_: Exception) {
-                    ""
-                }
-                if (rawResp.isBlank()) continue
-                val respObj = try { JSONObject(rawResp) } catch (_: Exception) { continue }
-                if (!respObj.optBoolean("ok", false) || respObj.optInt("status", 0) !in 200..299) continue
-                val body = respObj.optString("body").trim()
-                val resolved = decryptEnvelope(body, keyBytes, source = url) ?: continue
-                val prev = cached
-                cached = resolved
-                bridge.kvSet(KV_CACHE_KEY, body)
-                val changed = prev == null ||
-                    prev.relayUrl != resolved.relayUrl ||
-                    prev.maintenance != resolved.maintenance ||
-                    prev.maintenanceMessage != resolved.maintenanceMessage
-                if (changed) {
-                    bridge.log(
-                        "info",
-                        "ParentRelay",
-                        "endpoint updated via $url maintenance=${resolved.maintenance} hasUrl=${resolved.relayUrl.isNotEmpty()}"
-                    )
-                }
-                return changed
+                Thread({
+                    try {
+                        val rawResp = try {
+                            val req = JSONObject()
+                                .put("method", "GET")
+                                .put("url", url)
+                                .put("timeoutMs", 4_500)
+                                .toString()
+                            bridge.httpRequest(req)
+                        } catch (_: Exception) {
+                            ""
+                        }
+                        if (rawResp.isNotBlank()) {
+                            val respObj = try { JSONObject(rawResp) } catch (_: Exception) { null }
+                            if (respObj != null && respObj.optBoolean("ok", false) && respObj.optInt("status", 0) in 200..299) {
+                                val body = respObj.optString("body").trim()
+                                val resolved = decryptEnvelope(body, keyBytes, source = url)
+                                if (resolved != null) results.add(resolved to body)
+                            }
+                        }
+                    } finally {
+                        latch.countDown()
+                    }
+                }, "sotv-par-ep-fetch").apply { isDaemon = true }.start()
             }
-            return false
+            try { latch.await(5_000L, TimeUnit.MILLISECONDS) } catch (_: InterruptedException) { }
+
+            val snapshot = synchronized(results) { ArrayList(results) }
+            if (snapshot.isEmpty()) return false
+            var bestPair = snapshot[0]
+            for (i in 1 until snapshot.size) {
+                val cand = snapshot[i]
+                if (isOlderThan(bestPair.first, cand.first)) {
+                    bestPair = cand
+                }
+            }
+            val resolved = bestPair.first
+            val body = bestPair.second
+            val prev = cached
+            if (prev != null && isOlderThan(resolved, prev)) {
+                return false
+            }
+            cached = resolved
+            bridge.kvSet(KV_CACHE_KEY, body)
+            val changed = prev == null ||
+                prev.relayUrl != resolved.relayUrl ||
+                prev.maintenance != resolved.maintenance ||
+                prev.maintenanceMessage != resolved.maintenanceMessage
+            if (changed) {
+                bridge.log(
+                    "info",
+                    "ParentRelay",
+                    "endpoint updated via ${resolved.source} updatedAt=${resolved.updatedAt} maintenance=${resolved.maintenance}"
+                )
+            }
+            return changed
         }
     }
 
