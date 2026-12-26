@@ -203,17 +203,6 @@ object ParentRelayEndpoint {
         return c < b
     }
 
-    /** 当缓存的旧 CDN 地址不可达而内置默认地址实测连通时，立即切回内置可用地址避免卡死维护态。 */
-    fun promoteWorkingRelayUrl(workingUrl: String) {
-        val norm = ParentRemoteCrypto.normalizeRelayUrl(workingUrl, defaultRelayUrl = "") ?: return
-        val prev = cached
-        cached = if (prev != null) {
-            prev.copy(relayUrl = norm, maintenance = false, source = "builtin_fallback")
-        } else {
-            ResolvedEndpoint(relayUrl = norm, maintenance = false, source = "builtin_fallback")
-        }
-    }
-
     fun refresh(
         bridge: ParentHostBridge,
         force: Boolean = false,

@@ -303,14 +303,6 @@ object ParentRemoteTunnel {
             if (updated.relayUrl.isNotEmpty() && triedUrls.add(updated.relayUrl)) {
                 latest = probeWithUrl(bridge, parsed, updated.relayUrl, timeoutMs, existing, context, internetProbe)
             }
-            val builtIn = ParentRemoteCrypto.DEFAULT_RELAY_URL
-            if (!latest.ok && updated.usingOfficial && builtIn.isNotEmpty() && triedUrls.add(builtIn)) {
-                val fallbackRes = probeWithUrl(bridge, parsed, builtIn, timeoutMs, existing, context, internetProbe)
-                if (fallbackRes.ok) {
-                    ParentRelayEndpoint.promoteWorkingRelayUrl(builtIn)
-                    return fallbackRes
-                }
-            }
         }
         return latest
     }
@@ -514,14 +506,6 @@ object ParentRemoteTunnel {
             if (updated.relayUrl.isNotEmpty() && triedUrls.add(updated.relayUrl)) {
                 latest = invokeSingleApiWithUrl(bridge, parsed, updated.relayUrl, method, path, bodyJson, timeoutMs, existing, context, internetProbe)
             }
-            val builtIn = ParentRemoteCrypto.DEFAULT_RELAY_URL
-            if (!latest.ok && latest.status == 0 && updated.usingOfficial && builtIn.isNotEmpty() && triedUrls.add(builtIn)) {
-                val fallbackRes = invokeSingleApiWithUrl(bridge, parsed, builtIn, method, path, bodyJson, timeoutMs, existing, context, internetProbe)
-                if (fallbackRes.ok) {
-                    ParentRelayEndpoint.promoteWorkingRelayUrl(builtIn)
-                    return fallbackRes
-                }
-            }
         }
         return latest
     }
@@ -702,7 +686,6 @@ object ParentRemoteTunnel {
         private val everConnected = AtomicBoolean(previouslyConnected)
         private val relayReached = AtomicBoolean(false)
         private val maintenanceMode = AtomicBoolean(false)
-        private val useBuiltInFallback = AtomicBoolean(false)
         private val peerOnline = AtomicBoolean(false)
         private val onlineLatchRef = AtomicReference(CountDownLatch(1))
         private val pending = ConcurrentHashMap<String, PendingCall>()
@@ -757,12 +740,6 @@ object ParentRemoteTunnel {
                 scheduleReconnect(delaySec = 15L)
                 return
             }
-            val builtIn = ParentRemoteCrypto.DEFAULT_RELAY_URL
-            val dialUrl = if (target.usingOfficial && useBuiltInFallback.get() && builtIn.isNotEmpty() && builtIn != target.relayUrl) {
-                builtIn
-            } else {
-                target.relayUrl
-            }
             if (!maintenanceMode.get()) onStatusChange("connecting")
             relayReached.set(false)
             peerOnline.set(false)
@@ -770,7 +747,7 @@ object ParentRemoteTunnel {
             onlineLatchRef.set(CountDownLatch(1))
             val ecdh = ParentRemoteCrypto.EphemeralEcdh()
             val wsReady = CountDownLatch(1)
-            val created = bridge.openWebSocket(dialUrl, "{}", object : ParentHostWebSocketListener {
+            val created = bridge.openWebSocket(target.relayUrl, "{}", object : ParentHostWebSocketListener {
                 override fun onOpen() {
                     try { wsReady.await(2, TimeUnit.SECONDS) } catch (_: InterruptedException) { return }
                     if (closed.get()) return
@@ -830,9 +807,6 @@ object ParentRemoteTunnel {
             }
             for (call in pending.values) call.latch.countDown()
             if (ParentRelayEndpoint.usesOfficialRelay(rawPairCode, parsed.relayUrl)) {
-                if (!relayReached.get() && ParentRemoteCrypto.DEFAULT_RELAY_URL.isNotEmpty()) {
-                    useBuiltInFallback.set(!useBuiltInFallback.get())
-                }
                 ParentRelayEndpoint.refreshAsync(bridge, force = true)
             }
             scheduleReconnect()
