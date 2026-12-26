@@ -101,10 +101,12 @@ class RuntimeEntryImpl : RuntimeModule {
             "screen_changed" -> {
                 val awake = try { JSONObject(payloadJson).optBoolean("awake", true) } catch (_: Exception) { true }
                 RuntimeAppDailyLimits.onScreenChanged(awake)
+                RuntimeRemoteRelay.notifyStateChanged("screen")
             }
             "day_changed" -> {
                 val dayStart = try { JSONObject(payloadJson).optLong("dayStart", 0L) } catch (_: Exception) { 0L }
                 RuntimeAppDailyLimits.onDayChanged(bridge, dayStart)
+                RuntimeRemoteRelay.notifyStateChanged("day")
             }
         }
     }

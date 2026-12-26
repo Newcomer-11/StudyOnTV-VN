@@ -981,6 +981,11 @@ object ParentHomeRuntimeView {
                 openRemoteDevice(rem)
             })
             card.addView(hairline(insetStartDp = 20))
+            card.addView(buildSheetRow("恢复按规则管控", "") {
+                sheet.dismiss()
+                ParentQuickActions.runCancelOverride(activity, bridge, ParentQuickActions.QuickTarget.Remote(rem))
+            })
+            card.addView(hairline(insetStartDp = 20))
             card.addView(buildSheetRow("移除远程配对", "") {
                 sheet.dismiss()
                 remoteDevices = ParentRemoteTunnel.removeByRoomOrId(bridge, rem.roomId)
@@ -1014,8 +1019,7 @@ object ParentHomeRuntimeView {
             isMaintenance: Boolean = false
         ): View {
             val rowRoot = LinearLayout(activity).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
+                orientation = LinearLayout.VERTICAL
                 setPadding(dp(16), dp(14), dp(14), dp(14))
                 background = roundedBg(Color.TRANSPARENT, radiusDp = 12, clickable = true)
                 isClickable = true
@@ -1026,7 +1030,12 @@ object ParentHomeRuntimeView {
                     true
                 }
             }
-            rowRoot.addView(View(activity).apply {
+            val mainLine = LinearLayout(activity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT)
+            }
+            mainLine.addView(View(activity).apply {
                 background = circleDrawable(
                     when {
                         isOnline -> p.green
@@ -1089,13 +1098,19 @@ object ParentHomeRuntimeView {
                 )
                 setPadding(0, dp(3), 0, 0)
             })
-            rowRoot.addView(infoCol)
-            rowRoot.addView(TextView(activity).apply {
+            mainLine.addView(infoCol)
+            mainLine.addView(TextView(activity).apply {
                 text = "›"
                 textSize = 19f
                 setTextColor(p.textMuted)
                 setPadding(dp(8), 0, dp(2), 0)
             })
+            rowRoot.addView(mainLine)
+            if (isOnline) {
+                rowRoot.addView(
+                    ParentQuickActions.buildStrip(activity, bridge, p, ParentQuickActions.QuickTarget.Remote(rem))
+                )
+            }
             return rowRoot
         }
 
@@ -1254,6 +1269,17 @@ object ParentHomeRuntimeView {
             })
             rowRoot.addView(mainLine)
 
+            if (isOnline) {
+                val quickTarget = if (isLanOnline) {
+                    ParentQuickActions.QuickTarget.Lan(dev)
+                } else {
+                    remotePair?.let { ParentQuickActions.QuickTarget.Remote(it) }
+                }
+                if (quickTarget != null) {
+                    rowRoot.addView(ParentQuickActions.buildStrip(activity, bridge, p, quickTarget))
+                }
+            }
+
             if (canUpgrade && state != null && state.message.isNotEmpty()) {
                 val statusRow = LinearLayout(activity).apply {
                     orientation = LinearLayout.VERTICAL
@@ -1366,6 +1392,7 @@ object ParentHomeRuntimeView {
                     sheet.dismiss()
                     Toast.makeText(activity, "检查中…", Toast.LENGTH_SHORT).show()
                     triggerHostRuntimeForceCheck()
+                    ParentAdminUiStore.syncAsync(activity, bridge, force = true)
                     checkUpdatesQuietly(forceUserFeedback = true)
                 })
             }

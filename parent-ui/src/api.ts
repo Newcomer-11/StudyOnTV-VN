@@ -1,4 +1,5 @@
 import { exportFile, type ExportFileResult } from './lib/file-export';
+import { isRemoteRelayMode, pollInterval } from './lib/remote-poll';
 import {
   SESSION_STORAGE_KEY,
   forgetHostSession,
@@ -6,7 +7,7 @@ import {
   saveHostSession,
 } from './session-storage';
 
-export { SESSION_STORAGE_KEY };
+export { SESSION_STORAGE_KEY, isRemoteRelayMode, pollInterval };
 
 let previewMode = false;
 export function enablePreview() {
@@ -94,6 +95,7 @@ const BULK_IO_TIMEOUT = 60000;
 const AI_GENERATE_TIMEOUT = 195000;
 const WEBHOOK_TEST_TIMEOUT = 30000;
 const LAN_TIMEOUT = 10000;
+const REMOTE_TIMEOUT = 15000;
 
 export function isAiPath(path: string) {
   return path.startsWith('/api/grading/') || path === '/api/questions/generate';
@@ -104,7 +106,7 @@ export function defaultTimeout(path: string, method = 'GET') {
   if (path === '/api/daily-report/test') return WEBHOOK_TEST_TIMEOUT;
   if (path.startsWith('/api/grading/') || path.startsWith('/api/backup')) return AI_GRADING_TIMEOUT;
   if (path === '/api/peers/sync' || (path === '/api/questions' && method.toUpperCase() === 'POST')) return BULK_IO_TIMEOUT;
-  return LAN_TIMEOUT;
+  return isRemoteRelayMode() ? REMOTE_TIMEOUT : LAN_TIMEOUT;
 }
 
 export async function api(

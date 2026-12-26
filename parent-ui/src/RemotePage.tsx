@@ -2,7 +2,7 @@ import { t } from '@/i18n';
 import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { api } from './api';
+import { api, pollInterval } from './api';
 import RemoteActionDialog, { type CustomRemoteAction } from './components/remote/RemoteActionDialog';
 import ReminderDialog from './components/remote/ReminderDialog';
 import DictationDialog from './components/remote/DictationDialog';
@@ -52,13 +52,13 @@ export default function RemotePage({
   const reviews = useQuery({
     queryKey: ['reviews', sessionId],
     queryFn: () => api('/api/reviews'),
-    refetchInterval: 15000,
+    refetchInterval: pollInterval(15000, 60000),
   });
   const liveDeviceQuery = useQuery({
     queryKey: ['device', sessionId],
     queryFn: () => api('/api/device'),
     initialData: device,
-    refetchInterval: 5000,
+    refetchInterval: pollInterval(5000, 30000),
   });
   const liveDevice = liveDeviceQuery.data ?? device;
   const pendingCount = reviews.data?.items?.length || 0;
@@ -139,7 +139,7 @@ export default function RemotePage({
   const dictationQuery = useQuery({
     queryKey: ['dictation', sessionId],
     queryFn: () => api('/api/runtime-ext/parent/dictation'),
-    refetchInterval: dictationOpen ? false : 15000,
+    refetchInterval: dictationOpen ? false : pollInterval(15000, 60000),
     retry: false,
   });
   const dictationActive = !!dictationQuery.data?.state && dictationQuery.data.state !== 'idle';

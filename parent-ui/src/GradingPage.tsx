@@ -13,7 +13,7 @@ import {
   EmptyTitle,
 } from '@/components/ui/empty';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { api } from './api';
+import { api, pollInterval } from './api';
 import GradedReviewItem from './components/grading/GradedReviewItem';
 import PendingReviewCard from './components/grading/PendingReviewCard';
 import { NumberPicker } from '@/components/ui/number-picker';
@@ -24,13 +24,13 @@ export default function GradingPage({ sessionId }: { sessionId: number }) {
   const pending = useQuery({
     queryKey: ['reviews', sessionId],
     queryFn: () => api('/api/reviews'),
-    refetchInterval: 5000,
+    refetchInterval: pollInterval(5000, 20000),
   });
   // 批改完的作答从待批列表消失了，家长要能回看分数和批改意见；列表用 summary 模式，手写图按需再取
   const graded = useQuery({
     queryKey: ['reviews-graded', sessionId],
     queryFn: () => api('/api/reviews?state=all&view=summary'),
-    refetchInterval: 15000,
+    refetchInterval: pollInterval(15000, 60000),
   });
   const gradedItems: any[] = (graded.data?.items || []).filter(
     (review: any) => review.state === 'graded',

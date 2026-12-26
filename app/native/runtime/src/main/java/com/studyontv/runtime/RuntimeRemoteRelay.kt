@@ -27,6 +27,8 @@ object RuntimeRemoteRelay {
     private const val HEARTBEAT_SEC = 30L
     private const val STALE_MS = 95_000L
     private const val PENDING_REQ_TTL_MS = 45_000L
+    private const val PARENT_SID_TTL_MS = 20L * 60L * 1000L
+    private const val EVENT_COALESCE_MS = 1_500L
     private const val INTERNET_CHECK_TTL_MS = 20_000L
     private val INTERNET_PROBE_URLS = listOf(
         "https://connect.rom.miui.com/generate_204",
@@ -73,10 +75,13 @@ object RuntimeRemoteRelay {
     @Volatile private var connectedAt: Long = 0L
     @Volatile private var lastActivityAt: Long = 0L
     @Volatile private var onlineParents: Int = 0
+    @Volatile private var cachedUiHash: String? = null
 
     private val generation = AtomicLong(0L)
+    private val lastEventPushAt = AtomicLong(0L)
     private val backoffSec = AtomicInteger(2)
     private val pendingUploads = ConcurrentHashMap<String, PendingUpload>()
+    private val activeParentSids = ConcurrentHashMap<String, Long>()
 
     private var scheduler: ScheduledExecutorService? = null
     private var workerPool = Executors.newCachedThreadPool { r ->
@@ -320,6 +325,7 @@ object RuntimeRemoteRelay {
         connectedAt = 0L
         onlineParents = 0
         pendingUploads.clear()
+        activeParentSids.clear()
         try { old?.close(1000, "stop") } catch (_: Exception) { }
     }
 
@@ -339,6 +345,7 @@ object RuntimeRemoteRelay {
         activeLinkKey = null
         connectedAt = 0L
         onlineParents = 0
+        activeParentSids.clear()
         if (target.maintenanceMessage != null || target.relayUrl.isEmpty()) {
             state = "error"
             lastError = target.maintenanceMessage ?: MAINTENANCE_MESSAGE
@@ -506,6 +513,7 @@ object RuntimeRemoteRelay {
             activeWs = null
             connectedAt = 0L
             onlineParents = 0
+            activeParentSids.clear()
             val hostBridge = bridge
             if (!config.enabled || hostBridge == null || hostBridge.env.localOnly) {
                 state = "disabled"
@@ -607,6 +615,7 @@ object RuntimeRemoteRelay {
             "peer" -> {
                 val online = env.optBoolean("online", false)
                 onlineParents = (onlineParents + if (online) 1 else -1).coerceAtLeast(0)
+                if (onlineParents == 0) activeParentSids.clear()
             }
             "err" -> {
                 val code = env.optString("code", "relay_error")
@@ -617,6 +626,7 @@ object RuntimeRemoteRelay {
                 val sid = env.optString("sid").trim()
                 val cipher = env.optString("d")
                 if (sid.isEmpty() || cipher.isEmpty()) return
+                activeParentSids[sid] = System.currentTimeMillis()
                 val plain = RemoteRelayCrypto.decrypt(linkKey, keys.roomId, "s2c", cipher) ?: return
                 val inner = try { JSONObject(String(plain, Charsets.UTF_8)) } catch (_: Exception) { return }
                 workerPool.execute { dispatchInnerMessage(gen, keys, sid, inner) }
@@ -645,10 +655,12 @@ object RuntimeRemoteRelay {
                     .put("deviceId", hello.optString("id").ifBlank { hello.optString("deviceId") })
                     .put("name", hello.optString("name").ifBlank { hello.optString("deviceName") })
                     .put("version", hello.optString("version").ifBlank { hostBridge.env.versionName })
+                    .put("runtimeVersion", BuildConfig.RUNTIME_VERSION)
                     .put("isTv", hello.optBoolean("isTv", hostBridge.isTv()))
                     .put("questions", hello.optInt("questions", 0))
-                    .toString()
-                sendEncrypted(gen, keys, sid, pong.toByteArray(Charsets.UTF_8))
+                val uiHash = resolveLocalUiHash(hostBridge)
+                if (uiHash.isNotEmpty()) pong.put("uiHash", uiHash)
+                sendEncrypted(gen, keys, sid, pong.toString().toByteArray(Charsets.UTF_8))
             }
             "req" -> handleHttpTunnelRequest(gen, keys, sid, reqId, inner, hostBridge)
         }
@@ -716,6 +728,73 @@ object RuntimeRemoteRelay {
 
         val (status, respCt, respBytes) = executeLocalHttp(hostBridge, method, path, contentType, rawBody)
         sendChunkedResponse(gen, keys, sid, reqId, status, respCt, respBytes)
+        if (status in 200..299 && (method == "POST" || method == "PUT" || method == "DELETE") &&
+            path.startsWith("/api/") && activeParentSids.size > 1
+        ) {
+            notifyStateChanged("api", excludeSid = sid)
+        }
+    }
+
+    /** 是否有在线家长端正在连接远程面板，无连接时门禁 tick 零开销跳过事件推送。 */
+    fun hasActiveParents(): Boolean =
+        onlineParents > 0 && activeParentSids.isNotEmpty() && activeWs != null && activeLinkKey != null
+
+    /** 向当前已连接的远程家长端推送轻量状态变更事件（约 80 字节，1.5s 合并限频），让前端降频轮询下仍秒级同步。 */
+    fun notifyStateChanged(reason: String, excludeSid: String = "") {
+        if (!hasActiveParents()) return
+        val now = System.currentTimeMillis()
+        // Android 5/6 (API 21-23) 禁止 java.util.function，使用 CAS 循环实现合并限频
+        while (true) {
+            val prev = lastEventPushAt.get()
+            if (now - prev < EVENT_COALESCE_MS) return
+            if (lastEventPushAt.compareAndSet(prev, now)) break
+        }
+        val gen = generation.get()
+        val keys = derived ?: return
+        val targets = ArrayList<String>()
+        val it = activeParentSids.entries.iterator()
+        while (it.hasNext()) {
+            val entry = it.next()
+            if (now - entry.value > PARENT_SID_TTL_MS) {
+                it.remove()
+            } else if (entry.key != excludeSid) {
+                targets.add(entry.key)
+            }
+        }
+        if (targets.isEmpty() || workerPool.isShutdown) return
+        val payload = JSONObject()
+            .put("k", "evt")
+            .put("type", "state_changed")
+            .put("reason", reason)
+            .put("ts", now)
+            .toString()
+            .toByteArray(Charsets.UTF_8)
+        workerPool.execute {
+            for (targetSid in targets) {
+                sendEncrypted(gen, keys, targetSid, payload)
+            }
+        }
+    }
+
+    private fun resolveLocalUiHash(hostBridge: HostBridge): String {
+        cachedUiHash?.let { return it }
+        return try {
+            val port = try { JSONObject(hostBridge.deviceSnapshotJson()).optInt("localPort", 8099) } catch (_: Exception) { 8099 }
+            val raw = hostBridge.httpRequest(
+                JSONObject()
+                    .put("method", "GET")
+                    .put("url", "http://127.0.0.1:$port/admin/index.html")
+                    .put("timeoutMs", 2_000)
+                    .toString()
+            )
+            val body = JSONObject(raw).optString("body")
+            val m = Regex("/admin/assets/index-([A-Za-z0-9_-]{6,20})\\.js").find(body)
+            val hash = m?.groupValues?.getOrNull(1).orEmpty()
+            if (hash.isNotEmpty()) cachedUiHash = hash
+            hash
+        } catch (_: Exception) {
+            ""
+        }
     }
 
     fun sanitizeTunnelPath(rawPath: String): String? {

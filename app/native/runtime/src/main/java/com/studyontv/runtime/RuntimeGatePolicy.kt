@@ -35,6 +35,7 @@ internal class RuntimeGatePolicy(
     @Volatile private var lastTickHasGate: Boolean = false
     @Volatile private var lastTickStaleWhitelist: Boolean = false
     @Volatile private var lastLoggedStaleKey: String = ""
+    @Volatile private var lastRemoteStateSig: String = ""
     @Volatile private var unconfirmedFullscreenStreak: Int = 0
     @Volatile private var lastIssuedLaunchAt: Long = -1L
     @Volatile private var lastCountedFullscreenAt: Long = -1L
@@ -45,6 +46,7 @@ internal class RuntimeGatePolicy(
         lastTickHasGate = false
         lastTickStaleWhitelist = false
         lastLoggedStaleKey = ""
+        lastRemoteStateSig = ""
         unconfirmedFullscreenStreak = 0
         lastIssuedLaunchAt = -1L
         lastCountedFullscreenAt = -1L
@@ -237,6 +239,15 @@ internal class RuntimeGatePolicy(
         val shouldHideGate = !input.awake || !input.monitoring || mobileHome ||
             (!input.settingsBlocked && !input.appRestricted && !dictationGate &&
                 (input.ownForeground || effectiveWhitelisted || (input.reason.isEmpty() && !feedbackVisible) || exemptNonSettings))
+        if (RuntimeRemoteRelay.hasActiveParents()) {
+            val sig = "${input.awake}:$effectiveFree:${input.hasGate}:$gateReason:${pkg.orEmpty()}"
+            if (sig != lastRemoteStateSig) {
+                lastRemoteStateSig = sig
+                RuntimeRemoteRelay.notifyStateChanged("gate")
+            }
+        } else if (lastRemoteStateSig.isNotEmpty()) {
+            lastRemoteStateSig = ""
+        }
         return GateTickDecision(
             active = active,
             effectiveFree = effectiveFree,

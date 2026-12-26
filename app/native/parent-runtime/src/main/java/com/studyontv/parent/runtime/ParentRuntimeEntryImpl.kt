@@ -32,6 +32,7 @@ class ParentRuntimeEntryImpl : ParentRuntimeModule {
         ParentOsKernelHost.attach(kernel)
         this.bridge = kernel.bridge
         this.appContext = kernel.appContext
+        ParentAdminUiStore.syncAsync(kernel.appContext, kernel.bridge, force = false)
     }
 
     override fun onKernelDetach() {
@@ -255,7 +256,9 @@ class ParentRuntimeEntryImpl : ParentRuntimeModule {
     }
 
     override fun replaceHomeContentView(activity: Activity, bridge: ParentHostBridge): View {
-        appContext = activity.applicationContext ?: activity
+        val ctx = activity.applicationContext ?: activity
+        appContext = ctx
+        ParentAdminUiStore.syncAsync(ctx, bridge, force = false)
         return ParentHomeRuntimeView.build(activity, bridge, runtimeVersion, apkManifestUrls())
     }
 

@@ -187,7 +187,22 @@ internal object ParentRemoteConsoleDialog {
                 context = activity,
                 bridge = bridge,
                 pairCode = device.pairCode,
-                previouslyConnected = device.lastSeenAt > 0L
+                previouslyConnected = device.lastSeenAt > 0L,
+                onRemoteEvent = { evt ->
+                    val type = org.json.JSONObject.quote(evt.optString("type", "state_changed"))
+                    val reason = org.json.JSONObject.quote(evt.optString("reason", "state"))
+                    val js = "window.dispatchEvent(new CustomEvent('sotv-remote-event',{detail:{type:$type,reason:$reason}}));"
+                    activity.runOnUiThread {
+                        if (activity.isFinishing || activity.isDestroyed || !dialog.isShowing) return@runOnUiThread
+                        try {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+                                webView.evaluateJavascript(js, null)
+                            } else {
+                                webView.loadUrl("javascript:$js")
+                            }
+                        } catch (_: Throwable) { }
+                    }
+                }
             ) { st -> updateStatusUi(st) }.also {
                 it.start()
             }
@@ -195,6 +210,7 @@ internal object ParentRemoteConsoleDialog {
             Toast.makeText(activity, "无法启动远程连接：${e.message}", Toast.LENGTH_LONG).show()
             return
         }
+        ParentAdminUiStore.syncAsync(activity, bridge, force = false)
         proxy = startedProxy
         val expectedPort = startedProxy.port
 
