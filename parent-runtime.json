@@ -1,15 +1,15 @@
 {
-  "runtimeVersion": "1.0.13",
-  "runtimeCode": 14,
+  "runtimeVersion": "1.0.14",
+  "runtimeCode": 15,
   "minHostApi": 1,
   "maxHostApi": 2,
-  "notes": "首页在线设备新增一键快捷操作，支持直接加时、临时解锁、立即锁屏与发送提醒；修复远程连接偶发误报正在维护中的问题；优化远程管理加载速度与流量消耗，远程遥控默认优先展示当前前台应用",
-  "publishedAt": "2026-12-26T15:33:07.668Z",
+  "notes": "优化远程管理首次打开时的本地界面同步，减少中继流量占用并支持服务端精准识别版本",
+  "publishedAt": "2026-12-27T03:13:43.868Z",
   "apk": {
-    "name": "StudyOnTV-ParentRuntime-v1.0.13.apk",
-    "url": "https://raw.githubusercontent.com/chadyi/StudyOnTV/f8088ec746759e61c7bfe7701b5bc461a70375cf/StudyOnTV-ParentRuntime-v1.0.13.apk",
-    "sha256": "1ab4813f45c42297da5e3cec24940c4e9c060d916d77ac3c494674a4f366c760",
-    "size": 186521,
+    "name": "StudyOnTV-ParentRuntime-v1.0.14.apk",
+    "url": "https://raw.githubusercontent.com/chadyi/StudyOnTV/0d8315cdaaf8e2d23b66a21e26f7e16e299d6d54/StudyOnTV-ParentRuntime-v1.0.14.apk",
+    "sha256": "8a78a9f1373a6344335c15623117920e40a13cddcb99c21a9d72b5d99af21d74",
+    "size": 187444,
     "pgyerUrl": "https://www.pgyer.com/SPR-android-t",
     "pgyerAppKey": "288a0914f4bd39f2c094f1084c58c89e"
   }
