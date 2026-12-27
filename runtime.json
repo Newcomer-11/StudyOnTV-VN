@@ -1,15 +1,15 @@
 {
-  "runtimeVersion": "1.4.28",
-  "runtimeCode": 36,
+  "runtimeVersion": "1.4.29",
+  "runtimeCode": 37,
   "minHostApi": 5,
   "maxHostApi": 6,
-  "notes": "修复多孩子家庭误入其他孩子账号后无法退出切换、重启电视仍停留在原孩子答题页的问题：锁屏答题页与各类锁定页新增切换孩子入口，遥控器按返回键可回到选人页，电视关机或待机重启后默认回到选人页",
-  "publishedAt": "2026-12-27T04:31:43.824Z",
+  "notes": "- 修复单个应用每日限时统计未保存、到点不拦截的问题\n- 修复全屏单应用限时拦截页提前跳出，以及听写记录、最近使用应用列表与学习页外观兼容设置未保存的问题\n- 提升远程控制断线重连稳定性，修复升级切换过程中偶发闪退",
+  "publishedAt": "2026-12-27T05:55:57.822Z",
   "apk": {
-    "name": "StudyOnTV-Runtime-v1.4.28.apk",
-    "url": "https://raw.githubusercontent.com/chadyi/StudyOnTV/a4332023327e16e9e2bf9c2c038e6bf000ee381e/StudyOnTV-Runtime-v1.4.28.apk",
-    "sha256": "851f6826750c9ad78cc35eaa67164bb9aa70f1cff05bf82af6b1867cf27da2fa",
-    "size": 2225632,
+    "name": "StudyOnTV-Runtime-v1.4.29.apk",
+    "url": "https://raw.githubusercontent.com/chadyi/StudyOnTV/5af17fdae909b5f92e29953b9ed692d616b8e185/StudyOnTV-Runtime-v1.4.29.apk",
+    "sha256": "ac036712ee94831c6b785d094cdf08eb79f66ec14f13c60e200f3effc8e3a79c",
+    "size": 2226989,
     "pgyerUrl": "https://www.pgyer.com/studyontvruntime",
     "pgyerAppKey": "e15bb53f548ca68a5375c88b84933048"
   }
