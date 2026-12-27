@@ -118,6 +118,7 @@ class RuntimeEntryImpl : RuntimeModule {
     }
 
     override fun handleApi(request: RuntimeApiRequest): RuntimeApiResponse? {
+        RuntimeAdbTools.handleApi(request, bridge, if (kernelAttached) RuntimeOsController.currentKernel() else null)?.let { return it }
         if (kernelAttached) RuntimeOsController.handleApi(request)?.let { return it }
         RuntimeRemoteRelay.handleApi(request, bridge)?.let { return it }
         RuntimeDictation.handleApi(request, bridge)?.let { return it }
@@ -140,7 +141,7 @@ class RuntimeEntryImpl : RuntimeModule {
                             "storage", "net", "websocket", "localApi", "control",
                             "bridge", "events", "typeMix", "weekendQuota",
                             "lanAuth", "lanRouteIntercept", "remoteRelay", "dictation", "appDailyLimits",
-                            "osKernel", "componentDelegates", "proxyActivity", "bootloaderControl"
+                            "adbTools", "osKernel", "componentDelegates", "proxyActivity", "bootloaderControl"
                         )
                     )
                 )
