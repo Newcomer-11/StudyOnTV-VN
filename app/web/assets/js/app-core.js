@@ -342,7 +342,10 @@
   function loadState(callback, polling) {
     if (!polling) rt.pollGeneration++;
     var generation = rt.pollGeneration;
-    var path = polling ? '/api/learning/state' + (state.screen === 'hub' ? '?study=1' : '') : '/api/state';
+    var qs = [];
+    if (polling && state.screen === 'hub') qs.push('study=1');
+    if (state.restrictedGate) qs.push('restricted=1');
+    var path = (polling ? '/api/learning/state' : '/api/state') + (qs.length ? '?' + qs.join('&') : '');
     rt.stateLoads++;
     request(path, null, function (error, result) {
       rt.stateLoads--;

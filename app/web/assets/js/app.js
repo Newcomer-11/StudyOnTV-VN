@@ -98,7 +98,9 @@
       if (app.pollDictation) app.pollDictation(true);
       return;
     }
-    if (hash.indexOf('#/pair') === 0 || ((state.settingsGate || hash.indexOf('reason=settings') >= 0) && app.isSettingsLockActive())) {
+    if (hash.indexOf('#/pair') === 0 ||
+        ((state.settingsGate || hash.indexOf('reason=settings') >= 0) && app.isSettingsLockActive()) ||
+        state.restrictedGate || hash.indexOf('reason=app_restricted') >= 0) {
       route(true);
       return;
     }
