@@ -474,4 +474,59 @@ class GatePresentationTest {
         assertEquals("2[com.a,com.b]", GateOverlayInput.formatImeSummary(listOf("com.a", "com.b")))
         assertEquals("5[a,b,c,d]", GateOverlayInput.formatImeSummary(listOf("a", "b", "c", "d", "e")))
     }
+
+    @Test
+    fun runtimeParentGraceOverlayAdminAndTvTextInputInvariants() {
+        val entry = RuntimeEntryImpl()
+        val bridge = object : HostBridge {
+            override val env = HostEnv("mobile", "0.7.9", 88, localOnly = false, debug = false)
+            override fun log(level: String, tag: String, message: String) {}
+            override fun configJson(): String = "{}"
+            override fun isTv(): Boolean = false
+            override fun showGate(reason: String): Boolean = false
+            override fun hideGates() {}
+            override fun refreshGateNow() {}
+        }
+        entry.onStart(bridge)
+
+        fun tick(ownForeground: Boolean = false, hasGate: Boolean = true, free: Boolean = false, awake: Boolean = true) =
+            entry.gate.evaluateTick(
+                GateTickInput(
+                    awake = awake, monitoring = true, ownForeground = ownForeground, isTv = false,
+                    pkg = "com.tencent.mm", ownPackage = "com.studyontv.mobile",
+                    whitelistedNow = false, isExempt = false, isExemptNonSettings = false,
+                    isLauncher = false, launcherPlaying = false, isTransient = false,
+                    trafficAssistPlaying = false, free = free, settingsBlocked = false,
+                    appRestricted = false, reason = if (free) "" else "daily_limit",
+                    pendingFeedback = false, practiceMode = false, hasGate = hasGate
+                )
+            )
+
+        // 1. 进入悬浮层 /admin/ 兜底后：保持悬浮层不被收起、不触发强制全屏覆盖；解锁后立即放行收起
+        assertEquals("""{"ok":true}""", entry.handleBridge("enterOverlayAdmin", ""))
+        val duringAdmin = tick(ownForeground = false, hasGate = true, free = false)
+        assertFalse(duringAdmin.shouldHideGate)
+        assertEquals(
+            FullscreenAction.USE_OVERLAY,
+            entry.gate.fullscreenDecision(true, true, 50_000L, 0L, 0L, false, 2_000L)
+        )
+        val afterUnlock = tick(ownForeground = false, hasGate = true, free = true)
+        assertTrue(afterUnlock.shouldHideGate)
+
+        // 2. 电视软键盘代理页路由：v0.7.8/v0.7.9 全部走 runtime；v0.7.10+ 悬浮层走宿主内嵌、全屏页走 runtime
+        assertTrue(com.studyontv.runtime.RuntimeTvTextInput.shouldUseRuntimeInput(88, isTv = true, hasGateOverlay = true, hasKernel = true))
+        assertTrue(com.studyontv.runtime.RuntimeTvTextInput.shouldUseRuntimeInput(87, isTv = true, hasGateOverlay = false, hasKernel = true))
+        assertFalse(com.studyontv.runtime.RuntimeTvTextInput.shouldUseRuntimeInput(89, isTv = true, hasGateOverlay = true, hasKernel = true))
+        assertTrue(com.studyontv.runtime.RuntimeTvTextInput.shouldUseRuntimeInput(89, isTv = true, hasGateOverlay = false, hasKernel = true))
+        assertFalse(com.studyontv.runtime.RuntimeTvTextInput.shouldUseRuntimeInput(88, isTv = false, hasGateOverlay = false, hasKernel = true))
+
+        // 3. 结果回传一次性消费不变量
+        com.studyontv.runtime.RuntimeTvTextInput.complete("req_test_1", accepted = true, text = "42", nowMs = 1_000L)
+        val first = org.json.JSONObject(entry.handleBridge("takeTextInputResult", "req_test_1")!!)
+        assertTrue(first.getBoolean("ready"))
+        assertTrue(first.getBoolean("accepted"))
+        assertEquals("42", first.getString("text"))
+        val second = org.json.JSONObject(entry.handleBridge("takeTextInputResult", "req_test_1")!!)
+        assertFalse(second.getBoolean("ready"))
+    }
 }
