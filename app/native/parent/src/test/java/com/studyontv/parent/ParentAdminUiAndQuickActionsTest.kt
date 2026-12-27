@@ -199,6 +199,7 @@ class ParentAdminUiAndQuickActionsTest {
         assertFalse(euBlocked.ok)
 
         var receivedPath = ""
+        var receivedProtoVersion = 0
         val remoteBridge = object : ParentHostBridge {
             override val env = ParentHostEnv("0.7.7", 86, localOnly = false, debug = true)
             override fun log(level: String, tag: String, message: String) {}
@@ -224,6 +225,7 @@ class ParentAdminUiAndQuickActionsTest {
                         val envObj = JSONObject(text)
                         when (envObj.optString("t")) {
                             "reg" -> {
+                                receivedProtoVersion = envObj.optInt("pv", 0)
                                 val clientPubBytes = ParentRemoteCrypto.decodeBase64(envObj.optString("pub"))!!
                                 val x = java.math.BigInteger(1, clientPubBytes.copyOfRange(1, 33))
                                 val y = java.math.BigInteger(1, clientPubBytes.copyOfRange(33, 65))
@@ -271,9 +273,55 @@ class ParentAdminUiAndQuickActionsTest {
         }
         val remRes = ParentQuickActions.executeReminder(remoteBridge, ParentQuickActions.QuickTarget.Remote(remoteDev), "该休息了")
         assertTrue("expected ok but got: ${remRes.message}", remRes.ok)
+        assertEquals(ParentRemoteTunnel.PARENT_PROTOCOL_VERSION, receivedProtoVersion)
         assertEquals("/api/reminder", receivedPath)
         assertEquals("提醒已发送", remRes.message)
         ParentRelayEndpoint.resetForTest()
+    }
+
+    @Test
+    fun adminUiStoreColdStartWaitSyncsBeforeFallbackAndRespectsLocalOnly() {
+        ParentAdminUiStore.resetForTest()
+        val root = File.createTempFile("sotv-admin-cold-", "").apply { delete(); mkdirs() }
+        try {
+            val zip = buildZip(mapOf("index.html" to paddedHtml("cold-start-ok")))
+            val sha = ParentAdminUiStore.sha256Hex(zip)
+            val metaJson = JSONObject()
+                .put("v", 1)
+                .put("uiHash", "cafe1234beef")
+                .put("file", "admin-ui-cafe1234beef.zip")
+                .put("sha256", sha)
+                .put("size", zip.size)
+                .toString()
+            val bridge = object : ParentHostBridge {
+                override val env = ParentHostEnv("0.7.7", 86, localOnly = false, debug = true)
+                override fun log(level: String, tag: String, message: String) {}
+                override fun httpRequest(reqJson: String): String {
+                    val url = JSONObject(reqJson).optString("url")
+                    return if (url.endsWith("admin-meta.json")) {
+                        JSONObject().put("ok", true).put("status", 200).put("body", metaJson).toString()
+                    } else {
+                        JSONObject().put("ok", true).put("status", 200)
+                            .put("bodyBase64", ParentRemoteCrypto.encodeBase64(zip)).toString()
+                    }
+                }
+            }
+            assertTrue(
+                ParentAdminUiStore.ensureReadyInDir(
+                    baseDir = root,
+                    bridge = bridge,
+                    timeoutMs = 3_000L,
+                    cdnBases = listOf("https://cdn.example/admin-dist")
+                )
+            )
+            assertEquals("cafe1234beef", ParentAdminUiStore.activeHashIn(root))
+            val html = ParentAdminUiStore.readAssetFrom(root, "/admin/")
+            assertNotNull(html)
+            assertTrue(String(html!!.body, Charsets.UTF_8).contains("cold-start-ok"))
+        } finally {
+            root.deleteRecursively()
+            ParentAdminUiStore.resetForTest()
+        }
     }
 
     @Test

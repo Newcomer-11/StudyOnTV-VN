@@ -57,6 +57,8 @@ object ParentRemoteTunnel {
     }
 
     const val MAINTENANCE_MESSAGE = "正在维护中，请稍后再试。"
+    /** 协议能力代次：2 表示家长端已支持本地离线面板包与 PWA 短路，便于中继精准区分老版本静态流量。 */
+    const val PARENT_PROTOCOL_VERSION = 2
     private const val INTERNET_CHECK_TTL_MS = 20_000L
     private val INTERNET_PROBE_URLS = listOf(
         "https://connect.rom.miui.com/generate_204",
@@ -352,6 +354,7 @@ object ParentRemoteTunnel {
                     .put("room", keys.roomId)
                     .put("parAuth", keys.parAuth)
                     .put("pub", ecdh.publicKeyBase64)
+                    .put("pv", PARENT_PROTOCOL_VERSION)
                     .toString()
                 wsRef.get()?.sendText(reg)
             }
@@ -562,6 +565,7 @@ object ParentRemoteTunnel {
                     .put("room", keys.roomId)
                     .put("parAuth", keys.parAuth)
                     .put("pub", ecdh.publicKeyBase64)
+                    .put("pv", PARENT_PROTOCOL_VERSION)
                     .toString()
                 wsRef.get()?.sendText(reg)
             }
@@ -757,6 +761,7 @@ object ParentRemoteTunnel {
                         .put("room", keys.roomId)
                         .put("parAuth", keys.parAuth)
                         .put("pub", ecdh.publicKeyBase64)
+                        .put("pv", PARENT_PROTOCOL_VERSION)
                         .toString()
                     synchronized(wsLock) { ws?.sendText(reg) }
                 }
@@ -950,6 +955,13 @@ object ParentRemoteTunnel {
                     ParentAdminUiStore.shortCircuitPwaAsset(target)?.let { hit ->
                         writeHttp(sock, hit.status, hit.contentType, hit.body, cacheControlOverride = hit.cacheControl)
                         return
+                    }
+                    val pathOnly = target.substringBefore('?').trim()
+                    if ((pathOnly == "/admin" || pathOnly == "/admin/" || pathOnly == "/admin/index.html") &&
+                        ParentAdminUiStore.activeHash(context).isEmpty() &&
+                        !bridge.env.localOnly
+                    ) {
+                        ParentAdminUiStore.ensureReadyBlocking(context, bridge, timeoutMs = 3_500L)
                     }
                     ParentAdminUiStore.readAsset(context, target)?.let { hit ->
                         writeHttp(sock, hit.status, hit.contentType, hit.body, cacheControlOverride = hit.cacheControl)

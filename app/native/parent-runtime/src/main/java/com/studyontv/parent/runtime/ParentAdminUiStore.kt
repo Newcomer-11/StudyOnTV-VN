@@ -9,6 +9,9 @@ import java.io.File
 import java.io.FileOutputStream
 import java.security.MessageDigest
 import java.util.Locale
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicReference
 import java.util.zip.ZipInputStream
 
 /**
@@ -57,6 +60,7 @@ object ParentAdminUiStore {
     )
 
     private val syncLock = Any()
+    private val inFlightLatchRef = AtomicReference<CountDownLatch?>(null)
     @Volatile private var lastSyncAt: Long = 0L
     @Volatile private var cachedActiveHash: String? = null
 
@@ -158,14 +162,57 @@ object ParentAdminUiStore {
         return BundleMeta(uiHash, file, sha256, size)
     }
 
+    /** 首次打开远程面板且本地尚无离线包时短暂等待下载完成，避免冷启动首屏误走中继拉静态资源。 */
+    fun ensureReadyBlocking(
+        context: Context,
+        bridge: ParentHostBridge,
+        timeoutMs: Long = 3_500L
+    ): Boolean = ensureReadyInDir(rootDir(context), bridge, timeoutMs = timeoutMs)
+
+    fun ensureReadyInDir(
+        baseDir: File,
+        bridge: ParentHostBridge,
+        timeoutMs: Long = 3_500L,
+        cdnBases: List<String> = CDN_BASES
+    ): Boolean {
+        if (activeHashIn(baseDir).isNotEmpty()) return true
+        if (bridge.env.localOnly) return false
+        val latch = startOrJoinSync(baseDir, bridge, force = false, cdnBases = cdnBases)
+        try {
+            latch.await(timeoutMs.coerceIn(200L, 10_000L), TimeUnit.MILLISECONDS)
+        } catch (_: InterruptedException) {
+            Thread.currentThread().interrupt()
+        }
+        return activeHashIn(baseDir).isNotEmpty()
+    }
+
+    private fun startOrJoinSync(
+        baseDir: File,
+        bridge: ParentHostBridge,
+        force: Boolean,
+        cdnBases: List<String>
+    ): CountDownLatch {
+        inFlightLatchRef.get()?.let { return it }
+        val fresh = CountDownLatch(1)
+        if (!inFlightLatchRef.compareAndSet(null, fresh)) {
+            return inFlightLatchRef.get() ?: fresh
+        }
+        Thread({
+            try {
+                syncIntoDir(baseDir, bridge, force = force, cdnBases = cdnBases)
+            } catch (_: Throwable) {
+            } finally {
+                inFlightLatchRef.compareAndSet(fresh, null)
+                fresh.countDown()
+            }
+        }, "sotv-admin-ui-sync").apply { isDaemon = true }.start()
+        return fresh
+    }
+
     fun syncAsync(context: Context, bridge: ParentHostBridge, force: Boolean = false) {
         if (bridge.env.localOnly) return
         val appCtx = context.applicationContext ?: context
-        Thread({
-            try {
-                syncIfNeeded(appCtx, bridge, force = force)
-            } catch (_: Throwable) { }
-        }, "sotv-admin-ui-sync").apply { isDaemon = true }.start()
+        startOrJoinSync(rootDir(appCtx), bridge, force = force, cdnBases = CDN_BASES)
     }
 
     fun syncIfNeeded(
@@ -373,5 +420,6 @@ object ParentAdminUiStore {
     fun resetForTest() {
         cachedActiveHash = null
         lastSyncAt = 0L
+        inFlightLatchRef.set(null)
     }
 }
