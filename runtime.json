@@ -1,15 +1,15 @@
 {
-  "runtimeVersion": "1.4.27",
-  "runtimeCode": 35,
+  "runtimeVersion": "1.4.28",
+  "runtimeCode": 36,
   "minHostApi": 5,
   "maxHostApi": 6,
-  "notes": "修复远程连接偶发命中旧节点缓存提示正在维护中的问题，并优化设备状态实时同步与远程流量消耗",
-  "publishedAt": "2026-12-26T15:31:16.526Z",
+  "notes": "修复多孩子家庭误入其他孩子账号后无法退出切换、重启电视仍停留在原孩子答题页的问题：锁屏答题页与各类锁定页新增切换孩子入口，遥控器按返回键可回到选人页，电视关机或待机重启后默认回到选人页",
+  "publishedAt": "2026-12-27T04:31:43.824Z",
   "apk": {
-    "name": "StudyOnTV-Runtime-v1.4.27.apk",
-    "url": "https://raw.githubusercontent.com/chadyi/StudyOnTV/f73f10573f4063c499fe818ae184ff3377413790/StudyOnTV-Runtime-v1.4.27.apk",
-    "sha256": "d400fa9520a1dc9461db49697170ac0d96195aede752860f2e94436c90f23743",
-    "size": 2224801,
+    "name": "StudyOnTV-Runtime-v1.4.28.apk",
+    "url": "https://raw.githubusercontent.com/chadyi/StudyOnTV/a4332023327e16e9e2bf9c2c038e6bf000ee381e/StudyOnTV-Runtime-v1.4.28.apk",
+    "sha256": "851f6826750c9ad78cc35eaa67164bb9aa70f1cff05bf82af6b1867cf27da2fa",
+    "size": 2225632,
     "pgyerUrl": "https://www.pgyer.com/studyontvruntime",
     "pgyerAppKey": "e15bb53f548ca68a5375c88b84933048"
   }
