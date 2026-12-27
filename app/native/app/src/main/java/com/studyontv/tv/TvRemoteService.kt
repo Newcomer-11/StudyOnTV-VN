@@ -6,11 +6,13 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.media.AudioManager
+import android.os.Environment
 import android.os.Handler
 import android.os.Looper
 import android.util.Base64
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
+import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
@@ -24,6 +26,10 @@ internal object TvRemoteService {
     private const val DEFAULT_PORT = 5555
     private const val SCREENSHOT_MAX_BYTES = 8 * 1024 * 1024
     private const val SCREENSHOT_MAX_DIM = 960
+    private const val SHELL_TIMEOUT_MS = 30_000
+    private const val SHELL_MAX_BYTES = 2 * 1024 * 1024
+    private const val INSTALL_TIMEOUT_MS = 180_000
+    private const val INSTALL_MAX_BYTES = 4 * 1024 * 1024
 
     internal val PACKAGE_RE = Regex("^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)+$")
     internal val ALLOWED_KEYCODES = setOf(
@@ -205,6 +211,81 @@ internal object TvRemoteService {
             else -> throw IllegalArgumentException("不支持的遥控指令：$action")
         }
         return JSONObject().put("ok", true)
+    }
+
+    /**
+     * 命令窗口：执行本机回环 ADB shell 命令（仅家长会话已鉴权调用）。
+     * stdout 与 stderr 合并返回，供前端原样展示。
+     */
+    fun shell(context: Context, store: LocalStore, command: String): JSONObject {
+        val cmd = validateShellCommand(command)
+        val out = exec(context, store, cmd, SHELL_TIMEOUT_MS, SHELL_MAX_BYTES)
+        return JSONObject().put("ok", true).put("output", out)
+    }
+
+    internal fun validateShellCommand(command: String): String {
+        val cmd = command.trim().replace("\r", "")
+        require(cmd.isNotEmpty()) { "请输入要执行的命令" }
+        require(cmd.length <= 2000) { "单条命令不能超过 2000 字符" }
+        require(!cmd.contains('\u0000')) { "命令包含非法字符" }
+        return cmd
+    }
+
+    internal fun shellQuote(arg: String): String = "'" + arg.replace("'", "'\\''") + "'"
+
+    /**
+     * 先经 shell 复制到 /data/local/tmp 再执行 pm install -r，避免 Android 7+ 上 system_server
+     * 受 SELinux 限制无法直接读取 /sdcard 或外部缓存目录；若极少数 ROM 不可写 tmp 则直接安装原路径。
+     */
+    internal fun buildAdbInstallCommand(apkPath: String): String {
+        val quoted = shellQuote(apkPath)
+        val tmp = "/data/local/tmp/studyontv-update.apk"
+        return "if cp $quoted $tmp 2>/dev/null; then pm install -r $tmp; rm -f $tmp; else pm install -r $quoted; fi"
+    }
+
+    /**
+     * 用回环 ADB 兜底安装已下载的 APK：先把包放到 shell 可读路径，再交由 `pm install -r` 安装。
+     * shell(uid 2000) 读不了 app 私有 cacheDir，因此 Q+ 发布到公共「下载」目录，旧系统拷到
+     * externalCacheDir 并设为全局可读。仍受「签名一致 + versionCode 更高」约束，失败时把 pm 输出回显。
+     */
+    fun installDownloadedApk(context: Context, store: LocalStore): JSONObject {
+        val file = ApkInstaller.apkFile(context)
+        require(file.isFile && file.length() > 0L) { "安装包尚未下载完成，请先下载后再试" }
+        val target = shellReadableApk(context, file, archiveVersionName(context, file))
+        val out = exec(context, store, buildAdbInstallCommand(target.absolutePath), INSTALL_TIMEOUT_MS, INSTALL_MAX_BYTES)
+        val ok = out.contains("Success", ignoreCase = true)
+        Diag.info("Install", "adb fallback install ok=$ok file=${target.name}")
+        return JSONObject()
+            .put("ok", ok)
+            .put("output", out.trim())
+            .put("path", target.absolutePath)
+    }
+
+    private fun archiveVersionName(context: Context, file: File): String =
+        runCatching {
+            context.packageManager.getPackageArchiveInfo(file.absolutePath, 0)?.versionName?.takeIf { it.isNotBlank() }
+        }.getOrNull().orEmpty().ifEmpty { Updater.currentVersion(context) }
+
+    @Suppress("DEPRECATION")
+    private fun shellReadableApk(context: Context, file: File, versionName: String): File {
+        if (ApkExporter.supportsPublicDownloads()) {
+            val published = runCatching { ApkExporter.publishToDownloads(context, file, versionName) }.getOrNull()
+            if (published != null) {
+                val dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+                val target = File(dir, ApkExporter.downloadDisplayName(versionName))
+                // 校验字节数与当前下载包一致，防止 MediaStore 因同名冲突自动改名而误装旧包
+                if (target.isFile && target.length() == file.length()) return target
+            }
+        }
+        // Q+ 发布失败或 Android 10 以下：externalCacheDir 对 shell 可读；失败则抛出明确提示
+        val ext = context.externalCacheDir ?: throw IllegalStateException("无法准备可读安装包")
+        val shared = File(ext, "studyontv-update.adb.apk")
+        file.inputStream().use { input ->
+            shared.outputStream().use { output -> input.copyTo(output, 64 * 1024) }
+        }
+        shared.setReadable(true, false)
+        if (!shared.isFile || shared.length() != file.length()) throw IllegalStateException("无法准备可读安装包")
+        return shared
     }
 
     fun captureScreenshot(context: Context, store: LocalStore): JSONObject {
