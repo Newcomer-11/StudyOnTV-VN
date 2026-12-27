@@ -47,7 +47,7 @@ let previewReviews:any[]=[
   question:{q:'解方程 $x^2-5x+6=0$，写出过程。',modelAnswer:'$(x-2)(x-3)=0$，所以 $x=2$ 或 $x=3$。',rubric:'列式 50 分，结论 50 分。'},
   input:{text:'x²-5x+6=0，(x-2)(x-3)=0，x=2 或 3'}}
 ];
-const update={current:'0.6.10',version:'0.6.10',checking:false,hasUpdate:false,autoDownload:true,deviceUpdatePrompt:true,runtime:{version:'1.0.0',code:1,source:'builtin',builtinVersion:'1.0.0',hasUpdate:false,canRollback:false},mirrors:[],log:[],api:''};
+const update={current:'0.6.10',version:'0.6.10',checking:false,checkedAt:Date.now()-300000,hasUpdate:false,autoDownload:true,deviceUpdatePrompt:true,runtime:{version:'1.0.0',code:1,source:'builtin',builtinVersion:'1.0.0',hasUpdate:false,canRollback:false},mirrors:[],log:[],api:''};
 
 function computePreviewStudy(){
  const wrongCount=questions.filter(q=>q.enabled!==false&&q.stats?.lastCorrect===false).length;
