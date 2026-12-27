@@ -412,4 +412,66 @@ class GatePresentationTest {
             WatchAccessibilityService.findCoexistingExternalPackage(safeWindows, "com.studyontv.mobile") { it in excluded }
         )
     }
+
+    @Test
+    fun parentLaunchGraceAndOverlayAdminFallbackInvariants() {
+        val t0 = 80_000L
+        val until = t0 + GateService.PARENT_LAUNCH_GRACE_MS
+        assertTrue(GateService.isParentLaunchGraceActive(t0, until))
+        assertTrue(GateService.isParentLaunchGraceActive(until - 1L, until))
+        assertFalse(GateService.isParentLaunchGraceActive(until, until))
+        assertFalse(GateService.isParentLaunchGraceActive(t0, 0L))
+
+        // 仅当悬浮层仍在屏且 ParentActivity 未进入前台时才回落到悬浮层 /admin/
+        assertTrue(GateParentHandoff.shouldFallbackToOverlayAdmin(overlayAttached = true, parentResumed = false))
+        assertFalse(GateParentHandoff.shouldFallbackToOverlayAdmin(overlayAttached = true, parentResumed = true))
+        assertFalse(GateParentHandoff.shouldFallbackToOverlayAdmin(overlayAttached = false, parentResumed = false))
+
+        // 曾加载过 /admin/ 的悬浮窗收起时必须立即销毁，绝不进入 60 秒缓存池复用
+        assertTrue(GateParentHandoff.shouldDestroyOnHide(inOverlayAdmin = true, lastErrorKind = "", pageReady = true))
+        assertFalse(GateParentHandoff.shouldDestroyOnHide(inOverlayAdmin = false, lastErrorKind = "", pageReady = true))
+        assertTrue(GateParentHandoff.shouldDestroyOnHide(inOverlayAdmin = false, lastErrorKind = "page-blank", pageReady = true))
+        assertTrue(GateParentHandoff.shouldDestroyOnHide(inOverlayAdmin = false, lastErrorKind = "", pageReady = false))
+
+        // 悬浮层处于 /admin/ 时不把方向键/回车劫持给 RemoteKeys，返回键优先后退否则退回锁屏页
+        assertEquals(
+            GateParentHandoff.AdminKeyAction.DELEGATE_LOCK,
+            GateParentHandoff.decideAdminKey(false, android.view.KeyEvent.KEYCODE_BACK, android.view.KeyEvent.ACTION_DOWN, 0, false)
+        )
+        assertEquals(
+            GateParentHandoff.AdminKeyAction.GO_BACK,
+            GateParentHandoff.decideAdminKey(true, android.view.KeyEvent.KEYCODE_BACK, android.view.KeyEvent.ACTION_DOWN, 0, true)
+        )
+        assertEquals(
+            GateParentHandoff.AdminKeyAction.EXIT_ADMIN,
+            GateParentHandoff.decideAdminKey(true, android.view.KeyEvent.KEYCODE_BACK, android.view.KeyEvent.ACTION_DOWN, 0, false)
+        )
+        assertEquals(
+            GateParentHandoff.AdminKeyAction.CONSUME,
+            GateParentHandoff.decideAdminKey(true, android.view.KeyEvent.KEYCODE_BACK, android.view.KeyEvent.ACTION_DOWN, 1, false)
+        )
+        assertEquals(
+            GateParentHandoff.AdminKeyAction.CONSUME,
+            GateParentHandoff.decideAdminKey(true, android.view.KeyEvent.KEYCODE_BACK, android.view.KeyEvent.ACTION_UP, 0, false)
+        )
+        assertEquals(
+            GateParentHandoff.AdminKeyAction.PASS_TO_WEB,
+            GateParentHandoff.decideAdminKey(true, android.view.KeyEvent.KEYCODE_ENTER, android.view.KeyEvent.ACTION_DOWN, 0, false)
+        )
+    }
+
+    @Test
+    fun tvKeyboardKeySummonAndImeSummaryInvariants() {
+        assertTrue(GateOverlayInput.shouldSummonKeyboardOnKey(android.view.KeyEvent.KEYCODE_DPAD_CENTER, android.view.KeyEvent.ACTION_UP, false))
+        assertTrue(GateOverlayInput.shouldSummonKeyboardOnKey(android.view.KeyEvent.KEYCODE_DPAD_CENTER, android.view.KeyEvent.ACTION_UP, true))
+        assertFalse(GateOverlayInput.shouldSummonKeyboardOnKey(android.view.KeyEvent.KEYCODE_DPAD_CENTER, android.view.KeyEvent.ACTION_DOWN, false))
+        assertTrue(GateOverlayInput.shouldSummonKeyboardOnKey(android.view.KeyEvent.KEYCODE_ENTER, android.view.KeyEvent.ACTION_UP, false))
+        assertFalse(GateOverlayInput.shouldSummonKeyboardOnKey(android.view.KeyEvent.KEYCODE_ENTER, android.view.KeyEvent.ACTION_UP, true))
+        assertTrue(GateOverlayInput.shouldSummonKeyboardOnKey(android.view.KeyEvent.KEYCODE_NUMPAD_ENTER, android.view.KeyEvent.ACTION_UP, false))
+        assertFalse(GateOverlayInput.shouldSummonKeyboardOnKey(android.view.KeyEvent.KEYCODE_BACK, android.view.KeyEvent.ACTION_UP, false))
+
+        assertEquals("none", GateOverlayInput.formatImeSummary(emptyList()))
+        assertEquals("2[com.a,com.b]", GateOverlayInput.formatImeSummary(listOf("com.a", "com.b")))
+        assertEquals("5[a,b,c,d]", GateOverlayInput.formatImeSummary(listOf("a", "b", "c", "d", "e")))
+    }
 }
