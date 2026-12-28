@@ -1,47 +1,22 @@
-## 一句话说明（ELI5）
+## Summary
 
-<!-- 用一两句不含术语的话，说明用户/家长视角下的前后变化 -->
+<!-- Briefly describe the user-facing change -->
 
-## 改动内容与机制
+## Changes & Motivation
 
-<!-- 写清楚改了什么、为什么选这个方案（写清根因/机制，不只是现象） -->
+<!-- What changed and why -->
 
-## 关联 Issue
+## Verification
 
-<!-- 如有对应 Issue 请填写 closes #编号；独立小修可留空或简要说明背景 -->
-closes #
+- [ ] TV (D-pad / Android TV)
+- [ ] Phone / Tablet (touch)
+- [ ] Parent console (`parent-ui` web or `:parent` app)
+- [ ] `cd parent-ui && npm test` passed
+- [ ] Android unit tests passed (when touching `app/native/`)
 
-## 视觉证明（UI / 交互改动必填）
+## Pre-merge Checklist
 
-<!-- 涉及界面或交互改动时，请贴 Before / After 截图或录屏；如确实无界面改动，写 `N/A（原因）` -->
-
-## 测试与验证
-
-- [ ] TV（遥控器操作 / Android TV）
-- [ ] 手机 / 平板（触屏）
-- [ ] 家长面板（`parent-ui` 浏览器或家长端 App）
-- [ ] `cd parent-ui && npm test` 已通过（含类型检查与仓库守卫）
-- [ ] Android 单元测试 / 仪器回归已通过（涉及 `app/native/` 时）
-
-**测试设备 / Android 版本 / 复现步骤**：
-
-## 性能影响
-
-<!-- 是否增加轮询、磁盘读写、主线程耗时或包体积？无影响可直接补全下面一句 -->
-无明显影响，因为
-
-## 风险与回滚
-
-<!-- 可能影响谁（旧数据迁移、老版本电视、EU 仅本地隐私版、非 HTTPS 局域网等）？是否可直接 revert 回滚？ -->
-**风险等级**：低 / 中 / 高
-
-## AI 辅助说明（选填）
-
-<!-- 如使用了 AI 编程助手（如 Claude / Codex / Gemini 等），可简要注明，方便审核重点关注边界情况 -->
-
-## 提交前自查
-
-- [ ] 改动聚焦单一主题，未夹带无关修改或构建产物（`admin/`、`assets/`、`*.apk`）
-- [ ] 如改 `app/web/`：保持 ES5，无新增依赖或构建步骤
-- [ ] 如改 Kotlin：零新增三方运行时依赖；新路由已登记在 `LanServer.registerRoutes()`
-- [ ] 如改联网/隐私/存储：已兼顾 EU 仅本地隐私版（`-PlocalOnly=true`）与敏感字段脱敏
+- [ ] Focused change without build artifacts (`admin/`, `assets/`, `*.apk`)
+- [ ] `app/web/` remains strict ES5 with zero extra dependencies
+- [ ] Kotlin code keeps zero third-party runtime dependencies
+- [ ] Compatible with Local-Only build (`-PlocalOnly=true`)

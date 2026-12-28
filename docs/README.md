@@ -1,32 +1,9 @@
-# docs/
+# Tài liệu StudyOnTV
 
-存放项目使用指南、设计规范、截图与历史示意图资源。
+- [Hướng dẫn cài đặt & cấp quyền](./install.md)
+- [Quy tắc học tập & phần thưởng](./gameplay.md)
+- [Định dạng câu hỏi JSON](./question-format.md)
+- [API ngân hàng đề & chấm bài AI](./ai-api.md)
+- [Tích hợp Home Assistant](./home-assistant.md)
 
-## 图像与截图资源
-
-| 路径 | 说明 |
-|---|---|
-| `screenshots/` | `README.md` 与 `install.md` 引用的各端及 12 语种界面截图 |
-| `how-it-works.png` | 历史工作原理流程图，2x PNG，约 141 KB；`README.md` 已改为 ASCII 结构图，不再引用此文件 |
-| `how-it-works.svg` | `how-it-works.png` 对应的矢量源文件 |
-
-如需重新生成历史流程图，编辑 `scripts/gen-how-it-works.mjs` 顶部的 `steps` 数组后执行：
-
-```bash
-node scripts/gen-how-it-works.mjs
-```
-
-脚本使用纯 Node 生成 SVG，经本机无头 Chrome 导出 2x PNG，再由 Python + Pillow 做调色板压缩。
-
-## 文档索引
-
-- [安装指南](./install.md)
-- [UI 设计规范](./STYLEGUIDE.md)
-- [远程管理电视：Tailscale / Lucky / frp](./remote-access.md)
-- [设备兼容性汇总](./device-compat.md)
-- [题库与批改局域网接口](./ai-api.md)
-- [局域网 OpenAPI / Swagger 文档](./api.html)
-- [与 Home Assistant 联动](./home-assistant.md)
-- [集成模板：快捷指令 / Telegram / n8n](../integrations/README.md)
-- [统计说明](./analytics.md)
-- [贡献指南](../CONTRIBUTING.md)
+Xem trang tổng quan tại [README.md](../README.md) (Tiếng Việt) hoặc [README.en.md](../README.en.md) (English).

@@ -22,12 +22,6 @@ internal object RuntimeMessagingProtocol {
         voices = listOf(
             "vi-VN-HoaiMyNeural",
             "vi-VN-NamMinhNeural",
-            "zh-CN-XiaoxiaoNeural",
-            "zh-CN-YunxiNeural",
-            "zh-CN-YunjianNeural",
-            "zh-CN-XiaoyiNeural",
-            "zh-HK-HiuGaaiNeural",
-            "zh-TW-HsiaoChenNeural",
             "en-US-JennyNeural",
             "en-GB-SoniaNeural"
         )
@@ -39,21 +33,10 @@ internal object RuntimeMessagingProtocol {
         val tag = language.lowercase(Locale.US)
         return when {
             tag.startsWith("vi") -> "vi-VN-HoaiMyNeural"
-            tag.startsWith("zh-hk") || tag.startsWith("yue") -> "zh-HK-HiuGaaiNeural"
-            tag.startsWith("zh-tw") -> "zh-TW-HsiaoChenNeural"
-            tag.startsWith("zh") -> "zh-CN-XiaoxiaoNeural"
             tag.startsWith("en-gb") -> "en-GB-SoniaNeural"
             tag.startsWith("en") -> "en-US-JennyNeural"
             else -> "vi-VN-HoaiMyNeural"
         }
-    }
-
-    private fun containsCjk(text: String): Boolean {
-        for (ch in text) {
-            val code = ch.code
-            if (code in 0x4E00..0x9FFF || code in 0x3400..0x4DBF || code in 0xF900..0xFAFF) return true
-        }
-        return false
     }
 
     private fun containsVietnameseDiacritics(text: String): Boolean {
@@ -65,9 +48,7 @@ internal object RuntimeMessagingProtocol {
 
     fun resolveEdgeVoice(text: String, configuredVoice: String, language: String): String {
         val base = configuredVoice.trim().ifEmpty { defaultEdgeVoice(language) }
-        if (base.startsWith("en-", ignoreCase = true) && containsCjk(text)) return "zh-CN-XiaoxiaoNeural"
         if (base.startsWith("en-", ignoreCase = true) && containsVietnameseDiacritics(text)) return "vi-VN-HoaiMyNeural"
-        if (base.startsWith("vi-", ignoreCase = true) && containsCjk(text) && !containsVietnameseDiacritics(text)) return "zh-CN-XiaoxiaoNeural"
         return base
     }
 
@@ -78,7 +59,7 @@ internal object RuntimeMessagingProtocol {
             "{\"context\":{\"synthesis\":{\"audio\":{\"metadataoptions\":{\"sentenceBoundaryEnabled\":\"false\",\"wordBoundaryEnabled\":\"false\"},\"outputFormat\":\"${EDGE_CONFIG.outputFormat}\"}}}}"
 
     fun buildEdgeSsmlMessage(reqId: String, ts: String, chosenVoice: String, rateStr: String, text: String): String {
-        val lang = chosenVoice.split("-").take(2).joinToString("-").ifEmpty { "zh-CN" }
+        val lang = chosenVoice.split("-").take(2).joinToString("-").ifEmpty { "vi-VN" }
         val ssml = "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='$lang'>" +
             "<voice name='$chosenVoice'><prosody pitch='+0Hz' rate='$rateStr' volume='+0%'>${escapeXml(text)}</prosody></voice></speak>"
         return "X-RequestId:$reqId\r\n" +

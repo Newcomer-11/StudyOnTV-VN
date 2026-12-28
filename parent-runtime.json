@@ -3,7 +3,7 @@
   "runtimeCode": 15,
   "minHostApi": 1,
   "maxHostApi": 2,
-  "notes": "优化远程管理首次打开时的本地界面同步，减少中继流量占用并支持服务端精准识别版本",
+  "notes": "Tối ưu đồng bộ giao diện cục bộ khi mở quản lý từ xa lần đầu và giảm lưu lượng truyền tải.",
   "publishedAt": "2026-12-27T03:13:43.868Z",
   "apk": {
     "name": "StudyOnTV-ParentRuntime-v1.0.14.apk",

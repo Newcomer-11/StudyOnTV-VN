@@ -108,7 +108,7 @@ class RuntimeDictationTest {
         assertEquals(403, denied?.statusCode)
 
         val startBody = JSONObject()
-            .put("items", JSONArray(listOf("apple", "床前明月光，疑是地上霜。")))
+            .put("items", JSONArray(listOf("apple", "Học ăn, học nói, học gói, học mở.")))
             .put("repeatCount", 2)
             .put("intervalSeconds", 5)
             .put("language", "auto")
@@ -116,7 +116,6 @@ class RuntimeDictationTest {
         val started = entry.handleApi(req("POST", "/api/runtime-ext/parent/dictation/start", startBody, isParent = true))
         assertEquals(200, started?.statusCode)
 
-        // 听写中：设备端只拿到进度，answers 必须为空（盲听防偷看不变量）
         val blindBeforeSpeak = JSONObject(
             entry.handleApi(req("GET", "/api/runtime-ext/device/dictation", isDevice = true))!!.jsonBody
         )
@@ -125,20 +124,17 @@ class RuntimeDictationTest {
         assertEquals(0, blindBeforeSpeak.getJSONArray("answers").length())
         assertFalse(blindBeforeSpeak.has("currentItem"))
 
-        // 第 1 词读 2 遍（英文自动识别 en-US）
         runNextTask()
         assertEquals(listOf("apple" to "en-US"), bridge.spoken)
         runNextTask()
         assertEquals(2, bridge.spoken.size)
         assertEquals("apple" to "en-US", bridge.spoken[1])
 
-        // 间隔后读第 2 句 2 遍（中文自动识别 zh-CN）
         runNextTask()
-        assertEquals("床前明月光，疑是地上霜。" to "zh-CN", bridge.spoken[2])
+        assertEquals("Học ăn, học nói, học gói, học mở." to "vi-VN", bridge.spoken[2])
         runNextTask()
-        assertEquals("床前明月光，疑是地上霜。" to "zh-CN", bridge.spoken[3])
+        assertEquals("Học ăn, học nói, học gói, học mở." to "vi-VN", bridge.spoken[3])
 
-        // 最后一项写完后自动切到 answers，此时才返回完整编号答案
         runNextTask()
         val done = JSONObject(
             entry.handleApi(req("GET", "/api/runtime-ext/device/dictation", isDevice = true))!!.jsonBody
@@ -147,7 +143,7 @@ class RuntimeDictationTest {
         val answers = done.getJSONArray("answers")
         assertEquals(2, answers.length())
         assertEquals("apple", answers.getString(0))
-        assertEquals("床前明月光，疑是地上霜。", answers.getString(1))
+        assertEquals("Học ăn, học nói, học gói, học mở.", answers.getString(1))
 
         // 历史词表已写入孩子隔离 KV，家长下次拉取可复用
         val parentView = JSONObject(
@@ -163,7 +159,7 @@ class RuntimeDictationTest {
         entry.onStart(bridge)
 
         val startBody = JSONObject()
-            .put("rawText", "hello, world\n你好，世界")
+            .put("rawText", "hello, world\nXin chào, thế giới")
             .put("repeatCount", 1)
             .put("intervalSeconds", 0)
             .put("language", "auto")
@@ -231,7 +227,7 @@ class RuntimeDictationTest {
             req("POST", "/api/runtime-ext/device/dictation/action", """{"action":"next"}""", isDevice = true)
         )
         runNextTask()
-        assertEquals("你好，世界" to "zh-CN", bridge.spoken.last())
+        assertEquals("Xin chào, thế giới" to "vi-VN", bridge.spoken.last())
         runNextTask()
         val revealed = JSONObject(
             entry.handleApi(
@@ -253,12 +249,12 @@ class RuntimeDictationTest {
 
     @Test
     fun parsesSingleLineWordListsAndPreservesInSentenceCommas() {
-        assertEquals(listOf("苹果", "香蕉", "橘子"), RuntimeDictation.parseItems("苹果、香蕉、橘子"))
+        assertEquals(listOf("táo", "chuối", "cam"), RuntimeDictation.parseItems("táo; chuối; cam"))
         assertEquals(listOf("apple", "banana", "orange"), RuntimeDictation.parseItems("apple, banana, orange"))
         assertEquals(listOf("Hello, how are you?"), RuntimeDictation.parseItems("Hello, how are you?"))
         assertEquals(
-            listOf("床前明月光，疑是地上霜。", "举头望明月，低头思故乡。"),
-            RuntimeDictation.parseItems("床前明月光，疑是地上霜。\n举头望明月，低头思故乡。")
+            listOf("Học ăn, học nói.", "Học gói, học mở."),
+            RuntimeDictation.parseItems("Học ăn, học nói.\nHọc gói, học mở.")
         )
         assertNotNull(RuntimeDictation.estimateSpeakMs("apple"))
     }

@@ -33,9 +33,9 @@ object ProcessHealth {
                 if (lastVersion == version) {
                     val count = uncleanRestarts(context) + 1
                     sp(context).edit().putInt("unclean", count).apply()
-                    Diag.warn("App", "上次进程没有正常结束（多半被系统清理），累计 $count 次")
+                    Diag.warn("App", "previous process ended uncleanly (likely killed by system), count=$count")
                 } else {
-                    Diag.info("App", "上次进程随版本更新结束（$lastVersion→$version），不计入清理次数")
+                    Diag.info("App", "previous process ended for version upgrade ($lastVersion→$version), not counted as unclean")
                 }
                 // 这一轮的存活由本进程的 GateService.onCreate 重新置位
                 Prefs.setServiceRunning(context, false)

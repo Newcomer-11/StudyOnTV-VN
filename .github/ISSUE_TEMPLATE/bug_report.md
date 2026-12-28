@@ -1,26 +1,22 @@
 ---
-name: 问题反馈
-about: 报告 bug 或异常行为
+name: Báo lỗi / Bug Report
+about: Báo cáo lỗi hoặc hành vi bất thường / Report a bug
 labels: bug
 ---
 
-## 设备信息
+## Thông tin thiết bị / Device Info
 
-- **设备类型**：TV / 手机 / 平板
-- **品牌型号**：（如：小米电视 4S、荣耀 Pad 9）
-- **Android 版本**：
-- **App 版本**：（家长面板右下角可查）
+- **Loại thiết bị / Device type**: TV / Phone / Tablet
+- **Model**:
+- **Android version**:
+- **App version**:
 
-## 问题描述
+## Mô tả vấn đề / Description
 
-<!-- 发生了什么？期望是什么？ -->
+## Các bước tái hiện / Steps to Reproduce
 
-## 复现步骤
+1.
+2.
+3.
 
-1. 
-2. 
-3. 
-
-## 截图 / 日志
-
-<!-- 可在家长面板「设置 → 诊断日志」导出日志 -->
+## Ảnh chụp / Nhật ký (Logs)

@@ -23,7 +23,7 @@ import { Textarea } from '@/components/ui/textarea';
 
 const REPEATS = [1, 2, 3] as const;
 const INTERVALS = [5, 8, 12, 15, 0] as const;
-const LANGUAGES: readonly DictationLanguage[] = ['auto', 'zh-CN', 'en-US'];
+const LANGUAGES: readonly DictationLanguage[] = ['auto', 'vi-VN', 'en-US'];
 
 type Props = {
   open: boolean;
@@ -59,7 +59,7 @@ export default function DictationDialog({ open, onOpenChange, sessionId }: Props
     if (status.lastItems?.length) setRawText(status.lastItems.join('\n'));
     if (status.lastRepeatCount >= 1 && status.lastRepeatCount <= 3) setRepeatCount(status.lastRepeatCount);
     if (typeof status.lastIntervalSeconds === 'number') setIntervalSeconds(status.lastIntervalSeconds);
-    if (status.lastLanguage === 'zh-CN' || status.lastLanguage === 'en-US' || status.lastLanguage === 'auto') {
+    if (status.lastLanguage === 'vi-VN' || status.lastLanguage === 'en-US' || status.lastLanguage === 'auto') {
       setLanguage(status.lastLanguage);
     }
     setSeeded(true);
@@ -104,7 +104,7 @@ export default function DictationDialog({ open, onOpenChange, sessionId }: Props
   const canStart = parsedItems.length > 0 && parsedItems.length <= DICTATION_MAX_ITEMS && !busy;
 
   const langLabel = (code: DictationLanguage) =>
-    code === 'zh-CN'
+    code === 'vi-VN'
       ? t('dictation.langZh')
       : code === 'en-US'
         ? t('dictation.langEn')

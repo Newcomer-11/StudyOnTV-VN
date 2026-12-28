@@ -113,18 +113,8 @@ object ParentHomeRuntimeView {
     }
 
     private val LOCALE_OPTIONS = listOf(
-        "zh-CN" to "简体中文",
-        "zh-TW" to "繁體中文",
-        "en" to "English",
         "vi" to "Tiếng Việt",
-        "ja" to "日本語",
-        "ko" to "한국어",
-        "es" to "Español",
-        "fr" to "Français",
-        "de" to "Deutsch",
-        "ru" to "Русский",
-        "th" to "ไทย",
-        "id" to "Bahasa Indonesia"
+        "en" to "English"
     )
 
     data class SavedDev(

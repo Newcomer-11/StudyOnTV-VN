@@ -1,5 +1,4 @@
 import { Fragment, createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import zhCN from './locales/zh-CN.json';
 import en from './locales/en.json';
 import vi from './locales/vi.json';
 import {
@@ -12,38 +11,15 @@ import {
   type LocaleCode,
 } from './locale-meta';
 
-export type MessageKey = keyof typeof zhCN;
+export type MessageKey = keyof typeof en;
 export type MessageParams = Record<string, string | number | null | undefined>;
 type Dictionary = Record<string, string>;
 
 const STORAGE_KEY = 'sotv_ui_language';
-const cache: Partial<Record<LocaleCode, Dictionary>> = {
-  'zh-CN': zhCN,
+const cache: Record<LocaleCode, Dictionary> = {
   en,
   vi,
 };
-
-async function loadLocalePack(code: LocaleCode): Promise<Dictionary> {
-  if (cache[code]) return cache[code]!;
-  let mod: { default: Dictionary };
-  switch (code) {
-    case 'zh-TW': mod = await import('./locales/zh-TW.json'); break;
-    case 'vi': return vi;
-    case 'ja': mod = await import('./locales/ja.json'); break;
-    case 'ko': mod = await import('./locales/ko.json'); break;
-    case 'es': mod = await import('./locales/es.json'); break;
-    case 'fr': mod = await import('./locales/fr.json'); break;
-    case 'de': mod = await import('./locales/de.json'); break;
-    case 'ru': mod = await import('./locales/ru.json'); break;
-    case 'th': mod = await import('./locales/th.json'); break;
-    case 'id': mod = await import('./locales/id.json'); break;
-    case 'zh-CN': return zhCN;
-    case 'en':
-    default: return en;
-  }
-  cache[code] = mod.default;
-  return mod.default;
-}
 
 function readStoredSetting(): LanguageSetting {
   try {
@@ -58,7 +34,7 @@ function persistSetting(value: LanguageSetting) {
   try {
     window.localStorage.setItem(STORAGE_KEY, value);
   } catch {
-    // 忽略无痕模式或受限环境下的存储异常
+    // Ignore storage errors in restricted or private browsing contexts
   }
 }
 
@@ -72,9 +48,6 @@ function notifyListeners() {
 export function setActiveLocale(code: LocaleCode) {
   activeCode = code;
   if (typeof document !== 'undefined') document.documentElement.lang = code;
-  if (!cache[code]) {
-    void loadLocalePack(code).then(() => notifyListeners()).catch(() => {});
-  }
   notifyListeners();
 }
 
@@ -87,7 +60,7 @@ export function t(key: MessageKey | string, params?: MessageParams): string {
   const raw =
     dict && Object.prototype.hasOwnProperty.call(dict, key)
       ? dict[key]
-      : (vi[key as MessageKey] ?? en[key as MessageKey] ?? zhCN[key as MessageKey] ?? key);
+      : (vi[key as MessageKey] ?? en[key as MessageKey] ?? key);
   return formatMessage(raw, params);
 }
 

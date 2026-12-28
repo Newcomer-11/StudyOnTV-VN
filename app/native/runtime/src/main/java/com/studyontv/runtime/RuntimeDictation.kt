@@ -169,21 +169,20 @@ object RuntimeDictation {
 
     fun resolveLanguage(item: String, setting: String): String {
         val normalized = setting.trim()
-        if (normalized == "zh-CN" || normalized == "en-US" || normalized == "en-GB" || normalized == "zh-TW" || normalized == "zh-HK") {
+        if (normalized == "vi-VN" || normalized == "en-US" || normalized == "en-GB") {
             return normalized
         }
-        var hasCjk = false
+        var hasVietnamese = false
         var hasLatin = false
         for (ch in item) {
-            val code = ch.code
-            if (code in 0x4E00..0x9FFF || code in 0x3400..0x4DBF || code in 0xF900..0xFAFF) {
-                hasCjk = true
+            if (ch in "ăâđêôơưĂÂĐÊÔƠƯáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵÁÀẢÃẠẤẦẨẪẬẮẰẲẴẶÉÈẺẼẸẾỀỂỄỆÍÌỈĨỊÓÒỎÕỌỐỒỔỖỘỚỜỞỠỢÚÙỦŨỤỨỪỬỮỰÝỲỶỸỴ") {
+                hasVietnamese = true
                 break
             }
             if (ch in 'a'..'z' || ch in 'A'..'Z') hasLatin = true
         }
         return when {
-            hasCjk -> "zh-CN"
+            hasVietnamese -> "vi-VN"
             hasLatin -> "en-US"
             else -> ""
         }
@@ -546,7 +545,7 @@ object RuntimeDictation {
     }
 
     private fun normalizeLangSetting(raw: String): String = when (raw.trim()) {
-        "zh-CN", "en-US", "auto" -> raw.trim()
+        "vi-VN", "en-US", "auto" -> raw.trim()
         else -> "auto"
     }
 

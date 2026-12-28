@@ -17,10 +17,8 @@ import java.util.Locale
  * 回报有两条路：`status()`（桥方法 `speechStatus` 拉取）与 `notice` 回调（推给网页的 SOTV_SPEECH_NOTICE）。
  */
 object SpeechReader {
-    /** 语音识别白名单：白名单外的题目语言不静默当中文，而是降级到设备默认语言并记诊断（#81） */
-    private val RECOGNITION_LANGUAGES = listOf("vi-VN", "zh-CN", "zh-HK", "zh-TW", "en-US", "en-GB")
-    /** 题目可以标注的朗读语言；"" 表示跟随设备系统语言 */
-    val LANGUAGES = listOf("", "vi-VN", "zh-CN", "zh-HK", "zh-TW", "en-US", "en-GB")
+    private val RECOGNITION_LANGUAGES = listOf("vi-VN", "en-US", "en-GB")
+    val LANGUAGES = listOf("", "vi-VN", "en-US", "en-GB")
     /** 语音识别支持的语种（白名单外再降级，供回归测试断言） */
     val whitelist: List<String> get() = RECOGNITION_LANGUAGES
     /** DeepSeek 语音（合成 + 转写）的两种音色 */
@@ -160,17 +158,13 @@ object SpeechReader {
         JSONObject().put("ok", false).put("mode", mode).put("requested", requested).put("language", language)
             .put("degraded", degraded).put("reason", reason).put("message", message).put("at", System.currentTimeMillis())
 
-    /** BCP47 标签标准化：去掉文字扩展避免部分 TTS 引擎返回 LANG_MISSING_DATA */
     fun normalizeLanguageTag(raw: String): String {
         val tag = raw.trim()
         return when {
             tag.isEmpty() -> "vi-VN"
             tag.startsWith("vi", ignoreCase = true) -> "vi-VN"
-            tag.startsWith("zh-Hans") || tag == "zh" || tag == "zh-CN" -> "zh-CN"
-            tag.startsWith("zh-Hant-TW") || tag == "zh-TW" -> "zh-TW"
-            tag.startsWith("zh-Hant-HK") || tag == "zh-HK" || tag.startsWith("zh-Hant-MO") -> "zh-HK"
-            tag.startsWith("en-US") || tag == "en" -> "en-US"
-            tag.startsWith("en-GB") || tag.startsWith("en-") -> "en-GB"
+            tag.startsWith("en-US", ignoreCase = true) || tag.equals("en", ignoreCase = true) -> "en-US"
+            tag.startsWith("en-GB", ignoreCase = true) || tag.startsWith("en-", ignoreCase = true) -> "en-GB"
             else -> tag
         }
     }

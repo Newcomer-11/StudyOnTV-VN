@@ -109,12 +109,12 @@ assert.equal(ruleSchema.parse({...defaults,spacedScope:'wrong_only'}).spacedScop
 assert.equal(ruleSchema.safeParse({...defaults,spacedScope:'invalid'}).success,false);
 // ST-501：旧配置 timePoints 归一化（counted 缺省/null/越界）
 const normalizedPoints=normalizeTimePoints([
- {id:'a',name:'网课1',days:[0],start:'19:00',end:'20:00',mode:'counted'},
- {id:'b',name:'网课2',days:[1],start:'19:00',end:'20:00',mode:'counted',dailyMinutes:null as unknown as number},
- {id:'c',name:'网课3',days:[2],start:'19:00',end:'20:00',mode:'counted',dailyMinutes:0},
- {id:'d',name:'网课4',days:[3],start:'19:00',end:'20:00',mode:'counted',dailyMinutes:999},
- {id:'e',name:'网课5',days:[4],start:'19:00',end:'20:00',mode:'counted',dailyMinutes:45},
- {id:'f',name:'网课6',days:[5],start:'19:00',end:'20:00',mode:'free'},
+ {id:'a',name:'Class 1',days:[0],start:'19:00',end:'20:00',mode:'counted'},
+ {id:'b',name:'Class 2',days:[1],start:'19:00',end:'20:00',mode:'counted',dailyMinutes:null as unknown as number},
+ {id:'c',name:'Class 3',days:[2],start:'19:00',end:'20:00',mode:'counted',dailyMinutes:0},
+ {id:'d',name:'Class 4',days:[3],start:'19:00',end:'20:00',mode:'counted',dailyMinutes:999},
+ {id:'e',name:'Class 5',days:[4],start:'19:00',end:'20:00',mode:'counted',dailyMinutes:45},
+ {id:'f',name:'Class 6',days:[5],start:'19:00',end:'20:00',mode:'free'},
 ]);
 assert.equal(normalizedPoints[0].dailyMinutes,60);
 assert.equal(normalizedPoints[1].dailyMinutes,60);
@@ -123,25 +123,24 @@ assert.equal(normalizedPoints[3].dailyMinutes,480);
 assert.equal(normalizedPoints[4].dailyMinutes,45);
 assert.equal(normalizedPoints[5].dailyMinutes,undefined);
 assert.deepEqual(normalizeTimePoints(undefined),[]);
-assert.equal(normalizeRules({timePoints:[{id:'x',name:'数学',days:[0],start:'19:00',end:'20:00',mode:'counted'}]}).timePoints[0].dailyMinutes,60);
-// ST-604：科目与年级主从组合（gradeSubjects）默认值、校验与归一化
+assert.equal(normalizeRules({timePoints:[{id:'x',name:'Toán',days:[0],start:'19:00',end:'20:00',mode:'counted'}]}).timePoints[0].dailyMinutes,60);
 const preGradeSubjects={...defaults} as Record<string,unknown>;
 delete preGradeSubjects.gradeSubjects;
 assert.deepEqual(ruleSchema.parse(preGradeSubjects).gradeSubjects,{});
 assert.deepEqual(
- ruleSchema.parse({...defaults,gradeSubjects:{'三年级':['英语'],'四年级':['语文','数学','英语'],'五年级':[]}}).gradeSubjects,
- {'三年级':['英语'],'四年级':['语文','数学','英语'],'五年级':[]}
+ ruleSchema.parse({...defaults,gradeSubjects:{'Lớp 3':['Tiếng Anh'],'Lớp 4':['Tiếng Việt','Toán','Tiếng Anh'],'Lớp 5':[]}}).gradeSubjects,
+ {'Lớp 3':['Tiếng Anh'],'Lớp 4':['Tiếng Việt','Toán','Tiếng Anh'],'Lớp 5':[]}
 );
-assert.equal(ruleSchema.safeParse({...defaults,gradeSubjects:{'三年级':'英语'} as unknown as Record<string,string[]>}).success,false);
+assert.equal(ruleSchema.safeParse({...defaults,gradeSubjects:{'Lớp 3':'Tiếng Anh'} as unknown as Record<string,string[]>}).success,false);
 assert.deepEqual(
- normalizeGradeSubjects({' 三年级 ':[' 英语 ','英语',' ','数学'],'  ':['语文'],'四年级':[],'五年级':null}),
- {'三年级':['英语','数学'],'四年级':[],'五年级':[]}
+ normalizeGradeSubjects({' Lớp 3 ':[' Tiếng Anh ','Tiếng Anh',' ','Toán'],'  ':['Tiếng Việt'],'Lớp 4':[],'Lớp 5':null}),
+ {'Lớp 3':['Tiếng Anh','Toán'],'Lớp 4':[],'Lớp 5':[]}
 );
 assert.deepEqual(normalizeGradeSubjects(null),{});
-assert.deepEqual(normalizeGradeSubjects(['三年级']),{});
+assert.deepEqual(normalizeGradeSubjects(['Lớp 3']),{});
 assert.deepEqual(
- normalizeRules({gradeSubjects:{'三年级':['英语','英语','']}}).gradeSubjects,
- {'三年级':['英语']}
+ normalizeRules({gradeSubjects:{'Lớp 3':['Tiếng Anh','Tiếng Anh','']}}).gradeSubjects,
+ {'Lớp 3':['Tiếng Anh']}
 );
 // 出题顺序单一选择与底层 3 个兼容布尔位的双向映射（需与 StoreQuestionQuery.kt 优先级一致：wrongFirst > newFirst > coverageFirst）
 assert.equal(resolveQuestionOrderMode(defaults),'coverage');

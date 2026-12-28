@@ -102,7 +102,7 @@ class DiagTest {
                     "12-05 08:00:01.000 I/App main: start version=0.5.0 (47) sdk=30",
                     "12-05 08:05:51.541 E/Crash main: uncaught: RemoteServiceException",
                     "12-05 21:35:19.201 I/App main: start version=0.6.0 (68) sdk=30",
-                    "12-05 21:35:19.224 I/App main: 上次进程随版本更新结束（47→68），不计入清理次数"
+                    "12-05 21:35:19.224 I/App main: previous process ended for version upgrade (47→68), not counted as unclean"
                 ),
                 fallbackName = "0.6.0",
                 fallbackCode = 68
@@ -115,7 +115,7 @@ class DiagTest {
                 summary = "android.app.RemoteServiceException: timeout",
                 logLines = listOf(
                     "11-30 23:56:55.215 I/App main: start version=0.5.18 (65) sdk=30",
-                    "11-30 23:56:55.221 I/App main: 上次进程随版本更新结束（47→65），不计入清理次数"
+                    "11-30 23:56:55.221 I/App main: previous process ended for version upgrade (47→65), not counted as unclean"
                 ),
                 fallbackName = "0.5.18",
                 fallbackCode = 65
@@ -126,7 +126,7 @@ class DiagTest {
     @Test
     fun usageTelemetryCountsEnforcesAllowlistAndStaysEphemeral() {
         val parsed = UsageTelemetrySummary.parseCounts(
-            """{"remote_unlock":3,"bank_market_fetch":999999,"secret_key":42,"child_name":"小明","bank_import":-5}"""
+            """{"remote_unlock":3,"bank_market_fetch":999999,"secret_key":42,"child_name":"Minh","bank_import":-5}"""
         )
         assertEquals(3, parsed.optInt("remote_unlock"))
         assertEquals(100_000, parsed.optInt("bank_market_fetch"))

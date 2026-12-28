@@ -2,7 +2,7 @@
   "version": "0.7.9",
   "versionCode": 88,
   "force": false,
-  "notes": "- 修复部分老旧 Android 5 与 Android 6 电视在线升级时提示安装已取消或受限的问题，改用兼容度更高的系统安装器直装\n- 当系统未弹出安装确认页却直接拦截在线安装时，自动降级拉起系统安装器完成更新，不再直接报错中断\n- 包含 v0.7.8 全部稳定性优化、更新页手动下载按钮与远程控制维护提示",
+  "notes": "- Cải thiện khả năng cập nhật trực tuyến trên Android 5 và Android 6 TV bằng trình cài đặt hệ thống tương thích cao hơn\n- Tự động chuyển sang trình cài đặt hệ thống khi cài đặt nền bị chặn\n- Bao gồm toàn bộ tối ưu ổn định từ v0.7.8 và nút tải thủ công trên trang cập nhật",
   "publishedAt": "2026-12-26T04:46:48.830Z",
   "assets": {
     "tv": {
@@ -24,7 +24,7 @@
       "size": 1127598,
       "version": "0.7.7",
       "versionCode": 86,
-      "notes": "- 优化家长端首页、设备控制台与扩展页面的加载稳定性与响应速度\n- 已配对远程设备在服务暂时不可达时，首页与远程控制台提示「正在维护中，请稍后再试。」\n- 优化无线装机与权限处理流程，支持更多常用格式文件的导出与分享\n- 提升页面异常自动恢复能力，保持仅申请网络与安装所需基础权限",
+      "notes": "- Tối ưu tốc độ tải và độ ổn định của trang chủ phụ huynh và bảng điều khiển thiết bị\n- Hiển thị thông báo bảo trì rõ ràng khi dịch vụ điều khiển từ xa tạm thời gián đoạn\n- Cải thiện quy trình cài đặt không dây, cấp quyền và xuất/chia sẻ tệp",
       "publishedAt": "2026-12-26T03:13:55.529Z",
       "pgyerUrl": "https://www.pgyer.com/tilegetijiazhangduan",
       "pgyerKey": "cf1fecd88600b38eeea69bea4cc8d1e1"

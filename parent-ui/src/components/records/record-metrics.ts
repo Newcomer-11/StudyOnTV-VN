@@ -50,7 +50,7 @@ export function eventLabel(event: EventItem) {
 export function formatEventTime(value: unknown) {
   const timestamp = Number(value);
   if (!Number.isFinite(timestamp) || timestamp <= 0) return t('records.t068');
-  return new Date(timestamp).toLocaleString('zh-CN', {
+  return new Date(timestamp).toLocaleString('vi-VN', {
     month: 'numeric',
     day: 'numeric',
     hour: '2-digit',

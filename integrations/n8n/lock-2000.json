@@ -1,5 +1,5 @@
 {
-  "name": "题了个题 - 每天 20:00 自动锁定",
+  "name": "StudyOnTV - Auto Lock 20:00",
   "nodes": [
     {
       "parameters": {
@@ -13,7 +13,7 @@
         }
       },
       "id": "1f6c1f0a-2000-4c01-9001-000000000101",
-      "name": "每天 20:00",
+      "name": "Daily 20:00",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [0, 0]
@@ -39,24 +39,24 @@
         "options": {}
       },
       "id": "1f6c1f0a-2000-4c01-9001-000000000102",
-      "name": "立即锁定",
+      "name": "Lock Immediately",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [280, 0],
       "credentials": {
         "httpHeaderAuth": {
           "id": "REPLACE_STUDYONTV_CREDENTIAL_ID",
-          "name": "StudyOnTV 集成令牌"
+          "name": "StudyOnTV Integration Token"
         }
       }
     }
   ],
   "connections": {
-    "每天 20:00": {
+    "Daily 20:00": {
       "main": [
         [
           {
-            "node": "立即锁定",
+            "node": "Lock Immediately",
             "type": "main",
             "index": 0
           }
@@ -67,7 +67,7 @@
   "active": false,
   "settings": {
     "executionOrder": "v1",
-    "timezone": "Asia/Shanghai"
+    "timezone": "Asia/Ho_Chi_Minh"
   },
   "pinData": {},
   "meta": {

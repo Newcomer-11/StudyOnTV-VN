@@ -37,12 +37,7 @@ object BankAutomation {
             msg.contains("Chưa cấu hình") ||
             msg.contains("Vui lòng cấu hình") ||
             msg.contains("Vui lòng nhập") ||
-            msg.contains("Local-Only") ||
-            msg.contains("API Key 无效") ||
-            msg.contains("余额不足") ||
-            msg.contains("未配置") ||
-            msg.contains("请先填写") ||
-            msg.contains("仅本地隐私版")
+            msg.contains("Local-Only")
     }
 
     internal fun computeAutoAiBackoffMs(consecutiveFailures: Int): Long {

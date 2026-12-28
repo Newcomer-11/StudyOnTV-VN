@@ -49,7 +49,7 @@ const STYLES: Record<Style, { label: () => string; art: ReactNode }> = {
     art: (
       <>
         <rect className="fill-card" width="96" height="54" />
-        <text className={QUESTION} x="9" y="17" fontFamily="Songti SC, serif" fontSize="11" fontWeight="600">文 Aa</text>
+        <text className={QUESTION} x="9" y="17" fontFamily="Georgia, serif" fontSize="11" fontWeight="600">V Aa</text>
         {[[9, 24], [52, 24], [9, 38], [52, 38]].map(([x, y]) => (
           <g key={`${x}-${y}`}>
             <circle className={LINE} cx={x + 4} cy={y + 3} r="3.5" />

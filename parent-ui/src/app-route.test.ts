@@ -4,7 +4,7 @@ import { parseAppRoute, progressPath, type AppRoute } from './app-route.ts';
 const expectRoute = (hash: string, expected: Partial<AppRoute>) => {
   const actual = parseAppRoute(hash);
   for (const [key, value] of Object.entries(expected)) {
-    assert.equal(actual[key as keyof AppRoute], value, `${hash} 的 ${key}`);
+    assert.equal(actual[key as keyof AppRoute], value, `${hash} -> ${key}`);
   }
 };
 

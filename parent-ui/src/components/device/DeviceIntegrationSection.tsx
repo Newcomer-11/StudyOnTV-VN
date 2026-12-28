@@ -92,7 +92,7 @@ export default function DeviceIntegrationSection({ sessionId, deviceData }: { se
       </ListRow>
       <ListRow
         title={t('device.t084')}
-        hint={integration.data?.hasToken ? t('device.t085', { p1: integration.data.hint, p2: new Date(integration.data.createdAt).toLocaleString('zh-CN', { hour12: false }) }) : undefined}
+        hint={integration.data?.hasToken ? t('device.t085', { p1: integration.data.hint, p2: new Date(integration.data.createdAt).toLocaleString('vi-VN', { hour12: false }) }) : undefined}
       >
         {integration.data?.hasToken && (
           <InlineConfirm

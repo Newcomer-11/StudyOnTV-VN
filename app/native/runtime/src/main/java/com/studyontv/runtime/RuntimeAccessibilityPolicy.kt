@@ -21,7 +21,7 @@ internal class RuntimeAccessibilityPolicy(
         private const val WINDOW_TYPE_APPLICATION = 1
         private const val WINDOWS_CHANGED_MIN_INTERVAL_MS = 350L
         private const val WHITELIST_CACHE_MS = 2_000L
-        private val DEFAULT_SELF_LABELS = setOf("题了个题", "StudyOnTV")
+        private val DEFAULT_SELF_LABELS = setOf("StudyOnTV")
     }
 
     @Volatile private var lastAcceptedPkg: String? = null
@@ -123,7 +123,7 @@ internal class RuntimeAccessibilityPolicy(
         if (!mentionsSelf) return false
         return className.contains("Uninstall", ignoreCase = true) ||
             className.contains("Delete", ignoreCase = true) ||
-            texts.any { it.contains("卸载") || it.contains("gỡ cài đặt", ignoreCase = true) || it.contains("uninstall", ignoreCase = true) }
+            texts.any { it.contains("gỡ cài đặt", ignoreCase = true) || it.contains("uninstall", ignoreCase = true) }
     }
 
     override fun isHisenseVendor(manufacturer: String, brand: String, model: String): Boolean {

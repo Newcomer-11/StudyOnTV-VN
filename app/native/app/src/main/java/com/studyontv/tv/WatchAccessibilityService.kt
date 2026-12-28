@@ -35,9 +35,9 @@ class WatchAccessibilityService : AccessibilityService() {
             setServiceInfo(info)
             keyFilterOn = effective
             keyFilterApplied = true
-            Diag.info("A11y", if (effective) "按键过滤已打开（学习页需要拦 Home / 任务键）" else "按键过滤已关闭")
+            Diag.info("A11y", if (effective) "key filter enabled (blocking Home / Recents on study screen)" else "key filter disabled")
         } catch (e: Exception) {
-            Diag.warn("A11y", "切换按键过滤失败 ${e.javaClass.simpleName}: ${e.message.orEmpty().take(80)}")
+            Diag.warn("A11y", "failed to toggle key filter ${e.javaClass.simpleName}: ${e.message.orEmpty().take(80)}")
         }
     }
 
@@ -248,7 +248,7 @@ class WatchAccessibilityService : AccessibilityService() {
     }
 
     companion object {
-        private val DEFAULT_SELF_LABELS = setOf("题了个题", "StudyOnTV")
+        private val DEFAULT_SELF_LABELS = setOf("StudyOnTV")
 
         /**
          * 过滤非前台应用的浮层/吐司窗口（ST-001 / GitHub #187），实际判定交由热更内核实现。

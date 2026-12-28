@@ -87,7 +87,7 @@
       if (state.screen !== 'quiz' || !state.round || state.round.id !== round.id || state.round.nonce !== round.nonce) return;
       if (error) {
         state.busy = false;
-        if (String(error).indexOf('题目已更新') >= 0 || String(error).indexOf('Câu hỏi đã được cập nhật') >= 0 || String(error).indexOf('round_missing') >= 0) {
+        if (String(error).indexOf('Câu hỏi đã được cập nhật') >= 0 || String(error).indexOf('round_missing') >= 0) {
           app.clearRound();
           state.round = null;
           hideFeedback();

@@ -4,7 +4,7 @@ import {keepAliveChecks,keepAliveSummary,debugStatus,debugText} from './keepaliv
 const healthy:any={
   flavor:'mobile',
   monitor:{service:true,overlay:true,usage:true,accessibility:true,accessibilityEnabled:true,notificationListener:true,notificationListenerConnected:true,lastTickSeconds:1},
-  keepalive:{ignoringBattery:true,notifications:true,sdk:34,brandTip:'小米手机：设置 → 应用设置 → 应用管理'},
+  keepalive:{ignoringBattery:true,notifications:true,sdk:34,brandTip:'Android: Cài đặt → Ứng dụng → Quản lý ứng dụng'},
   autostart:{known:true,ok:true,pending:false,via:'boot',startedAfterSeconds:12,bootBroadcast:true}
 };
 
@@ -84,4 +84,4 @@ assert.deepEqual(debugStatus(debugOff),{usb:false,developer:false});
 assert.deepEqual(debugStatus(null),{usb:false,developer:false});
 assert.equal(debugText(debugOn),'- Tùy chọn nhà phát triển: Đã bật\n- Gỡ lỗi USB: Đã bật');
 assert.equal(debugText(debugOff),'- Tùy chọn nhà phát triển: Chưa bật\n- Gỡ lỗi USB: Chưa bật');
-console.log('PASS keepalive checks: healthy, broken, pending reboot, no boot count, TV substitutions (无障碍入口缺失可忽略), stale heartbeat, empty data and debug status');
+console.log('PASS keepalive checks: healthy, broken, pending reboot, no boot count, TV substitutions, stale heartbeat, empty data and debug status');

@@ -56,9 +56,9 @@ function normalizeItem(item: any, numbering: 'zero' | 'one'): any {
     if (!answers.length) throw new Error('Câu điền khuyết thiếu đáp án');
     out.answers = answers;
   } else if (type === 'subjective') {
-    const model = cleanMultiline(lookup(item, ['modelAnswer', 'referenceAnswer', 'đáp án mẫu', '参考答案', '标准答案', '答案']) ?? answer);
+    const model = cleanMultiline(lookup(item, ['modelAnswer', 'referenceAnswer', 'đáp án mẫu']) ?? answer);
     out.modelAnswer = model;
-    const rubric = cleanMultiline(lookup(item, ['rubric', 'tiêu chí chấm', '评分标准', '评分规则']));
+    const rubric = cleanMultiline(lookup(item, ['rubric', 'tiêu chí chấm']));
     if (rubric) out.rubric = rubric;
   } else {
     if (options.length < 2) throw new Error('Câu trắc nghiệm cần ít nhất 2 lựa chọn');
@@ -90,15 +90,15 @@ function normalizeItem(item: any, numbering: 'zero' | 'one'): any {
   if (listen) out.listen = listen;
   // 听力文本优先：设备端不接受同时带音频地址，导入时先丢掉多余的 audio
   if (listen) delete (out as any).audio;
-  const listenTimes = Number(lookup(item, ['listenTimes', '播放次数']));
+  const listenTimes = Number(lookup(item, ['listenTimes']));
   if (listen && listenTimes >= 1 && listenTimes <= 5) out.listenTimes = Math.floor(listenTimes);
-  const listenRequired = lookup(item, ['listenRequired', '必须播放']);
+  const listenRequired = lookup(item, ['listenRequired']);
   if (listen && typeof listenRequired === 'boolean') out.listenRequired = listenRequired;
-  const listenRate = Number(lookup(item, ['listenRate', '语速']));
+  const listenRate = Number(lookup(item, ['listenRate']));
   if (listen && listenRate >= 0.7 && listenRate <= 1.5) out.listenRate = listenRate;
   const language = lookup(item, LANGUAGE_KEYS);
   if (language !== undefined) out.language = languageOf(language);
-  const rawEnabled = lookup(item, ['enabled', '启用']);
+  const rawEnabled = lookup(item, ['enabled']);
   if (rawEnabled === false) out.enabled = false;
   return out;
 }
@@ -119,7 +119,7 @@ function unwrap(input: any): any[] {
     }
     if (out.length) return out;
   }
-  for (const key of ['items', 'questions', 'list', 'data', '题库', '题目']) {
+  for (const key of ['items', 'questions', 'list', 'data']) {
     const value = input[key];
     if (Array.isArray(value)) return value;
     if (value && typeof value === 'object') {

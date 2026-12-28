@@ -138,9 +138,9 @@ internal fun LearningEngine.answerImpl(input: JSONObject, verdict: Boolean?, qua
     val round = active() ?: return JSONObject().put("error", "round_missing")
     if (verdict == null && round.has("pendingReview")) return JSONObject().put("pending", true).put("reviewId", round.getString("pendingReview")).put("status", status())
     if (verdict == null && round.optJSONObject("question")?.optString("id")?.let { !store.questionExists(it) } == true) {
-        Diag.warn("Quiz", "作答的题目已被删除，重新出题")
+        Diag.warn("Quiz", "answered question was deleted, picking a new question")
         store.logEvent("answer_question_deleted", JSONObject().put("roundId", round.optString("id")))
-        val replaced = try { nextQuestion(round); true } catch (e: Exception) { Diag.warn("Quiz", "删题后无题可用: ${e.message}"); false }
+        val replaced = try { nextQuestion(round); true } catch (e: Exception) { Diag.warn("Quiz", "no question available after deletion: ${e.message}"); false }
         if (replaced) store.set("active_round", round.toString())
         else for (key in listOf("active_round", "last_answer", "feedback_result", "feedback_deadline", "review_feedback")) store.set(key, "")
         put("quiz_generation", number("quiz_generation") + 1)
@@ -279,7 +279,7 @@ internal fun LearningEngine.answerImpl(input: JSONObject, verdict: Boolean?, qua
             } else {
                 try { nextQuestion(round, afterWrong = refreshWrong) } catch (e: IllegalArgumentException) {
                     aborted = true
-                    Diag.warn("Quiz", "无法生成下一题，作废本轮: ${e.message}")
+                    Diag.warn("Quiz", "cannot pick next question, invalidating round: ${e.message}")
                     store.logEvent("round_aborted", JSONObject().put("reason", "empty_bank").put("message", e.message ?: ""))
                     store.set("active_round", "")
                     put("quiz_generation", number("quiz_generation") + 1)

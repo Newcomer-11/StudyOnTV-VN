@@ -11,7 +11,7 @@ import RuntimeUpdateItem, { notifyUnifiedCheckResult, type RuntimeInfo } from '.
 import { ListRow } from '@/components/ui/list';
 import DeviceAdbInstallFallback from './DeviceAdbInstallFallback';
 
-const formatTime = (value: number) => (value ? new Date(value).toLocaleString('zh-CN', { hour12: false }) : '');
+const formatTime = (value: number) => (value ? new Date(value).toLocaleString('vi-VN', { hour12: false }) : '');
 const formatShortTime = (value: number) => {
   if (!value) return '';
   const d = new Date(value);

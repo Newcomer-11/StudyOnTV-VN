@@ -3,7 +3,7 @@
   "runtimeCode": 38,
   "minHostApi": 5,
   "maxHostApi": 6,
-  "notes": "优化电视端填空与密码输入软键盘拉起兼容性，修复手机锁屏页连点 5 下进入家长页时闪回或被系统后台弹窗限制拦住的问题。",
+  "notes": "Cải thiện độ tương thích bàn phím mềm trên TV khi điền khuyết/nhập mật khẩu và khắc phục lỗi mở lối vào phụ huynh trên màn hình khóa điện thoại.",
   "publishedAt": "2026-12-27T14:22:28.657Z",
   "apk": {
     "name": "StudyOnTV-Runtime-v1.4.30.apk",

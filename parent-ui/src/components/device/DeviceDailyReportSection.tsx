@@ -137,7 +137,7 @@ export default function DeviceDailyReportSection({ sessionId, localOnly }: { ses
           lastStatus?.lastAttemptAt ? (
             <span className="inline-flex flex-wrap items-center gap-1.5">
               <Badge variant={lastStatus.ok ? 'secondary' : 'destructive'}>{lastStatus.ok ? t('device.t043') : t('device.t044')}</Badge>
-              <span>{new Date(lastStatus.lastAttemptAt).toLocaleString('zh-CN', { hour12: false })} · {lastStatus.message}</span>
+              <span>{new Date(lastStatus.lastAttemptAt).toLocaleString('vi-VN', { hour12: false })} · {lastStatus.message}</span>
             </span>
           ) : undefined
         }

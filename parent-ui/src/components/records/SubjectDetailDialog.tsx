@@ -21,7 +21,7 @@ export type SubjectSummary = {
 
 export const isUncategorizedSubject = (subject?: string) => {
   const s = String(subject || '').trim();
-  return !s || s === 'Chưa phân loại' || s === '未分类' || s === t('bank.t318');
+  return !s || s === 'Chưa phân loại' || s === t('bank.t318');
 };
 
 export default function SubjectDetailDialog({

@@ -122,7 +122,7 @@ Với công thức Toán/Lý/Hóa, ưu tiên dùng LaTeX chuẩn (trong dòng $.
                 "Gửi yêu cầu quá nhanh hoặc chạm giới hạn tốc độ, vui lòng thử lại sau"
             code == 400 && (
                 (lower.contains("messages.content.type") && lower.contains("'text'")) ||
-                    (lower.contains("image_url") && (lower.contains("not support") || lower.contains("unknown variant") || lower.contains("invalid") || lower.contains("非法"))) ||
+                    (lower.contains("image_url") && (lower.contains("not support") || lower.contains("unknown variant") || lower.contains("invalid"))) ||
                     lower.contains("does not support image") ||
                     lower.contains("vision is not supported")
                 ) ->

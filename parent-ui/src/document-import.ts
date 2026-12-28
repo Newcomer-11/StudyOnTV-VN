@@ -4,10 +4,10 @@ export function parseQuestionText(text:string):any[]{
  const chunks=normalized.split(/\n(?=\s*(?:\d+[.、．)]|【\d+】|Câu\s*\d+[.:\s)])\s*)/i).filter(Boolean);
  const questions:any[]=[];const failures:number[]=[];
  chunks.forEach((chunk,index)=>{
-  const answer=chunk.match(/(?:^|\n)\s*(?:Đáp án đúng|Đáp án|Câu trả lời|Answer|参考答案|正确答案|答案)\s*[:：]\s*([^\n]+)/i);
+  const answer=chunk.match(/(?:^|\n)\s*(?:Đáp án đúng|Đáp án|Câu trả lời|Answer)\s*[:：]\s*([^\n]+)/i);
   if(!answer){failures.push(index+1);return;}
-  const body=chunk.slice(0,answer.index).replace(/^\s*(?:\d+[.、．)]|【\d+】|Câu\s*\d+[.:\s)])\s*/i,'').trim();
-  const tip=chunk.match(/(?:^|\n)\s*(?:Giải thích|Hướng dẫn|Explanation|解析|解答)\s*[:：]\s*([\s\S]*)/i);
+  const body=chunk.slice(0,answer.index).replace(/^\s*(?:\d+[.)]|Câu\s*\d+[.:\s)])\s*/i,'').trim();
+  const tip=chunk.match(/(?:^|\n)\s*(?:Giải thích|Hướng dẫn|Explanation)\s*[:：]\s*([\s\S]*)/i);
   const pattern=/(?:^|\n|\s{1,})([A-H])[.、．:：)]\s*/g;
   const matches=[...body.matchAll(pattern)];
   const raw=answer[1].trim();
@@ -22,8 +22,8 @@ export function parseQuestionText(text:string):any[]{
    if(indices.some(i=>i<0)){failures.push(index+1);return;}
    q.type=indices.length>1?'multiple':'single';
    if(q.type==='multiple')q.correctIndices=indices;else q.k=indices[0];
-  }else if(['đúng','sai','true','false','正确','错误','对','错','√','×'].includes(rawLower)){
-   q.type='boolean';q.a=['Đúng','Sai'];q.k=['đúng','true','正确','对','√'].includes(rawLower)?0:1;
+  }else if(['đúng','sai','true','false','√','×'].includes(rawLower)){
+   q.type='boolean';q.a=['Đúng','Sai'];q.k=['đúng','true','√'].includes(rawLower)?0:1;
   }else {q.type='text';q.answers=raw.split(/[|｜]/).map(s=>s.trim()).filter(Boolean);}
   if(!q.q){failures.push(index+1);return;}questions.push(q);
  });

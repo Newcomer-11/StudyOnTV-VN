@@ -1,4 +1,4 @@
-# StudyOnTV (题了个题) robots.txt
+# StudyOnTV robots.txt
 # Explicitly welcome global & Chinese search engines and AI search / LLM crawlers.
 
 # Traditional Search Engines

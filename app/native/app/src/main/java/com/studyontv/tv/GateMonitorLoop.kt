@@ -289,7 +289,7 @@ internal fun GateService.ensureGateVisibleImpl(state: GateTickState) {
     }
     if (Foreground.learningActivity() != null && !state.floatingCoexist) {
         fullscreenConfirmed = true
-        if (gateFailures > 0) Diag.info("Gate", "gate 已由全屏学习页展示，重置 $gateFailures 次失败记录")
+        if (gateFailures > 0) Diag.info("Gate", "gate shown via fullscreen activity, reset $gateFailures failure(s)")
         gateFailures = 0
         lastGate = 0L
         lastGateError = ""
@@ -360,7 +360,7 @@ internal fun GateService.openFullscreenGateImpl(gateReason: String, forced: Bool
     val now = SystemClock.elapsedRealtime()
     val interactive = powerInteractive(fallback = false)
     if (!GatePresentation.fullscreenLaunchAllowed(interactive, screenOn, shuttingDown, now, powerExitUntil)) {
-        Diag.info("Gate", "跳过全屏学习页拉起（关机或电源键退让期 interactive=$interactive screenOn=$screenOn shuttingDown=$shuttingDown）")
+        Diag.info("Gate", "skip fullscreen launch (shutdown or power backoff interactive=$interactive screenOn=$screenOn shuttingDown=$shuttingDown)")
         false
     } else {
         lastFallbackActivityAt = now
@@ -368,9 +368,9 @@ internal fun GateService.openFullscreenGateImpl(gateReason: String, forced: Bool
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             .putExtra("reason", gateReason))
         Diag.info("Gate", when {
-            forced -> "家长已开启强制全屏学习页，跳过悬浮窗 reason=$gateReason"
-            legacySdk -> "Android 7 及以下系统改用全屏学习页 reason=$gateReason"
-            else -> "悬浮窗可能被视频层压住（探针权限+正在播放视频），改用全屏学习页 reason=$gateReason"
+            forced -> "forced fullscreen study screen enabled, skipping overlay reason=$gateReason"
+            legacySdk -> "Android 7 or lower using fullscreen study screen reason=$gateReason"
+            else -> "overlay may be covered by video layer (probe ok + playing), switching to fullscreen reason=$gateReason"
         })
         true
     }

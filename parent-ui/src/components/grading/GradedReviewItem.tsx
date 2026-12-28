@@ -9,7 +9,7 @@ import { answerOf, MathText, questionImages } from '@/components/bank/shared';
 function formatGradedTime(value: unknown) {
   const timestamp = Number(value);
   if (!Number.isFinite(timestamp) || timestamp <= 0) return '';
-  return new Date(timestamp).toLocaleString('zh-CN', {
+  return new Date(timestamp).toLocaleString('vi-VN', {
     month: 'numeric',
     day: 'numeric',
     hour: '2-digit',

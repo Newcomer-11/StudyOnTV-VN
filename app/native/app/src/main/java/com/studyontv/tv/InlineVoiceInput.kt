@@ -45,7 +45,7 @@ object InlineVoiceInput {
     fun onPermissionResult(activity: Activity, requestCode: Int, grantResults: IntArray): Boolean {
         if (requestCode != REQ_RECORD_AUDIO) return false
         val web = targetWeb.get()
-        val lang = pendingLang ?: "zh-CN"
+        val lang = pendingLang ?: "vi-VN"
         pendingLang = null
         if (web == null) return true
         if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) {

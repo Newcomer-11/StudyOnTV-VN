@@ -4,19 +4,19 @@ import { fuzzyTextMatch, scorePanelEntry } from './panel-search-match.ts';
 type Entry = { id: string; title: string; keywords: string; where: string };
 
 const entries: Entry[] = [
-  { id: 'home-unlock', title: '临时解锁 / 暂停使用 / 关闭管控', keywords: '解锁 临时 加时 暂停 关闭管控 恢复 锁屏 调整剩余时间 立即锁屏 不限时自由用 恢复定时锁屏', where: '今天' },
-  { id: 'rules-main', title: '答题换时长 / 达标自由用 / 只学习不锁屏', keywords: '题量 奖励 分钟 上限 自由用 达标 锁屏 答完奖励 过关 答题换电视', where: '怎么管' },
-  { id: 'rules-rest', title: '用太久强制休息', keywords: '强制休息 护眼与免计时 护眼 休息 eye care rest', where: '怎么管' },
-  { id: 'set-children', title: '孩子档案管理', keywords: '孩子 多孩 切换 密码', where: '设置 · 孩子' },
-  { id: 'set-speech', title: '朗读设置', keywords: '朗读 语音 发音 声音 题目 选项 答案 音色 语速 tts 引擎 deepseek azure 阿里云', where: '设置 · AI 服务' },
-  { id: 'set-speech-auto', title: '自动朗读题目', keywords: '自动朗读 朗读 出题朗读 语音', where: '规则 · 怎么答题' },
-  { id: 'set-countdown', title: '显示剩余时间角标 / 倒计时角标位置', keywords: '显示剩余时间角标 倒计时角标位置 角标位置 倒计时 角标 countdown', where: '设置 · 声音与画面' },
-  { id: 'set-font', title: '学习页字号', keywords: '学习页字号 字号 字体 放大 缩小 大小 看不清 font size scale', where: '设置 · 声音与画面' },
-  { id: 'set-security', title: '管理密码', keywords: '密码 修改密码 重置密码 安全', where: '设置 · 设备、密码与更新' },
-  { id: 'set-keepalive', title: '后台保活与权限自检', keywords: '保活 后台 自启动 电池 无障碍 悬浮窗 通知监听', where: '设置 · 设备、密码与更新' },
-  { id: 'adv-guard', title: '应用限制与防误操作', keywords: '应用访问限制 白名单 黑名单 应用管控 whitelist blacklist 不计时', where: '设置 · 高级设置' },
-  { id: 'adv-memory', title: '自动复习与错题加练', keywords: '艾宾浩斯 遗忘曲线 复习 加练 错题 spaced repetition', where: '设置 · 高级设置' },
-  { id: 'set-ai', title: 'AI 接入配置', keywords: 'ai 模型 api key deepseek 通义', where: '设置 · AI 助手与自动补题' },
+  { id: 'home-unlock', title: 'Mở khóa tạm thời / Tạm dừng / Khóa ngay', keywords: 'mở khóa thêm giờ cộng phút tạm dừng không giới hạn unlock lock', where: 'Hôm nay' },
+  { id: 'rules-main', title: 'Học đổi giờ / Đạt mục tiêu / Chỉ học không khóa', keywords: 'thưởng phút giới hạn ngày tỷ lệ đúng vượt ải quota rules', where: 'Quy tắc' },
+  { id: 'rules-rest', title: 'Nghỉ bắt buộc bảo vệ mắt', keywords: 'bảo vệ mắt nghỉ ngơi nghỉ mắt eye care rest', where: 'Quy tắc' },
+  { id: 'set-children', title: 'Hồ sơ của bé', keywords: 'bé con hồ sơ đổi bé mã pin child profile', where: 'Cài đặt · Bé' },
+  { id: 'set-speech', title: 'Cài đặt giọng đọc', keywords: 'đọc to giọng đọc âm thanh tốc độ đọc tts edge deepseek azure', where: 'Cài đặt · AI' },
+  { id: 'set-speech-auto', title: 'Tự động đọc câu hỏi', keywords: 'tự động đọc đọc to câu hỏi giọng đọc speech', where: 'Quy tắc · Cách làm bài' },
+  { id: 'set-countdown', title: 'Hiển thị đồng hồ đếm ngược / Vị trí góc', keywords: 'đếm ngược góc màn hình thời gian còn lại countdown corner', where: 'Cài đặt · Giao diện' },
+  { id: 'set-font', title: 'Cỡ chữ trang học', keywords: 'cỡ chữ phóng to thu nhỏ font size scale', where: 'Cài đặt · Giao diện' },
+  { id: 'set-security', title: 'Mật khẩu quản trị', keywords: 'mật khẩu đổi mật khẩu bảo mật password security', where: 'Cài đặt · Bảo mật' },
+  { id: 'set-keepalive', title: 'Chạy nền & Tự kiểm tra quyền', keywords: 'chạy nền tự khởi chạy pin trợ năng hiển thị đè keepalive', where: 'Cài đặt · Thiết bị' },
+  { id: 'adv-guard', title: 'Quản lý ứng dụng & Danh sách trắng', keywords: 'danh sách trắng danh sách đen chặn ứng dụng whitelist blacklist', where: 'Quy tắc · Ứng dụng' },
+  { id: 'adv-memory', title: 'Ôn tập tự động & Kho câu sai', keywords: 'lặp lại ngắt quãng ôn tập câu sai sổ câu sai spaced repetition', where: 'Quy tắc · Ôn tập' },
+  { id: 'set-ai', title: 'Cấu hình dịch vụ AI', keywords: 'ai api key deepseek openai gemini ollama', where: 'Cài đặt · AI' },
 ];
 
 const rank = (query: string) =>
@@ -26,38 +26,34 @@ const rank = (query: string) =>
     .sort((a, b) => b.score - a.score)
     .map((x) => x.id);
 
-// 1. 口语同义词与问句去噪
-assert.ok(rank('怎么改密码').slice(0, 2).includes('set-security'), '怎么改密码 应命中管理密码');
-assert.ok(rank('字太小看不清').includes('set-font'), '字太小看不清 应命中学习页字号');
-assert.equal(rank('字体大小')[0], 'set-font', '字体大小 首条应命中学习页字号');
-assert.equal(rank('护眼模式')[0], 'rules-rest', '护眼模式 首条应命中护眼休息');
-assert.ok(rank('大宝二宝怎么切').includes('set-children'), '大宝二宝 应命中孩子档案');
-assert.ok(rank('禁止玩抖音游戏').includes('adv-guard'), '禁止玩抖音游戏 应命中应用限制');
-assert.ok(rank('电视老是被杀后台').includes('set-keepalive'), '被杀后台 应命中后台保活');
-assert.ok(rank('今天不管了').includes('home-unlock'), '不管了 应命中临时解锁/不限时');
-assert.ok(rank('每次看多久做几题').includes('rules-main'), '看多久做几题 应命中怎么管规则');
-assert.ok(rank('没声音不会读题').includes('set-speech-auto'), '读题 应命中自动朗读题目');
-assert.equal(rank('朗读')[0], 'set-speech', '搜朗读首条应命中完整朗读设置而非仅含自动开关项');
-assert.ok(rank('朗读').slice(0, 2).includes('set-speech-auto'), '搜朗读前两条应包含自动朗读题目');
-assert.ok(rank('错题重练').includes('adv-memory'), '错题重练 应命中自动复习与错题加练');
+// 1. Vietnamese & English synonyms and filler removal
+assert.ok(rank('cách đổi mật khẩu').slice(0, 2).includes('set-security'), 'should match password settings');
+assert.ok(rank('chữ nhỏ quá').includes('set-font'), 'should match font scale');
+assert.equal(rank('cỡ chữ')[0], 'set-font', 'should rank font scale first');
+assert.equal(rank('bảo vệ mắt')[0], 'rules-rest', 'should rank eye care rest first');
+assert.ok(rank('chuyển hồ sơ bé').includes('set-children'), 'should match child profiles');
+assert.ok(rank('chặn ứng dụng').includes('adv-guard'), 'should match app guard');
+assert.ok(rank('chạy nền tự khởi chạy').includes('set-keepalive'), 'should match keepalive');
+assert.ok(rank('mở khóa tạm thời').includes('home-unlock'), 'should match quick unlock');
+assert.ok(rank('thưởng phút').includes('rules-main'), 'should match rules');
+assert.ok(rank('đọc to').includes('set-speech'), 'should match speech settings');
+assert.ok(rank('sổ câu sai').includes('adv-memory'), 'should match wrong book / review');
 
-// 2. 跳字子序列匹配
-assert.equal(rank('倒时位')[0], 'set-countdown', '倒时位 跳字应命中倒计时角标位置');
-assert.equal(rank('自动读题')[0], 'set-speech-auto', '自动读题 跳字应命中自动朗读题目');
+// 2. Diacritic-insensitive matching
+assert.equal(rank('co chu')[0], 'set-font', 'diacritic-free co chu should match cỡ chữ');
+assert.equal(rank('mat khau')[0], 'set-security', 'diacritic-free mat khau should match mật khẩu');
 
-// 3. 英文拼写容错
-assert.equal(rank('coundown')[0], 'set-countdown', 'coundown 拼写误差 1 字符应命中倒计时');
-assert.ok(rank('whitleist').includes('adv-guard'), 'whitleist 拼写误差应命中白名单');
-assert.ok(rank('deepsek').includes('set-ai'), 'deepsek 拼写误差应命中 AI 配置');
+// 3. English typo tolerance
+assert.equal(rank('coundown')[0], 'set-countdown', 'coundown typo should match countdown');
+assert.ok(rank('whitleist').includes('adv-guard'), 'whitleist typo should match whitelist');
+assert.ok(rank('deepsek').includes('set-ai'), 'deepsek typo should match deepseek');
 
-// 4. 无关噪声不误命中
+// 4. Noise rejection
 assert.deepEqual(rank('zzzzqqqq'), []);
-assert.deepEqual(rank('苹果香蕉梨'), []);
 
-// 5. 应用白名单短文本模糊筛选
-assert.ok(fuzzyTextMatch('网课数学', '网课 · 数学同步') > 0);
-assert.ok(fuzzyTextMatch('小视', '云视听小电视') > 0);
-assert.ok(fuzzyTextMatch('youk', 'com.youku.tv') > 0);
-assert.equal(fuzzyTextMatch('zzzz', '云视听小电视'), 0);
+// 5. App filter fuzzy matching
+assert.ok(fuzzyTextMatch('toan', 'Toán học lớp 3') > 0);
+assert.ok(fuzzyTextMatch('yout', 'com.google.android.youtube.tv') > 0);
+assert.equal(fuzzyTextMatch('zzzz', 'YouTube Kids'), 0);
 
-console.log('PASS panel-search fuzzy match: synonyms, fillers, subsequence, bigrams, typos, noise rejection');
+console.log('PASS panel-search fuzzy match (VI + EN): synonyms, fillers, diacritics, subsequence, typos, noise rejection');

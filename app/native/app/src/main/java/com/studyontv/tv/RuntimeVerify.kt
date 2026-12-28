@@ -330,7 +330,7 @@ internal object RuntimeVerify {
             try {
                 val code = conn.responseCode
                 if (code in listOf(301, 302, 303, 307, 308) && redirects++ < 6) {
-                    val loc = requireNotNull(conn.getHeaderField("Location")?.trim()?.takeIf { it.isNotEmpty() }) { "重定向缺少目标地址" }
+                    val loc = requireNotNull(conn.getHeaderField("Location")?.trim()?.takeIf { it.isNotEmpty() }) { "Thiếu địa chỉ chuyển hướng" }
                     val next = java.net.URL(current, loc)
                     require(next.protocol == "https") { "Chỉ cho phép tải qua HTTPS" }
                     current = next
@@ -339,7 +339,7 @@ internal object RuntimeVerify {
                 require(code in 200..299) { "HTTP $code" }
                 val contentType = conn.contentType.orEmpty().lowercase(Locale.US)
                 require(!contentType.startsWith("text/html") && !contentType.startsWith("application/json")) {
-                    "返回了非安装包内容($contentType)"
+                    "Nội dung trả về không phải gói cài đặt ($contentType)"
                 }
                 var checked = false
                 var total = 0L
@@ -349,16 +349,16 @@ internal object RuntimeVerify {
                         var read: Int
                         while (input.read(buf).also { read = it } > 0) {
                             total += read
-                            require(total <= 30L * 1024L * 1024L) { "热更包体积异常" }
+                            require(total <= 30L * 1024L * 1024L) { "Dung lượng gói cập nhật bất thường" }
                             if (!checked) {
                                 checked = true
-                                require(read >= 2 && buf[0] == 0x50.toByte() && buf[1] == 0x4B.toByte()) { "不是有效 APK 包" }
+                                require(read >= 2 && buf[0] == 0x50.toByte() && buf[1] == 0x4B.toByte()) { "Không phải gói APK hợp lệ" }
                             }
                             output.write(buf, 0, read)
                         }
                     }
                 }
-                require(checked && total > 0L) { "下载内容为空" }
+                require(checked && total > 0L) { "Nội dung tải xuống trống" }
                 return
             } finally {
                 conn.disconnect()
@@ -378,7 +378,7 @@ internal object RuntimeVerify {
                 val rel = entry.name.removePrefix("assets/")
                 if (rel.isEmpty() || rel.contains("..")) continue
                 val outFile = File(targetDir, rel)
-                require(outFile.canonicalPath.startsWith(canonicalRoot)) { "非法资源路径" }
+                require(outFile.canonicalPath.startsWith(canonicalRoot)) { "Đường dẫn tài nguyên không hợp lệ" }
                 outFile.parentFile?.mkdirs()
                 zip.getInputStream(entry).use { input -> outFile.outputStream().use { output -> input.copyTo(output, 32 * 1024) } }
             }

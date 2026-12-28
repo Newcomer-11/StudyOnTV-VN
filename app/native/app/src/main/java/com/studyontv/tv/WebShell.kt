@@ -144,7 +144,7 @@ class WebShell(private val context: Context) {
         create(url)
     } catch (t: Throwable) {
         if (!isWebViewUnavailable(t)) throw t
-        Diag.error("WebView", "系统缺少 WebView 组件，已降级原生提示", t)
+        Diag.error("WebView", "system WebView missing, falling back to native prompt", t)
         null
     }
 
@@ -220,7 +220,7 @@ class WebShell(private val context: Context) {
                 ) {
                     try {
                         WebView.setDataDirectorySuffix("p_${Process.myPid()}")
-                        Diag.warn("WebView", "检测到旧进程占用默认 WebView 数据目录，已自动隔离至 p_${Process.myPid()}")
+                        Diag.warn("WebView", "previous process holds default WebView data dir, isolated to p_${Process.myPid()}")
                         WebView(context)
                     } catch (_: Throwable) {
                         throw e

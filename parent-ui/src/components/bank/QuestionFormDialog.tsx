@@ -365,7 +365,7 @@ export default function QuestionFormDialog({ initial, meta, onClose, onSaved }: 
                   label={t('bank.t231')}
                   value={form.language || 'system'}
                   onChange={v => field('language', v === 'system' ? '' : v)}
-                  options={[['vi-VN', 'Tiếng Việt'], ['en-US', t('bank.t235')], ['en-GB', t('bank.t236')], ['zh-CN', t('bank.t232')], ['zh-HK', t('bank.t233')], ['system', t('bank.t237')]]}
+                  options={[['vi-VN', 'Tiếng Việt'], ['en-US', t('bank.t235')], ['en-GB', t('bank.t236')], ['system', t('bank.t237')]]}
                 />
               </Field>
               <Field label={t('bank.t238')}>

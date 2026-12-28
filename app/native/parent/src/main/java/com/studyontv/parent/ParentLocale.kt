@@ -7,9 +7,7 @@ import android.os.Build
 import java.util.Locale
 
 /**
- * 家长端独立 App 的轻量多语言运行时（零三方依赖，遵守双权限红线）：
- * - 默认 `"system"` 跟随手机系统语言；
- * - 家长可在首页语言菜单手动切换为 12 种语言之一并持久化。
+ * Parent companion app i18n runtime (Vietnamese & English only).
  */
 object ParentLocale {
     private const val PREF_FILE = "sotv_parent_prefs"
@@ -19,18 +17,8 @@ object ParentLocale {
     data class Option(val code: String, val nativeLabel: String)
 
     val OPTIONS = listOf(
-        Option("zh-CN", "简体中文"),
-        Option("zh-TW", "繁體中文"),
-        Option("en", "English"),
         Option("vi", "Tiếng Việt"),
-        Option("ja", "日本語"),
-        Option("ko", "한국어"),
-        Option("es", "Español"),
-        Option("fr", "Français"),
-        Option("de", "Deutsch"),
-        Option("ru", "Русский"),
-        Option("th", "ไทย"),
-        Option("id", "Bahasa Indonesia")
+        Option("en", "English")
     )
 
     val SUPPORTED = OPTIONS.map { it.code }
@@ -57,14 +45,7 @@ object ParentLocale {
         if (tag.isNullOrBlank()) return null
         val normalized = tag.trim().replace('_', '-')
         SUPPORTED.firstOrNull { it.equals(normalized, ignoreCase = true) }?.let { return it }
-        val lower = normalized.lowercase(Locale.ROOT)
-        val parts = lower.split('-')
-        val lang = parts.firstOrNull().orEmpty()
-        if (lang == "zh") {
-            val traditional = parts.any { it in setOf("tw", "hk", "mo", "hant") }
-            return if (traditional) "zh-TW" else "zh-CN"
-        }
-        if (lang == "in" || lang == "id") return "id"
+        val lang = normalized.lowercase(Locale.ROOT).split('-').firstOrNull().orEmpty()
         return SUPPORTED.firstOrNull { it.equals(lang, ignoreCase = true) }
     }
 
@@ -86,12 +67,7 @@ object ParentLocale {
         }
     }
 
-    fun toJavaLocale(code: String): Locale = when (code) {
-        "zh-CN" -> Locale.SIMPLIFIED_CHINESE
-        "zh-TW" -> Locale.TRADITIONAL_CHINESE
-        "id" -> Locale("in", "ID")
-        else -> Locale(code)
-    }
+    fun toJavaLocale(code: String): Locale = Locale(code)
 
     fun wrap(base: Context): Context {
         val setting = try { getSetting(base) } catch (_: Throwable) { SYSTEM }

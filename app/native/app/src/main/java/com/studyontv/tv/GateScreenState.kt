@@ -43,7 +43,7 @@ internal fun GateService.recoverWatchGapImpl() {
     val gap = WatchGap.recoverMs(beat.elapsed, beat.uptime, SystemClock.elapsedRealtime(), SystemClock.uptimeMillis())
     if (gap <= 0L) return
     DeviceRuntime.learning.consumeRecovered(gap)
-    Diag.warn("Gate", "进程被杀期间补算观看时长 ${gap / 1000} 秒（上次心跳 ${(System.currentTimeMillis() - beat.at) / 1000} 秒前）")
+    Diag.warn("Gate", "backfilled ${gap / 1000}s watch time after process kill (last heartbeat ${(System.currentTimeMillis() - beat.at) / 1000}s ago)")
 }
 
 internal fun GateService.handleScreenBroadcast(intent: Intent?) {

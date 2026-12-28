@@ -155,7 +155,7 @@ internal class RuntimeGatePolicy(
                     fallbackUntilElapsed = now + FULLSCREEN_FALLBACK_HOLD_MS
                     unconfirmedFullscreenStreak = 0
                     lastIssuedLaunchAt = -1L
-                    bridgeProvider()?.log("warn", "Gate", "全屏学习页连续 $FULLSCREEN_UNCONFIRMED_FALLBACK_LIMIT 次未上屏，自动降级为悬浮层")
+                    bridgeProvider()?.log("warn", "Gate", "fullscreen study screen unconfirmed $FULLSCREEN_UNCONFIRMED_FALLBACK_LIMIT times in a row, falling back to overlay")
                     return FullscreenAction.USE_OVERLAY
                 }
             } else {
@@ -257,7 +257,7 @@ internal class RuntimeGatePolicy(
             val key = "${pkg.orEmpty()}:${staleWhitelistReason.code}"
             if (key != lastLoggedStaleKey) {
                 lastLoggedStaleKey = key
-                bridge?.log("warn", "Gate", "白名单前台核验失效 pkg=${pkg.orEmpty()} reason=${staleWhitelistReason.code}，恢复正常计时与管控")
+                bridge?.log("warn", "Gate", "whitelist foreground check stale pkg=${pkg.orEmpty()} reason=${staleWhitelistReason.code}, resuming normal timing and lock")
             }
         } else if (lastLoggedStaleKey.isNotEmpty()) {
             lastLoggedStaleKey = ""

@@ -196,7 +196,7 @@ export default function QuestionBank({
             listenTimes: q.listenTimes != null ? String(q.listenTimes) : '5',
             listenRequired: !!q.listenRequired,
             listenRate: q.listenRate != null ? String(q.listenRate) : '',
-            language: q.language ?? 'zh-CN',
+            language: q.language ?? 'vi-VN',
             enabled: copy ? true : q.enabled,
           }
         // 新建时默认落到当前选中的题库，避免把题误放到「默认题库」

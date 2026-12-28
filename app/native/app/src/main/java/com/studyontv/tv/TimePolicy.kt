@@ -68,7 +68,7 @@ class TimePolicy(
         if (watched >= watch) {
             val restMs = config.optLong("restMinutes", 10) * 60000
             deadline("rest_deadline", restMs)
-            if (restMs > 0) Diag.warn("Rest", "已观看 ${watched / 60000} 分钟达到阈值 ${watch / 60000} 分钟但没有休息记录 → 立即开始休息（#17 死区自愈）")
+            if (restMs > 0) Diag.warn("Rest", "watched ${watched / 60000}m reached threshold ${watch / 60000}m without rest record -> starting rest immediately")
             return 0
         }
         return watch - watched

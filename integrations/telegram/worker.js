@@ -1,35 +1,32 @@
 /**
- * 「题了个题」Telegram 机器人（Cloudflare Worker，零依赖 ES module）
+ * StudyOnTV Telegram Bot (Cloudflare Worker, zero-dependency ES module)
  *
- * 消息流：
- *   Telegram → 本 Worker（校验 secret token + chat 白名单）→ cloudflared 隧道 → 电视 8099
- *
- * 需要的环境变量（用 wrangler secret put 写入，不要写进 wrangler.toml）：
- *   TELEGRAM_BOT_TOKEN        BotFather 给的机器人令牌
- *   TELEGRAM_WEBHOOK_SECRET   setWebhook 时设置的 secret_token
- *   STUDYONTV_URL             cloudflared 隧道地址，例如 https://xxx.trycloudflare.com
- *   STUDYONTV_TOKEN           家长面板生成的集成令牌（sotv_ 开头）
- *   ALLOWED_CHAT_IDS          允许使用的 chat id，逗号或空格分隔
+ * Environment secrets (configure via `wrangler secret put`):
+ *   TELEGRAM_BOT_TOKEN        Bot token from BotFather
+ *   TELEGRAM_WEBHOOK_SECRET   Secret token passed to setWebhook
+ *   STUDYONTV_URL             HTTPS tunnel URL pointing to device port 8099
+ *   STUDYONTV_TOKEN           Integration token from Parent Console (sotv_...)
+ *   ALLOWED_CHAT_IDS          Comma- or space-separated allowed Telegram chat IDs
  */
 
 const HELP_TEXT = [
-  "可用命令：",
-  "/unlock 30  临时解锁 30 分钟（1–1440，默认 30）",
-  "/lock       立即锁定，直到手动取消",
-  "/cancel     取消当前的临时解锁或暂停",
-  "/credit 10  奖励或扣减今日时长（-480–480 非零整数，如 10 或 -10）",
-  "/status     查看剩余时间和今日学习统计",
+  "Các lệnh hỗ trợ:",
+  "/unlock 30  Mở khóa tạm thời 30 phút (1–1440, mặc định 30)",
+  "/lock       Khóa ngay cho đến khi hủy thủ công",
+  "/cancel     Hủy mở khóa tạm thời hoặc tạm dừng hiện tại",
+  "/credit 10  Thưởng hoặc trừ phút hôm nay (-480 đến 480, khác 0)",
+  "/status     Xem thời gian còn lại và thống kê học hôm nay",
 ].join("\n");
 
 const REASONS = {
-  "": "可以观看",
-  locked: "家长锁定中",
-  rest: "强制休息中",
-  feedback: "等待批改结果",
-  quota: "今日配额已用完",
-  schedule: "不在可用时段",
-  rounds: "今日答题组数已用完",
-  timeup: "可看时长已用完",
+  "": "Có thể xem",
+  locked: "Phụ huynh đang khóa",
+  rest: "Đang nghỉ bắt buộc",
+  feedback: "Đang chờ chấm bài",
+  quota: "Đã hết hạn mức hôm nay",
+  schedule: "Ngoài khung giờ cho phép",
+  rounds: "Đã hết số lượt học hôm nay",
+  timeup: "Đã hết thời gian xem",
 };
 
 export default {
@@ -40,18 +37,18 @@ export default {
     }
 
     if (!env.TELEGRAM_WEBHOOK_SECRET) {
-      return jsonResponse({ ok: false, message: "Worker 未配置 TELEGRAM_WEBHOOK_SECRET" }, 500);
+      return jsonResponse({ ok: false, message: "Missing TELEGRAM_WEBHOOK_SECRET" }, 500);
     }
     const secretHeader = request.headers.get("X-Telegram-Bot-Api-Secret-Token");
     if (!safeEqual(secretHeader, env.TELEGRAM_WEBHOOK_SECRET)) {
-      return jsonResponse({ ok: false, message: "Webhook 校验失败" }, 401);
+      return jsonResponse({ ok: false, message: "Webhook verification failed" }, 401);
     }
 
     let update;
     try {
       update = await request.json();
     } catch {
-      return jsonResponse({ ok: false, message: "请求体不是合法 JSON" }, 400);
+      return jsonResponse({ ok: false, message: "Invalid JSON body" }, 400);
     }
 
     const message = update && (update.message || update.edited_message);
@@ -61,7 +58,6 @@ export default {
 
     const chatId = String(message.chat.id);
     if (!allowedChatIds(env).has(chatId)) {
-      // 不回复未授权会话，避免任何人拿到机器人后反复试探。
       return jsonResponse({ ok: true, ignored: true });
     }
 
@@ -78,7 +74,7 @@ export default {
     try {
       await sendTelegram(env, chatId, reply);
     } catch (error) {
-      console.error("回复 Telegram 失败", error && error.message ? error.message : error);
+      console.error("Telegram send failed", error && error.message ? error.message : error);
     }
     return jsonResponse({ ok: true });
   },
@@ -86,7 +82,6 @@ export default {
 
 async function handleCommand(env, text) {
   const parts = text.split(/\s+/);
-  // Telegram 群组里命令可能带 @BotName 后缀。
   const command = (parts[0] || "").split("@")[0].toLowerCase();
 
   switch (command) {
@@ -98,7 +93,7 @@ async function handleCommand(env, text) {
       const raw = parts[1];
       const minutes = raw === undefined ? 30 : Number(raw);
       if (!Number.isInteger(minutes) || minutes < 1 || minutes > 1440) {
-        return "用法：/unlock 30\n分钟数必须是 1–1440 的整数。";
+        return "Cách dùng: /unlock 30\nSố phút phải là số nguyên từ 1 đến 1440.";
       }
       const data = await deviceFetch(env, "/api/remote", {
         method: "POST",
@@ -108,8 +103,8 @@ async function handleCommand(env, text) {
       const left = data && data.learning && data.learning.override
         ? data.learning.override.remainingSeconds
         : undefined;
-      const leftText = typeof left === "number" && left >= 0 ? `，剩余 ${formatDuration(left)}` : "";
-      return `已临时解锁 ${minutes} 分钟${leftText}。到点会自动恢复原有规则。`;
+      const leftText = typeof left === "number" && left >= 0 ? `, còn lại ${formatDuration(left)}` : "";
+      return `Đã mở khóa tạm thời ${minutes} phút${leftText}. Hết giờ sẽ tự động khôi phục quy tắc.`;
     }
 
     case "/lock":
@@ -118,7 +113,7 @@ async function handleCommand(env, text) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "lock", minutes: 0 }),
       });
-      return "已立即锁定，直到在家长面板或这里发送 /cancel。";
+      return "Đã khóa ngay lập tức cho đến khi gửi /cancel hoặc mở trên bảng phụ huynh.";
 
     case "/cancel":
       await deviceFetch(env, "/api/remote", {
@@ -126,13 +121,13 @@ async function handleCommand(env, text) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "cancel" }),
       });
-      return "已取消当前的临时解锁 / 暂停，按当前规则恢复管控。";
+      return "Đã hủy mở khóa tạm thời / tạm dừng và khôi phục quy tắc hiện hành.";
 
     case "/credit": {
       const raw = parts[1];
       const minutes = raw === undefined ? NaN : Number(raw);
       if (!Number.isInteger(minutes) || minutes === 0 || minutes < -480 || minutes > 480) {
-        return "用法：/credit 10 或 /credit -10\n分钟数必须是 -480 到 480 之间的非零整数。";
+        return "Cách dùng: /credit 10 hoặc /credit -10\nSố phút phải là số nguyên khác 0 trong khoảng -480 đến 480.";
       }
       const data = await deviceFetch(env, "/api/remote", {
         method: "POST",
@@ -140,9 +135,9 @@ async function handleCommand(env, text) {
         body: JSON.stringify({ action: "credit", minutes }),
       });
       const remaining = data && data.learning ? data.learning.remainingSeconds : undefined;
-      const remainingText = typeof remaining === "number" ? `，剩余可看 ${formatDuration(remaining)}` : "";
-      const actionText = minutes > 0 ? `已奖励 ${minutes} 分钟` : `已扣减 ${Math.abs(minutes)} 分钟`;
-      return `${actionText}${remainingText}。`;
+      const remainingText = typeof remaining === "number" ? `, thời gian còn lại ${formatDuration(remaining)}` : "";
+      const actionText = minutes > 0 ? `Đã thưởng thêm ${minutes} phút` : `Đã trừ ${Math.abs(minutes)} phút`;
+      return `${actionText}${remainingText}.`;
     }
 
     case "/status": {
@@ -151,7 +146,7 @@ async function handleCommand(env, text) {
     }
 
     default:
-      return `不认识这个命令。\n\n${HELP_TEXT}`;
+      return `Không nhận diện được lệnh.\n\n${HELP_TEXT}`;
   }
 }
 
@@ -177,52 +172,52 @@ function formatState(state) {
     activeChildItem && typeof activeChildItem.name === "string" ? activeChildItem.name.trim() : "";
 
   const lines = [];
-  if (activeChildName) lines.push(`当前孩子：${activeChildName}`);
+  if (activeChildName) lines.push(`Hồ sơ hiện tại: ${activeChildName}`);
   lines.push(
-    `学习状态：${reasonText(learning.reason)}`,
-    `剩余可看：${formatDuration(learning.remainingSeconds)}`,
-    `今日已看：${used} 分钟`,
-    `今日答题：答对 ${correct} / ${answered} 题（准确率 ${accuracy}%）`,
-    `完成答题组：${rounds} 组`,
+    `Trạng thái học: ${reasonText(learning.reason)}`,
+    `Thời gian xem còn lại: ${formatDuration(learning.remainingSeconds)}`,
+    `Đã xem hôm nay: ${used} phút`,
+    `Bài làm hôm nay: đúng ${correct} / ${answered} câu (tỷ lệ ${accuracy}%)`,
+    `Số lượt hoàn thành: ${rounds} lượt`,
   );
-  if (learning.nextAtText) lines.push(`下次可用：${learning.nextAtText}`);
+  if (learning.nextAtText) lines.push(`Mở lại lúc: ${learning.nextAtText}`);
 
   const override = learning.override;
   if (override && override.mode === "unlock") {
-    lines.push(override.untilShutdown ? "临时解锁：到本次关机" : `临时解锁剩余：${formatDuration(override.remainingSeconds)}`);
+    lines.push(override.untilShutdown ? "Mở khóa tạm thời: cho tới khi tắt máy" : `Mở khóa tạm thời còn: ${formatDuration(override.remainingSeconds)}`);
   } else if (override && override.mode === "lock") {
-    lines.push("家长锁定：等待 /cancel 或到点解除");
+    lines.push("Phụ huynh đang khóa: chờ lệnh /cancel hoặc hết giờ");
   } else if (override && override.mode === "indefinite") {
-    lines.push("已持续关闭管控：等待 /cancel");
+    lines.push("Đang tạm tắt kiểm soát: chờ lệnh /cancel");
   }
   return lines.join("\n");
 }
 
 function formatDuration(seconds) {
-  if (typeof seconds !== "number" || Number.isNaN(seconds)) return "未知";
-  if (seconds < 0) return "不限时";
+  if (typeof seconds !== "number" || Number.isNaN(seconds)) return "Không rõ";
+  if (seconds < 0) return "Không giới hạn";
   const total = Math.max(0, Math.round(seconds));
-  if (total < 60) return `${total} 秒`;
+  if (total < 60) return `${total} giây`;
   const hours = Math.floor(total / 3600);
   const minutes = Math.ceil((total % 3600) / 60);
-  if (hours > 0 && minutes > 0) return `${hours} 小时 ${minutes} 分钟`;
-  if (hours > 0) return `${hours} 小时`;
-  return `${minutes} 分钟`;
+  if (hours > 0 && minutes > 0) return `${hours} giờ ${minutes} phút`;
+  if (hours > 0) return `${hours} giờ`;
+  return `${minutes} phút`;
 }
 
 function reasonText(reason) {
   if (!reason) return REASONS[""];
-  return REASONS[reason] || `未知状态（${reason}）`;
+  return REASONS[reason] || `Trạng thái khác (${reason})`;
 }
 
 async function deviceFetch(env, path, init = {}) {
   const base = String(env.STUDYONTV_URL || "").trim().replace(/\/+$/, "");
   const token = String(env.STUDYONTV_TOKEN || "").trim();
   if (!base) {
-    throw new AppError("Worker 未配置 STUDYONTV_URL，请填入 cloudflared 提供的 HTTPS 地址。");
+    throw new AppError("Chưa cấu hình STUDYONTV_URL cho Worker.");
   }
   if (!token) {
-    throw new AppError("Worker 未配置 STUDYONTV_TOKEN，请填入家长面板生成的集成令牌。");
+    throw new AppError("Chưa cấu hình STUDYONTV_TOKEN cho Worker.");
   }
 
   const controller = new AbortController();
@@ -240,9 +235,9 @@ async function deviceFetch(env, path, init = {}) {
     });
   } catch (error) {
     if (error && error.name === "AbortError") {
-      throw new AppError("连接电视超时（10 秒）。请确认电视开着、App 在运行，并且 cloudflared 隧道在线。");
+      throw new AppError("Kết nối thiết bị quá thời gian (10 giây). Hãy kiểm tra TV và đường truyền.");
     }
-    throw new AppError(`连不上电视：${base}。请确认 STUDYONTV_URL 是 cloudflared 提供的 HTTPS 隧道地址，并且隧道在线。`);
+    throw new AppError(`Không kết nối được tới ${base}. Hãy kiểm tra lại STUDYONTV_URL.`);
   } finally {
     clearTimeout(timer);
   }
@@ -258,14 +253,14 @@ async function deviceFetch(env, path, init = {}) {
   }
   if (!response.ok) throw new DeviceError(response.status, data);
   if (data === null) {
-    throw new AppError("电视返回了非 JSON 内容，请检查 STUDYONTV_URL 是否指向 8099 端口。");
+    throw new AppError("Thiết bị trả về dữ liệu không phải JSON. Hãy kiểm tra cổng 8099.");
   }
   return data;
 }
 
 async function sendTelegram(env, chatId, text) {
   const token = String(env.TELEGRAM_BOT_TOKEN || "");
-  if (!token) throw new AppError("Worker 未配置 TELEGRAM_BOT_TOKEN。");
+  if (!token) throw new AppError("Chưa cấu hình TELEGRAM_BOT_TOKEN.");
   const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -277,8 +272,8 @@ async function sendTelegram(env, chatId, text) {
   });
   if (!response.ok) {
     const detail = await response.text();
-    console.error("Telegram sendMessage 失败", response.status, detail);
-    throw new Error("Telegram 回复失败");
+    console.error("Telegram sendMessage failed", response.status, detail);
+    throw new Error("Telegram reply failed");
   }
 }
 
@@ -294,19 +289,19 @@ function allowedChatIds(env) {
 function describeError(error) {
   if (error instanceof DeviceError) {
     if (error.status === 401) {
-      return "集成令牌无效或已吊销。请在家长面板重新生成令牌，并更新 Worker 的 STUDYONTV_TOKEN。";
+      return "Integration Token không hợp lệ hoặc đã bị thu hồi. Hãy tạo lại trên bảng phụ huynh và cập nhật STUDYONTV_TOKEN.";
     }
     if (error.status === 403) {
-      return "集成令牌权限不足：控制命令需要「控制」权限，/status 需要「只读」权限。";
+      return "Integration Token thiếu quyền: lệnh điều khiển cần quyền điều khiển, /status cần quyền chỉ đọc.";
     }
     if (error.status === 429) {
-      return "请求太频繁：设备端限流 240 次/分钟，请稍后再试。";
+      return "Gửi yêu cầu quá nhanh (giới hạn 240 lần/phút). Vui lòng thử lại sau.";
     }
-    const detail = error.data && error.data.message ? `：${error.data.message}` : "";
-    return `电视返回 ${error.status}${detail}`;
+    const detail = error.data && error.data.message ? `: ${error.data.message}` : "";
+    return `Thiết bị phản hồi mã ${error.status}${detail}`;
   }
   if (error instanceof AppError) return error.message;
-  return "处理命令时出错，请稍后重试。";
+  return "Có lỗi xảy ra khi xử lý lệnh. Vui lòng thử lại sau.";
 }
 
 function jsonResponse(body, status = 200) {
@@ -334,7 +329,7 @@ class AppError extends Error {
 
 class DeviceError extends Error {
   constructor(status, data) {
-    super(`设备返回 ${status}`);
+    super(`Device returned ${status}`);
     this.name = "DeviceError";
     this.status = status;
     this.data = data;

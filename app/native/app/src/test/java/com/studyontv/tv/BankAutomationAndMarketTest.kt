@@ -56,11 +56,11 @@ class BankAutomationAndMarketTest {
 
     @Test
     fun bankAutomationDetectsPermanentFailuresAndBacksOffTransientErrors() {
-        assertTrue(BankAutomation.isPermanentAutoAiFailure(IllegalStateException("API Key 无效或没有权限，请检查密钥是否填写正确")))
-        assertTrue(BankAutomation.isPermanentAutoAiFailure(IllegalStateException("账户余额不足，请先到服务商平台充值后再试")))
-        assertTrue(BankAutomation.isPermanentAutoAiFailure(IllegalStateException("接口地址或模型名称不存在（HTTP 404）")))
-        assertFalse(BankAutomation.isPermanentAutoAiFailure(IllegalStateException("连接 api.deepseek.com 超时")))
-        assertFalse(BankAutomation.isPermanentAutoAiFailure(IllegalStateException("模型没有按要求返回 JSON：")))
+        assertTrue(BankAutomation.isPermanentAutoAiFailure(IllegalStateException("API Key không hợp lệ hoặc không có quyền truy cập")))
+        assertTrue(BankAutomation.isPermanentAutoAiFailure(IllegalStateException("Số dư tài khoản không đủ, vui lòng nạp thêm")))
+        assertTrue(BankAutomation.isPermanentAutoAiFailure(IllegalStateException("Địa chỉ API hoặc tên mô hình không tồn tại (HTTP 404)")))
+        assertFalse(BankAutomation.isPermanentAutoAiFailure(IllegalStateException("Kết nối api.deepseek.com quá thời gian")))
+        assertFalse(BankAutomation.isPermanentAutoAiFailure(IllegalStateException("Mô hình không trả về JSON đúng định dạng:")))
 
         assertEquals(15 * 60_000L, BankAutomation.computeAutoAiBackoffMs(1))
         assertEquals(30 * 60_000L, BankAutomation.computeAutoAiBackoffMs(2))

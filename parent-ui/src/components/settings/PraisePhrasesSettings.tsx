@@ -10,9 +10,6 @@ import { SaveStatus, type SaveState } from '@/components/ui/save-status';
 import { Textarea } from '@/components/ui/textarea';
 import { ListFold } from '@/components/ui/list';
 
-const LEGACY_ZH_PRAISE = ['太棒了！', '答对啦！', '完全正确！', '真厉害！', '好样的，继续保持！', '漂亮！你越来越熟练了'];
-const LEGACY_ZH_ENCOURAGE = ['没关系，记住正确答案就好', '差一点点，下一题加油！', '错误也是学习的一部分', '别灰心，再接再厉！'];
-
 const lines = (v: string) => v.split('\n').map(s => s.trim()).filter(Boolean);
 const sameList = (a: string[], b: string[]) => a.length === b.length && a.every((v, i) => v === b[i]);
 const phraseError = (items: string[]) => {
@@ -28,8 +25,8 @@ export default function PraisePhrasesSettings({ state, sessionId }: { state: any
   const config = state?.config;
   const defaultPraise = () => [t('feedback.praise1'), t('feedback.praise2'), t('feedback.praise3'), t('feedback.praise4'), t('feedback.praise5'), t('feedback.praise6')];
   const defaultEncourage = () => [t('feedback.encourage1'), t('feedback.encourage2'), t('feedback.encourage3'), t('feedback.encourage4')];
-  const isDefaultPraise = (list?: string[]) => !list || list.length === 0 || sameList(list, LEGACY_ZH_PRAISE) || sameList(list, defaultPraise());
-  const isDefaultEncourage = (list?: string[]) => !list || list.length === 0 || sameList(list, LEGACY_ZH_ENCOURAGE) || sameList(list, defaultEncourage());
+  const isDefaultPraise = (list?: string[]) => !list || list.length === 0 || sameList(list, defaultPraise());
+  const isDefaultEncourage = (list?: string[]) => !list || list.length === 0 || sameList(list, defaultEncourage());
 
   const [praise, setPraise] = useState('');
   const [encourage, setEncourage] = useState('');

@@ -1,186 +1,182 @@
 <div align="center">
 
-# 题了个题 · 平板 / 手机 / TV
+# StudyOnTV · Máy tính bảng / Điện thoại / Android TV
 
-### 先学再看 · 让每一点进步被看见
+### Học trước, xem sau · Thấy rõ từng bước tiến bộ của bé
 
-**Learn first. Watch later.** · 支持 Android 5.0+ 平板、手机与电视，无需自建服务器
+**Learn first. Watch later.** · Ứng dụng **kiểm soát thời gian xem TV cho trẻ** và **quản lý màn hình Android TV / Google TV / máy tính bảng** hoàn toàn cục bộ, không cần tự dựng máy chủ.
 
-[![Release](https://img.shields.io/github/v/release/chadyi/StudyOnTV?style=for-the-badge&label=Release)](https://github.com/chadyi/StudyOnTV/releases/latest)
-[![Platform](https://img.shields.io/badge/Android-5.0%2B-3DDC84?style=for-the-badge&logo=android)](https://github.com/chadyi/StudyOnTV)
-[![Website](https://img.shields.io/badge/官网-在线体验-d8f45c?style=for-the-badge)](https://chadyi.github.io/StudyOnTV/)
+[![Repo](https://img.shields.io/badge/GitHub-Newcomer--11%2FStudyOnTV--VN-181717?style=for-the-badge&logo=github)](https://github.com/Newcomer-11/StudyOnTV-VN)
+[![Platform](https://img.shields.io/badge/Android-5.0%2B-3DDC84?style=for-the-badge&logo=android)](https://github.com/Newcomer-11/StudyOnTV-VN)
+[![Languages](https://img.shields.io/badge/Ng%C3%B4n%20ng%E1%BB%AF-Ti%E1%BA%BFng%20Vi%E1%BB%87t%20%7C%20English-2563EB?style=for-the-badge)](./README.en.md)
+[![License](https://img.shields.io/badge/license-Personal%20Use%20Only-orange?style=for-the-badge)](./LICENSE)
 
 </div>
 
 ---
 
-**简体中文** · [繁體中文](./README.zh-TW.md) · [English](./README.en.md) · [Tiếng Việt](./README.vi.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Español](./README.es.md) · [Français](./README.fr.md) · [Deutsch](./README.de.md) · [Русский](./README.ru.md) · [ไทย](./README.th.md) · [Bahasa Indonesia](./README.id.md)
-
-## 安装与版本
-
-- [**GitHub Release**](https://github.com/chadyi/StudyOnTV/releases/latest)：首选，含全部安装包
-- [**Gitee 镜像**](https://gitee.com/chadyi/StudyOnTV)：代码、Tag 与安装包同步，适合国内下载；共享题库镜像见 [StudyOnTV-banks](https://gitee.com/chadyi/StudyOnTV-banks)
-- **蒲公英备用下载**：[家长管理端](https://www.pgyer.com/tilegetijiazhangduan) · [手机 / 平板版](https://www.pgyer.com/StudyOnTVMobile) · [TV 版](https://www.pgyer.com/StudyOnTVTV)
-
-| 版本 / 入口 | 安装位置 | 安装方式与所需权限 | 主要用途 | 联网策略 |
-|---|---|---|---|---|
-| **TV 版** | 智能电视、盒子、投影仪 | 用家长端 App 无线推送，或 U 盘 / 电脑 ADB；按需开悬浮窗、无障碍、使用情况访问 | 方向键答题与闪卡背诵、屏幕时长管控、内置局域网服务 | 本地优先，在线题库 / AI / 语音按需开启 |
-| **手机 / 平板版** | 孩子用的安卓手机或平板 | 直接下载 APK 安装；按需开悬浮窗、无障碍、使用情况访问 | 触屏 / 手写 / 语音作答、防小窗与画中画绕过、应用时长管控 | 本地优先，在线题库 / AI / 语音按需开启 |
-| **独立家长端 App** | 家长安卓手机 | 直接安装；仅需 `INTERNET` 与网络状态，零敏感权限 | 自动发现家中设备、免 U 盘免电脑无线 ADB 给电视装机与一键配权、多设备管理 | 仅局域网直连，可选外网反代 |
-| **浏览器管理面板** | iPhone / 电脑 / 任意手机浏览器 | 无需安装，扫码访问 `http://<设备IP>:8099/admin/` | 管理规则、题库、批改与学情 | 同 Wi-Fi 局域网直连 |
-| **EU 仅本地隐私版** | 电视 / 平板 / 手机 | 同标准版 | 编译期阻断更新、在线题库、节假日、云端 AI 与语音等全部公网请求 | 100% 离线零外联 |
-
-首次打开设置管理密码，权限按需开启，也可先用纯学习模式稍后再开权限。覆盖升级直接安装，切勿先卸载旧版。完整步骤与各品牌电视开调试路径见 [docs/install.md](./docs/install.md)。
+**Tiếng Việt** · [English](./README.en.md)
 
 ---
 
-## 功能矩阵
+## Tải xuống & Cài đặt
 
-题库、规则、学习记录与加练池全部保存在被控设备本地，不依赖自建服务器或账号体系：
+Cài đúng phiên bản APK cho từng thiết bị trong gia đình (dùng chung định dạng ngân hàng đề và quy tắc học tập):
 
-| 模块 | 已支持能力 |
-|---|---|
-| **学习与记忆** | • **5 种题型**：单选、多选、判断、填空、主观题；内置 KaTeX 离线渲染 LaTeX 公式<br>• **多端作答**：电视方向键原生操作，平板与手机支持触屏、页内手写板与语音输入<br>• **4 种玩法 + 纯学习模式**：按组闯关、连续答对、答满 N 题计次、自由练习，支持一键切换「纯学习不锁屏」<br>• **记忆与复习**：自主学习中心、先背再测与艾宾浩斯 SM-2 间隔重复闪卡，支持「全部题 / 仅错题」范围<br>• **出题策略**：覆盖优先、新题优先、错题优先、随机出题；支持答错自动换题、按年级独立选科目、孩子自选年级、星级时长奖励与公益视频穿插 |
-| **题库、朗读与 AI** | • **开箱题库与文件导入**：内置 50 道示例题，涵盖唐诗填空、100 以内加减法与英语基础单词；支持 Word `.docx`、PDF、Excel / CSV、Markdown、JSON 批量导入及 JSON 导出分享<br>• **在线与自动同步**：内置共享题库广场，自动切换 GitHub / Gitee 镜像；支持自定义题库源与定时拉取<br>• **BYOK AI 与 Agent**：内置 DeepSeek、通义千问、智谱、Kimi、硅基流动、OpenAI、本地 Ollama 预设；支持错题举一反三出题、主观题手动 / Agent / 多模态手写批改，也可将 [局域网接口](./docs/ai-api.md) 发给 Agent 直接写题<br>• **语音朗读与识别**：支持系统 TTS、Edge 神经语音与 DeepSeek 语音自动读题及解析，支持语音答题 |
-| **时间与管控规则** | • **时长与组数**：每日总上限、每次答题解锁分钟数、每日最多组数、每日与开机免费额度<br>• **精细时段**：按周半小时网格设置「仅时段内可用」或「仅时段内需要答题」，时段外自由看不扣时长；可选节假日按周日时间与独立时区<br>• **特殊场景**：网课时段放行或计入、大人豁免时段、不计时应用白名单、定时护眼休息提醒<br>• **临时解锁**：家长一键按分钟放行、直到关机失效并识别电视息屏与假关机，或暂不限制 |
-| **防绕过与后台保活** | • **防修改与防卸载**：锁定时禁止进入系统设置，家长验证后临时放行；支持防抢卸、可选设备管理员防卸载与隐藏桌面图标，标题连点 5 次或方向键「上」短按 5 次可重新打开验证入口<br>• **移动端防小窗**：手机和平板答题期间自动隐藏第三方悬浮小窗，并识别遮盖抖音等应用的系统画中画与厂商自由小窗<br>• **音视频与电源键**：弹题时暂停播放器并按需静音兜底，解锁后恢复音量；任意界面不拦截遥控器电源键<br>• **保活与排障**：接收开机与覆盖升级广播、双通道看门狗与同步自愈；保活页按电视与手机分别给出设置路径和可复制 ADB 命令 |
-| **多孩子与学情推送** | • **多孩子隔离**：单台设备可建多个孩子档案，题库范围、规则、错题本、复习进度与观看时长完全独立，支持切换 PIN 锁<br>• **学情诊断**：记忆成熟度分布、题库覆盖率、分科目掌握度、近 14 天练习趋势与未来 7 天待复习预测<br>• **错题与加练**：自动沉淀错题本，支持累计答错自动加练与手动挑题加入加练池，跨天和重启均保留<br>• **每日学习日报**：定时推送今日答题量、正确率与观看时长到企业微信、飞书、钉钉、Bark、Server酱或自定义 Webhook |
-| **多端协作与多语言** | • **局域网发现与同步**：UDP + mDNS 自动发现设备；多台电视和平板间一键同步题库、规则与孩子档案<br>• **备份与迁移**：支持全量 JSON 备份导出与跨设备增量合并导入<br>• **开放集成与多语言**：提供带鉴权的局域网 REST API，支持 Home Assistant 联动；四端内置 **12 种语言**，跟随系统并支持随时切换，深浅外观自适应 |
+- [**Tải hoặc tự biên dịch các bản APK từ kho mã nguồn**](https://github.com/Newcomer-11/StudyOnTV-VN)
+  - **Bản TV (`tv`)**: Dành cho Android TV, Google TV, TV Box, máy chiếu thông minh.
+  - **Bản Điện thoại / Máy tính bảng (`mobile`)**: Dành cho điện thoại và máy tính bảng Android của bé.
+  - **Ứng dụng Phụ huynh (`parent`)**: Cài trên điện thoại Android của phụ huynh để tự động dò thiết bị trong mạng LAN, cài đặt không dây và cấp quyền ADB cho TV mà không cần USB hay máy tính.
+  - **Phiên bản riêng tư Local-Only (`-PlocalOnly=true`)**: Bản dựng không kết nối internet ngoài, phù hợp cho gia đình ưu tiên quyền riêng tư tuyệt đối (tắt kiểm tra cập nhật trực tuyến và gửi báo cáo ra ngoài).
 
-[玩法说明](./docs/gameplay.md) · [新增需求使用说明](./docs/feature-requests.md) · [后台恢复与 tv-vigil 分析](./docs/background-recovery.md) · [iPad / 旧 Android / MAXHUB 支持范围](./docs/platform-support.md) · [题库与批改 API](./docs/ai-api.md) · [家庭自动化联动](./docs/integration.md) · [与 Home Assistant 联动](./docs/home-assistant.md) · [远程管理电视](./docs/remote-access.md) · [示例题库](./data/banks/open-play.json) · [题库格式参考](./docs/question-format.md)
+**Cách cài đặt nhanh**:
+- **Điện thoại / Máy tính bảng của bé**: Tải và cài trực tiếp APK bản `mobile`.
+- **Android TV / Google TV**: Bật *Tùy chọn nhà phát triển* và *Gỡ lỗi qua mạng (ADB)* trên TV, sau đó dùng ứng dụng **StudyOnTV Phụ huynh** trên điện thoại Android cùng Wi-Fi để cài đặt không dây và cấp quyền một chạm (hoặc cài qua USB / máy tính bằng `adb install`).
+- **Phụ huynh dùng iPhone hoặc máy tính**: Không cần cài thêm ứng dụng; chỉ cần quét mã QR hoặc mở địa chỉ mạng LAN hiển thị trên TV bằng trình duyệt.
+
+Mở lần đầu để đặt mật khẩu quản trị và cấp quyền theo nhu cầu (cũng có thể dùng chế độ **Chỉ học, không khóa màn hình** trước). Khi nâng cấp phiên bản mới, cài đè trực tiếp, không gỡ bản cũ để giữ nguyên dữ liệu.
+
+👉 **[Xem hướng dẫn cài đặt chi tiết & bật gỡ lỗi trên từng hãng TV → docs/install.md](./docs/install.md)**
 
 ---
 
-## 截图
+## Tính năng nổi bật
+
+StudyOnTV giúp trẻ **học bài trước khi xem TV**: hoàn thành nhiệm vụ học tập để mở khóa thời gian giải trí, hết giờ lại hiện bài học tiếp theo. Máy tính bảng và điện thoại hỗ trợ cảm ứng, công thức toán, nhập giọng nói và viết tay; TV tối ưu hoàn toàn cho điều khiển từ xa. Toàn bộ ngân hàng câu hỏi, quy tắc và lịch sử học tập được lưu cục bộ ngay trên thiết bị.
+
+- **Luyện đề ngoại tuyến đa dạng câu hỏi**: Hỗ trợ trắc nghiệm một đáp án, nhiều đáp án, đúng/sai, điền khuyết và tự luận; hiển thị công thức toán **LaTeX ngoại tuyến** sắc nét (KaTeX đóng gói sẵn).
+- **Flashcard lặp lại ngắt quãng (Spaced Repetition)**: Chế độ *Học trước làm sau* ưu tiên ôn tập các câu đến hạn theo đường cong ghi nhớ, tự điều chỉnh lịch ôn theo mức độ thành thạo và giữ nguyên tiến độ sau khi khởi động lại.
+- **Kho câu sai & Luyện thêm bền vững**: Câu trả lời sai tự động gom vào Sổ câu sai; khi sai chạm ngưỡng, hệ thống tự thêm vào hàng đợi luyện thêm (không mất khi đổi ngày hay khởi động lại).
+- **Chế độ chơi & Phần thưởng linh hoạt**: Vượt ải theo nhóm câu, đúng liên tiếp hoặc luyện tập tự do; thưởng phút xem theo độ khó 1–5 sao mà vẫn tuân thủ giới hạn tổng thời gian mỗi ngày.
+- **Chấm bài tự luận & viết tay bằng AI hoặc thủ công**: Phụ huynh tự chấm, dùng Agent qua API nội bộ, hoặc kết nối tùy chọn với OpenAI, Gemini, DeepSeek hay **Ollama / LM Studio cục bộ**.
+- **Tối ưu cho Android TV & Điều khiển từ xa**: Điều hướng D-pad mượt mà, chế độ Tối/Sáng, tự tạm dừng phát video và tắt tiếng nền khi màn hình học xuất hiện, sau đó khôi phục lại trạng thái âm thanh ban đầu khi mở khóa.
+- **Bảo vệ chống vượt rào & Ẩn biểu tượng**: Tùy chọn khóa Cài đặt hệ thống (cần mật khẩu phụ huynh để mở tạm), chống gỡ cài đặt bằng Quản trị thiết bị, ẩn biểu tượng trên màn hình chính và tự khởi chạy lại khi bật TV.
+- **Tích hợp Nhà thông minh (Home Assistant) & Báo cáo hằng ngày**: Hỗ trợ API cục bộ có token phân quyền và Webhook gửi báo cáo học tập hằng ngày.
+- **Hỗ trợ song ngữ Tiếng Việt & Tiếng Anh**: Mặc định Tiếng Việt trên cả TV, điện thoại, ứng dụng phụ huynh và bảng web, hỗ trợ chuyển đổi nhanh sang Tiếng Anh trong Cài đặt.
+
+[Mục lục tài liệu](./docs/README.md) · [Hướng dẫn cài đặt](./docs/install.md) · [Quy tắc chơi](./docs/gameplay.md) · [API Ngân hàng đề & Chấm bài](./docs/ai-api.md) · [Tích hợp Home Assistant](./docs/home-assistant.md) · [Ngân hàng đề mẫu](./data/banks/open-play.json) · [Định dạng câu hỏi](./docs/question-format.md)
+
+---
+
+## Ảnh chụp màn hình
 
 <div align="center">
-<img src="./docs/screenshots/tablet-hub.png" width="780" alt="自主学习中心"><br><sub>自主学习中心 · 记忆复习、错题先背再测、闪卡背诵与闯关刷题</sub><br><br>
-<img src="./docs/screenshots/tablet-quiz.png" width="780" alt="平板公式与主观题作答"><br><sub>平板学习 · 公式、语音与文字作答</sub><br><br>
-<img src="./docs/screenshots/tablet-handwriting.png" width="780" alt="平板手写作答"><br><sub>页内手写作答 · 可提交家长、Agent 或多模态模型批改</sub><br><br>
+<img src="./docs/screenshots/vi/tablet-hub.png" width="780" alt="Trung tâm tự học trên máy tính bảng"><br><sub>Trung tâm tự học · Ôn tập trí nhớ, học lại câu sai, flashcard và luyện đề</sub><br><br>
+<img src="./docs/screenshots/vi/tablet-quiz.png" width="780" alt="Luyện đề ngoại tuyến trên máy tính bảng"><br><sub>Học trên máy tính bảng · Công thức LaTeX ngoại tuyến, giọng nói và nhập liệu</sub><br><br>
+<img src="./docs/screenshots/vi/tablet-handwriting.png" width="780" alt="Bảng viết tay trên máy tính bảng"><br><sub>Viết tay trực tiếp · Gửi phụ huynh hoặc AI nhận diện ảnh chấm bài</sub><br><br>
 <table><tr>
-<td align="center"><img src="./docs/screenshots/phone-quiz.png" width="280" alt="手机公式与主观题作答"><br><sub>手机学习 · 与平板共用题库和规则</sub></td>
-<td align="center"><img src="./docs/screenshots/parent-review.png" width="280" alt="家长批改与 AI 设置"><br><sub>家长批改与 AI 自动批改</sub></td>
+<td align="center"><img src="./docs/screenshots/vi/phone-quiz.png" width="280" alt="Học trên điện thoại"><br><sub>Học trên điện thoại · Dùng chung ngân hàng đề & quy tắc</sub></td>
+<td align="center"><img src="./docs/screenshots/vi/parent-review.png" width="280" alt="Phụ huynh chấm bài & AI"><br><sub>Chấm bài & AI tự động chấm</sub></td>
 </tr></table>
 
 <br>
 
-<img src="./docs/screenshots/tv-quiz.png" width="780" alt="电视端答题">
-<br><sub>电视端答题 · 遥控器方向键选题，支持题目朗读</sub>
+<img src="./docs/screenshots/vi/tv-quiz.png" width="780" alt="Làm bài trên Android TV">
+<br><sub>Học trên Android TV · Chọn đáp án bằng điều khiển từ xa, hỗ trợ đọc câu hỏi</sub>
 
 <br><br>
 
-<img src="./docs/screenshots/tv-flashcard.png" width="780" alt="电视端艾宾浩斯闪卡背诵">
-<br><sub>艾宾浩斯闪卡背诵 · 翻看解析并按熟练度自动安排下次复习间隔</sub>
-
-<br><br>
-
-<img src="./docs/screenshots/tv-pair.png" width="780" alt="家长扫码连接">
-<br><sub>家长用手机扫码，同一个 WiFi 即可管理</sub>
-
-<br><br>
-
-<img src="./docs/screenshots/tv-lock-schedule.png" width="780" alt="未到可用时段">
-<br><sub>未到可用时段时停留提示页，显示下次可用日期和时间</sub>
+<img src="./docs/screenshots/vi/tv-flashcard.png" width="780" alt="Flashcard lặp lại ngắt quãng trên TV">
+<br><sub>Flashcard lặp lại ngắt quãng · Xem giải thích và tự lên lịch ôn theo độ thành thạo</sub>
 
 <br><br>
 
 <table><tr>
-<td align="center"><img src="./docs/screenshots/parent-home.png" width="220" alt="家长首页与临时解锁"><br><sub>首页状态 · 一键临时解锁与近 7 天记录</sub></td>
-<td align="center"><img src="./docs/screenshots/parent-rules.png" width="220" alt="按周设置可用时间"><br><sub>学习计划 · 按周时段与节假日同步</sub></td>
-<td align="center"><img src="./docs/screenshots/parent-wrongbook.png" width="220" alt="错题库与加练池"><br><sub>错题库 · 一键加入加练池</sub></td>
+<td align="center"><img src="./docs/screenshots/vi/parent-home.png" width="220" alt="Trang chủ phụ huynh & mở khóa nhanh"><br><sub>Trang chủ · Mở khóa nhanh & lịch sử 7 ngày</sub></td>
+<td align="center"><img src="./docs/screenshots/vi/parent-wrongbook.png" width="220" alt="Kho câu sai & luyện thêm"><br><sub>Kho câu sai · Thêm vào luyện thêm một chạm</sub></td>
+<td align="center"><img src="./docs/screenshots/vi/parent-ai-generate.png" width="220" alt="AI tạo câu hỏi ôn tập"><br><sub>AI tạo đề · Sinh biến thể từ câu sai</sub></td>
 </tr></table>
 
 <br>
 
 <table><tr>
-<td align="center"><img src="./docs/screenshots/parent-bank.png" width="220" alt="题库管理"><br><sub>题库管理 · 分库筛选与公式预览</sub></td>
-<td align="center"><img src="./docs/screenshots/parent-ai-generate.png" width="220" alt="AI 错题举一反三出题"><br><sub>AI 智能出题 · 错题举一反三</sub></td>
-<td align="center"><img src="./docs/screenshots/parent-log.png" width="220" alt="学情诊断与分科掌握度"><br><sub>学情诊断 · 记忆成熟度与分科掌握</sub></td>
+<td align="center"><img src="./docs/screenshots/vi/parent-log.png" width="340" alt="Thống kê và đánh giá học lực"><br><sub>Đánh giá học lực · Độ chín trí nhớ & nắm vững theo môn</sub></td>
 </tr></table>
 
 <br>
 
-<img src="./docs/screenshots/parent-desktop.png" width="780" alt="电脑上的家长管理面板"><br><sub>电脑管理 · 规则、题库、批改与学情总览</sub>
+<img src="./docs/screenshots/vi/parent-desktop.png" width="780" alt="Bảng điều khiển phụ huynh trên máy tính"><br><sub>Quản lý trên máy tính · Quy tắc, ngân hàng đề, chấm bài và thống kê tổng quan</sub>
 
 </div>
 
 ---
 
-## 工作原理
+## Phụ huynh có thể thiết lập gì?
 
-```
-被控设备 App · 手机/平板包或独立 TV 包
-├── 内置学习页：答题 / 锁屏 / 扫码页，离线可用
-├── 内置 HTTP 服务：局域网 8099 端口
-└── 本地 SQLite：规则 + 题库 + 事件记录
-
-家长端 · 浏览器或独立家长端 App
-└── 扫码或局域网发现 → http://<设备IP>:8099/admin/ → 密码或令牌鉴权
-```
-
-扫码仅打开局域网地址，管理面板和局域网 API 均需密码或令牌验证。
-
----
-
-## FAQ
-
-**Q：孩子把 App 强退了怎么办？**
-A：按设备条件开启悬浮窗或无障碍并允许后台运行。系统强制停止应用、撤销权限或卸载会影响管控，重新打开后可在家长设置中调整权限。
-
-**Q：支持开机自启动吗？**
-A：已接入 Android 开机与部分快速开机广播。先打开 App 完成首次设置，并按厂商要求允许自启动与后台运行。小米等电视的遥控器待机、厂商清后台未必发送开机广播，需在实机验证，详见 [安装指南](./docs/install.md)。
-
-**Q：支持哪些设备？**
-A：Android 5.0+ 平板、手机和电视，厂商后台限制需在实机确认；鸿蒙 NEXT、Tizen、webOS 待支持。已实测机型见 [设备兼容性汇总](./docs/device-compat.md)。
-
-**Q：数据会传到网上吗？**
-A：题库和记录保存在被控设备。仅在家长主动开启 AI 批改或日报推送后，才会向所配置地址发起请求；项目第三方统计配置见 [统计说明](./docs/analytics.md)。
-
-**Q：更换电视会丢数据吗？**
-A：在手机管理页导出 JSON 备份，换电视后导入即可。
-
-[查看更多常见问题 → 官方 FAQ](https://chadyi.github.io/StudyOnTV/faq/)
-
----
-
-## 技术栈
-
-| 层 | 技术 |
+| Mục cài đặt | Mô tả |
 |---|---|
-| Android 原生 | Kotlin，零第三方运行时依赖 |
-| 学习页面 | 原生 ES5 + CSS，兼容老旧 WebView |
-| 家长管理页 | React + shadcn/ui |
-| 本地存储 | Android 内置 SQLite |
-| 局域网通信 | Kotlin ServerSocket，HTTP/1.1 |
+| Giới hạn xem mỗi ngày | Hết giờ sẽ khóa máy trong ngày và tự đặt lại vào hôm sau |
+| Thưởng mỗi lượt học | Hoàn thành một lượt bài tập để mở khóa số phút xem tương ứng |
+| Số câu mỗi lượt & Tỷ lệ đạt | Tùy chỉnh độ dài lượt học và tỷ lệ trả lời đúng tối thiểu |
+| Giới hạn số lượt mỗi ngày | Hoàn thành đủ số lượt tối đa trong ngày sẽ khóa |
+| Khung giờ hoạt động | Chỉ cho xem trong giờ quy định, hoặc chỉ yêu cầu làm bài trong giờ kiểm soát (ngoài giờ xem tự do); hỗ trợ lịch theo tuần, qua đêm và ngày lễ |
+| Bảo vệ Cài đặt hệ thống | Chặn vào Cài đặt trong giờ kiểm soát; phụ huynh nhập mật khẩu để mở tạm 2 phút |
+| Lặp lại ngắt quãng | Ưu tiên rút các câu đến hạn ôn tập trước khi ra câu mới |
+| Ưu tiên câu sai | Câu làm sai được ưu tiên ra lại để củng cố kiến thức |
+| Thưởng theo độ khó | Cấu hình thời gian thưởng riêng cho câu hỏi 1–5 sao |
+| Phạt luyện thêm khi sai | Tích lũy đủ số câu sai sẽ tự cộng thêm bài vào hàng đợi luyện thêm |
+| Chấm tự luận | Phụ huynh tự chấm, Agent hoặc API AI (tùy chỉnh điểm đạt và tiêu chí) |
 
 ---
 
-## 交流群
+## Ngân hàng đề
 
-<div align="center">
-
-<img src="./docs/wechat-group-3.png" width="220" alt="家长交流三群微信二维码">
-
-**家长交流群 3** · 使用问题、设备兼容和功能建议都可以在群里聊<br>
-<sub>微信群二维码 7 天内有效，过期请在 <a href="https://github.com/chadyi/StudyOnTV/issues">Issues</a> 留言索取，也欢迎直接在 Issues 反馈</sub>
-
-</div>
+- Thêm, xóa câu hỏi ngay trên điện thoại, hiệu lực tức thì
+- **Ngân hàng đề trực tuyến**: Trong bảng điều khiển, vào “Ngân hàng đề → Ngân hàng đề trực tuyến” để nhập trực tiếp từ kho đề chia sẻ, hoặc thêm nguồn đề riêng của bạn
+- **Xuất JSON** gửi cho phụ huynh khác, đối phương chỉ cần dán vào mục “Nhập” là dùng ngay
+- Tích hợp sẵn **50 câu hỏi Tiếng Việt tiểu học**: Toán học, Tiếng Việt (ca dao, tục ngữ, chính tả), Tiếng Anh cơ bản và Khoa học tự nhiên
+- Cho AI tạo đề hàng loạt: gửi [hướng dẫn API](./docs/ai-api.md) cho AI Agent để ghi câu hỏi thẳng vào thiết bị được quản lý
 
 ---
 
-## 社区建议与致谢
+## Kiến trúc hoạt động & Bảo mật
 
-- [LINUX DO](https://linux.do) **xiuweng**：提出手机管控、隐藏手势重开管理入口、答错累计加练与重启保留加练池。
-- [LINUX DO](https://linux.do) **free-swimming**：提出题目星级难度与分难度时长奖励。
-- **[Issue #2](https://github.com/chadyi/StudyOnTV/issues/2)**：补充修改密码、AI 服务预设与连接测试，改进题库管理，图表与公式按需加载。
-- **[Issue #3](https://github.com/chadyi/StudyOnTV/issues/3)**：答题结果放在题目下方，显示正确答案、解析与鼓励语并由孩子手动继续，加强后台音频处理。
-- **[Issue #4](https://github.com/chadyi/StudyOnTV/issues/4)**：区分可用时段与答题管控时段，增加自由时段、可选防卸载和音频静音兜底。
-- **[Issue #5](https://github.com/chadyi/StudyOnTV/issues/5)**：补充开机启动说明。
-- **[@yuandygo](https://github.com/yuandygo)** · [Issue #134](https://github.com/chadyi/StudyOnTV/issues/134)：梳理规则页家长文案，统一为「时间规则」「锁定时禁止改系统设置」「全天管控」「节假日按周日时间」，并补齐可用时间绿 / 灰图例。
-- **[@WillRao](https://github.com/WillRao)** · [Issue #136](https://github.com/chadyi/StudyOnTV/issues/136)：提出错题库与「错题优先」，加练题从错题抽取，答对后回到正常顺序。
+```
+Ứng dụng trên thiết bị của bé (Bản Mobile hoặc bản TV)
+├── Giao diện học tích hợp: Làm bài / Flashcard / Màn hình khóa (chạy ngoại tuyến)
+├── Máy chủ HTTP cục bộ: Cổng 8099 trong mạng LAN
+└── Cơ sở dữ liệu SQLite cục bộ: Hồ sơ bé + Ngân hàng đề + Lịch sử học tập
 
-本项目已链接并认可 [LINUX DO](https://linux.do) 社区。
+Thiết bị của phụ huynh
+└── Quét mã QR hoặc mở http://<IP-thiết-bị>:8099/admin/ → Nhập mật khẩu quản trị
+```
 
-## License
+- **Không máy chủ trung tâm, không tài khoản đám mây**: Toàn bộ dữ liệu nằm trên thiết bị của gia đình bạn.
+- **Phiên bản Local-Only**: Khi biên dịch hoặc tải bản Local-Only (`-PlocalOnly=true`), ứng dụng bị khóa cứng không phát sinh bất kỳ kết nối internet công cộng nào (chỉ giao tiếp nội bộ trong mạng LAN).
 
-源码可查阅，**仅限个人家庭使用**，禁止商业用途和二次分发。商业授权请通过 [GitHub Issues](https://github.com/chadyi/StudyOnTV/issues) 联系作者。
+---
+
+## Câu hỏi thường gặp (FAQ)
+
+**Hỏi: Nếu trẻ tắt buộc ứng dụng thì sao?**  
+Đáp: Hãy bật quyền *Hiển thị trên ứng dụng khác*, *Trợ năng* (nếu TV hỗ trợ) và cho phép *Chạy nền / Tự khởi chạy* trong cài đặt hệ thống. Khi mở lại ứng dụng, quyền và trạng thái bảo vệ có thể kiểm tra ngay trong bảng phụ huynh.
+
+**Hỏi: Có hỗ trợ tự khởi chạy khi bật TV không?**  
+Đáp: Có. Ứng dụng lắng nghe sự kiện khởi động của Android và nâng cấp gói. Tuy nhiên, một số hãng TV để chế độ chờ khi bấm nút nguồn điều khiển; vui lòng cho phép *Tự khởi chạy* trong trình quản lý của hãng và kiểm tra thực tế theo [hướng dẫn cài đặt](./docs/install.md).
+
+**Hỏi: Hỗ trợ những thiết bị nào?**  
+Đáp: Điện thoại, máy tính bảng, Android TV, Google TV và TV Box chạy Android 5.0 trở lên.
+
+**Hỏi: Đổi TV mới có bị mất ngân hàng câu hỏi và cài đặt không?**  
+Đáp: Không. Bạn có thể vào *Cài đặt → Thiết bị* để xuất bản sao lưu toàn máy (JSON) và khôi phục sang thiết bị mới.
+
+**Hỏi: Dữ liệu có bị gửi lên mạng không?**  
+Đáp: Ngân hàng đề và lịch sử học tập được lưu cục bộ trên thiết bị được quản lý. Chỉ khi phụ huynh bật chấm bài bằng AI đám mây hoặc đọc giọng nói trực tuyến thì dữ liệu câu hỏi mới gửi tới dịch vụ đã cấu hình; bản dựng `-PlocalOnly=true` chặn hoàn toàn mọi kết nối ra ngoài mạng LAN.
+
+---
+
+## Công nghệ sử dụng
+
+| Thành phần | Công nghệ |
+|---|---|
+| Ứng dụng Android gốc | Kotlin, không phụ thuộc thư viện bên thứ ba |
+| Giao diện học trên thiết bị | ES5 thuần + CSS (tương thích WebView đời cũ từ Android 5.0) |
+| Bảng điều khiển phụ huynh | React + TypeScript + shadcn/ui |
+| Lưu trữ cục bộ | SQLite (tích hợp sẵn trên Android) |
+| Giao tiếp mạng LAN | Kotlin ServerSocket, HTTP/1.1 |
+
+---
+
+## Giấy phép
+
+Mã nguồn dựa trên dự án mã nguồn mở StudyOnTV, được cung cấp cho **mục đích sử dụng cá nhân, phi thương mại trong gia đình** theo [LICENSE](./LICENSE). Các thành phần bên thứ ba giữ nguyên giấy phép riêng tại [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).

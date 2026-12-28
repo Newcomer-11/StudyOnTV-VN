@@ -21,8 +21,6 @@ function isLikelySelfRestartDisconnect(error: any, elapsedMs: number): boolean {
       msg.includes('abort') ||
       msg.includes('eof') ||
       msg.includes('reset') ||
-      msg.includes('超时') ||
-      msg.includes('连接') ||
       msg.includes('quá thời gian') ||
       msg.includes('kết nối'))
   );

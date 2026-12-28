@@ -1,8 +1,8 @@
 {
-  "name": "题了个题 · 家长管理",
-  "short_name": "题了个题",
-  "description": "在手机或电脑上管理孩子的学习计划、题库和设备状态。",
-  "lang": "zh-CN",
+  "name": "StudyOnTV · Quản lý phụ huynh",
+  "short_name": "StudyOnTV",
+  "description": "Quản lý kế hoạch học tập, ngân hàng đề và thiết bị của bé ngay trên điện thoại hoặc máy tính.",
+  "lang": "vi",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

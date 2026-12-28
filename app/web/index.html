@@ -22,10 +22,10 @@
   <section class="screen" id="screen-quiz">
     <div class="quiz-wrap">
       <div class="quiz-card" id="quizCard">
-        <!-- 闪卡下面露出的后两张，还剩几张就露几张 -->
+        <!-- Upcoming flashcard stack layers -->
         <i class="under under-2"></i><i class="under under-1"></i>
         <div class="quiz-face">
-          <!-- 题目区：答完后对错和解析就写在题目原来的位置，孩子的视线不用挪 -->
+          <!-- Question area: inline feedback and explanation stay in place -->
           <div class="ask" id="qAsk">
             <div class="ask-main">
               <div class="question-media" id="qMedia"></div>
@@ -53,7 +53,7 @@
         </div>
         <div class="hub-stats"><span class="hub-stat" id="hubStreak"></span><span class="hub-stat" id="hubMastered"></span><span class="hub-stat" id="hubToday"></span></div>
       </div>
-      <!-- 第一块最宽，放最该做的事，由 app-hub.js 排到首位；其余三块等宽 -->
+      <!-- Primary tile leads with the recommended activity; other three share equal width -->
       <div class="hub-grid" id="hubGrid">
         <button class="hub-card focusable" data-action="start-study" data-focus="due"><span class="hub-card-text"><span class="hub-card-title" data-i18n="hub.cardDueTitle">Ôn tập trí nhớ hôm nay</span><span class="hub-card-count" id="hubDueBadge"></span></span><span class="hub-card-go" data-i18n="hub.go">Bắt đầu</span></button>
         <button class="hub-card focusable" data-action="start-study" data-focus="wrong" data-memorize="1"><span class="hub-card-text"><span class="hub-card-title" data-i18n="hub.cardWrongTitle">Học lại câu sai</span><span class="hub-card-count" id="hubWrongBadge"></span></span><span class="hub-card-go" data-i18n="hub.go">Bắt đầu</span></button>

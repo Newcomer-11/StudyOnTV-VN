@@ -9,11 +9,11 @@ import org.junit.Test
 class WatchAccessibilityUninstallTest {
 
     @Test
-    fun detectsChineseAndEnglishUninstallPromptsIncludingAlertDialog() {
+    fun detectsVietnameseAndEnglishUninstallPromptsIncludingAlertDialog() {
         assertTrue(
             WatchAccessibilityService.isSelfUninstallPrompt(
                 className = "android.app.AlertDialog",
-                texts = listOf("题了个题", "要卸载此应用吗？")
+                texts = listOf("StudyOnTV", "Bạn có muốn gỡ cài đặt ứng dụng này không?")
             )
         )
         assertTrue(
@@ -25,8 +25,8 @@ class WatchAccessibilityUninstallTest {
         assertTrue(
             WatchAccessibilityService.isSelfUninstallPrompt(
                 className = "com.android.packageinstaller.UninstallAlertDialogFragment",
-                texts = listOf("StudyOnTV EU"),
-                selfLabels = setOf("StudyOnTV EU")
+                texts = listOf("StudyOnTV Local"),
+                selfLabels = setOf("StudyOnTV Local")
             )
         )
     }
@@ -36,13 +36,13 @@ class WatchAccessibilityUninstallTest {
         assertFalse(
             WatchAccessibilityService.isSelfUninstallPrompt(
                 className = "com.android.packageinstaller.UninstallAlertDialogFragment",
-                texts = listOf("哔哩哔哩", "要卸载此应用吗？")
+                texts = listOf("YouTube", "Bạn có muốn gỡ cài đặt ứng dụng này không?")
             )
         )
         assertFalse(
             WatchAccessibilityService.isSelfUninstallPrompt(
                 className = "android.app.AlertDialog",
-                texts = listOf("题了个题", "安装完成")
+                texts = listOf("StudyOnTV", "Đã cài đặt xong")
             )
         )
     }

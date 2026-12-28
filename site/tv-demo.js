@@ -22,18 +22,18 @@
     noteFail: function (miss) { return miss + ' missed. Get all 3 right to unlock 10 minutes (demo rule).'; }
   } : {
     questions: [
-      { subject: '数学 · 二年级', q: '42 - 26 = ?', options: ['18', '7', '6', '16'], correct: 3, tip: '42 减 20 得 22，再减 6 得 16。' },
-      { subject: '科学 · 四年级', q: '太阳系中被称为「红色星球」的是哪一颗？', options: ['火星', '金星', '木星', '土星'], correct: 0, tip: '火星表面富含氧化铁，因此呈现橘红色。' },
-      { subject: '数学 · 三年级', q: '7 × 8 = ?', options: ['54', '63', '56', '48'], correct: 2, tip: '七八五十六，答案是 56。' }
+      { subject: 'Toán · Lớp 2', q: '42 - 26 = ?', options: ['18', '7', '6', '16'], correct: 3, tip: '42 trừ 20 bằng 22, trừ tiếp 6 bằng 16.' },
+      { subject: 'Khoa học · Lớp 4', q: 'Hành tinh nào trong Hệ Mặt Trời được gọi là Hành tinh Đỏ?', options: ['Sao Hỏa', 'Sao Kim', 'Sao Mộc', 'Sao Thổ'], correct: 0, tip: 'Bề mặt Sao Hỏa giàu oxit sắt nên có màu đỏ cam.' },
+      { subject: 'Toán · Lớp 3', q: '7 × 8 = ?', options: ['54', '63', '56', '48'], correct: 2, tip: '7 nhân 8 bằng 56.' }
     ],
-    left: function (n) { return '还剩 ' + n + ' 题'; },
-    correctTitle: '答对了',
-    wrongTitle: '再想一想',
-    correctPrefix: '正确答案：',
-    rewardPass: '获得 10 分钟',
-    rewardFail: '获得 0 分钟',
-    notePass: '三题全对，按演示设定解锁 10 分钟。',
-    noteFail: function (miss) { return '还差 ' + miss + ' 题。三题全对可解锁 10 分钟（演示设定）。'; }
+    left: function (n) { return 'Còn ' + n + ' câu'; },
+    correctTitle: 'Chính xác!',
+    wrongTitle: 'Thử lại lần sau nhé',
+    correctPrefix: 'Đáp án đúng: ',
+    rewardPass: 'Nhận 10 phút',
+    rewardFail: 'Nhận 0 phút',
+    notePass: 'Đúng cả 3 câu, mở khóa 10 phút xem TV (cài đặt minh họa).',
+    noteFail: function (miss) { return 'Còn sai ' + miss + ' câu. Đúng cả 3 câu để mở khóa 10 phút (cài đặt minh họa).'; }
   };
 
   var questions = copy.questions;

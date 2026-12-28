@@ -24,9 +24,6 @@ class EdgeTtsTest {
 
     @Test
     fun defaultVoiceMapsLanguages() {
-        assertEquals("zh-HK-HiuGaaiNeural", EdgeTts.defaultVoice("zh-HK"))
-        assertEquals("zh-HK-HiuGaaiNeural", EdgeTts.defaultVoice("yue-HK"))
-        assertEquals("zh-TW-HsiaoChenNeural", EdgeTts.defaultVoice("zh-TW"))
         assertEquals("en-GB-SoniaNeural", EdgeTts.defaultVoice("en-GB"))
         assertEquals("en-US-JennyNeural", EdgeTts.defaultVoice("en-US"))
         assertEquals("vi-VN-HoaiMyNeural", EdgeTts.defaultVoice("vi-VN"))
@@ -179,17 +176,15 @@ class EdgeTtsTest {
     }
 
     @Test
-    fun resolveEffectiveVoiceSwitchesEnglishVoiceToMultilingualWhenTextHasChinese() {
-        // 英文题的中文解析（language=en-US）不能用纯英文音色 en-US-JennyNeural，否则微软返回 0 字节空音频
+    fun resolveEffectiveVoiceSwitchesEnglishVoiceToVietnameseWhenTextHasVietnamese() {
         assertEquals(
-            "zh-CN-XiaoxiaoNeural",
-            EdgeTts.resolveEffectiveVoice("解析：这道题考察一般过去时 went。", "", "en-US")
+            "vi-VN-HoaiMyNeural",
+            EdgeTts.resolveEffectiveVoice("Giải thích: Câu này dùng thì quá khứ đơn went.", "", "en-US")
         )
         assertEquals(
-            "zh-CN-XiaoxiaoNeural",
-            EdgeTts.resolveEffectiveVoice("选出苹果的英文：apple", "en-GB-SoniaNeural", "en-GB")
+            "vi-VN-HoaiMyNeural",
+            EdgeTts.resolveEffectiveVoice("Chọn từ tiếng Anh cho quả táo: apple", "en-GB-SoniaNeural", "en-GB")
         )
-        // 纯英文文本保持英文音色
         assertEquals(
             "en-US-JennyNeural",
             EdgeTts.resolveEffectiveVoice("She went to school yesterday.", "", "en-US")
@@ -198,10 +193,9 @@ class EdgeTtsTest {
             "en-GB-SoniaNeural",
             EdgeTts.resolveEffectiveVoice("Hello world 123", "en-GB-SoniaNeural", "en-US")
         )
-        // 中文音色原样保留
         assertEquals(
-            "zh-CN-YunxiNeural",
-            EdgeTts.resolveEffectiveVoice("apple 苹果", "zh-CN-YunxiNeural", "en-US")
+            "vi-VN-NamMinhNeural",
+            EdgeTts.resolveEffectiveVoice("apple quả táo", "vi-VN-NamMinhNeural", "en-US")
         )
     }
 
@@ -209,6 +203,6 @@ class EdgeTtsTest {
     fun hasSpeakableContentRejectsPurePunctuationAndBlanks() {
         assertTrue(!EdgeTts.hasSpeakableContent("   ____ ... ?!  "))
         assertTrue(EdgeTts.hasSpeakableContent("A"))
-        assertTrue(EdgeTts.hasSpeakableContent("解析：3+5=8"))
+        assertTrue(EdgeTts.hasSpeakableContent("Giải thích: 3+5=8"))
     }
 }

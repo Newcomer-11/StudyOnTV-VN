@@ -97,7 +97,7 @@ object SystemSettingsGuard {
             config.optBoolean("blockSettingsDuringControl", true) &&
             !active() && !AdminAuth.recentlyVerified()
         ) {
-            Diag.warn("Guard", "检测到尝试关闭防卸载或卸载本应用，触发设置拦截锁")
+            Diag.warn("Guard", "detected attempt to disable uninstall protection or uninstall app, triggering settings lock")
             flagTamperAttempt()
             val serviceAlreadyRunning = GateService.running
             GateService.ensureRunning(context, "tamper_guard")

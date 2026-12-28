@@ -257,7 +257,7 @@ object Diag {
      */
     private val crashHeaderRe = Regex("""^version=([^\s(]+)(?:\s*\((\d+)\))?""")
     private val logStartVersionRe = Regex("""start version=([^\s]+)\s*\((\d+)\)""")
-    private val logUpgradeRe = Regex("""上次进程随版本更新结束（(\d+)→(\d+)）""")
+    private val logUpgradeRe = Regex("""previous process ended for version upgrade \((\d+)→(\d+)\)""")
 
     internal fun resolveCrashVersion(
         summary: String,

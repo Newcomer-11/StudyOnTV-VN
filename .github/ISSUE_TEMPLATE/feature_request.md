@@ -1,17 +1,11 @@
 ---
-name: 功能建议
-about: 提出新功能或改进想法
+name: Đề xuất tính năng / Feature Request
+about: Đề xuất tính năng mới hoặc cải tiến / Suggest a feature or improvement
 labels: enhancement
 ---
 
-## 使用场景
+## Nhu cầu sử dụng / Use Case
 
-<!-- 你在什么情况下需要这个功能？ -->
+## Hành vi mong muốn / Expected Behavior
 
-## 期望行为
-
-<!-- 希望 App 怎么做？ -->
-
-## 补充说明
-
-<!-- 有没有参考实现、截图或其他说明 -->
+## Ghi chú bổ sung / Additional Context

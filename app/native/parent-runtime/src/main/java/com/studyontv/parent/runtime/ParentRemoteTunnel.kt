@@ -77,7 +77,7 @@ object ParentRemoteTunnel {
     internal fun classifyRelayFailure(errorMsg: String): RelayFailureKind {
         val m = errorMsg.trim().lowercase(Locale.US)
         if (m.isEmpty()) return RelayFailureKind.OTHER
-        if (m.contains("local_only") || m.contains("local-only") || m.contains("仅本地隐私版") || m.contains("invalid_pair_code") || m.contains("mã ghép nối") || m.contains("配对码")) {
+        if (m.contains("local_only") || m.contains("local-only") || m.contains("invalid_pair_code") || m.contains("mã ghép nối")) {
             return RelayFailureKind.OTHER
         }
         if (m.contains("econnrefused") ||
@@ -981,7 +981,7 @@ object ParentRemoteTunnel {
                     val isMaint = maintenanceMode.get()
                     val body = if (target.startsWith("/api/")) {
                         if (isMaint) """{"error":"relay_maintenance","message":"$MAINTENANCE_MESSAGE"}"""
-                        else """{"error":"remote_offline","message":"设备暂不在线，请稍后重试"}"""
+                        else """{"error":"remote_offline","message":"Thiết bị tạm thời ngoại tuyến, vui lòng thử lại sau"}"""
                     } else {
                         if (isMaint) MAINTENANCE_MESSAGE else "Thiết bị tạm thời ngoại tuyến"
                     }

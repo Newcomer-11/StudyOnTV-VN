@@ -17,7 +17,7 @@ internal fun LearningEngine.healPendingReview(round: JSONObject?) {
     store.set("active_round", round.toString())
     if (state == "graded") store.set("review_feedback", id)
     store.logEvent("review_healed", JSONObject().put("id", id).put("state", state))
-    Diag.warn("Quiz", "pendingReview 已失效（$state），自动恢复 id=$id")
+    Diag.warn("Quiz", "pendingReview invalidated ($state), auto-recovering id=$id")
 }
 
 /** 家长删题或暂停题目后修补进行中的一轮：孩子手上的题失效时立刻换成可用题目并升高 quiz_generation。 */
@@ -62,7 +62,7 @@ internal fun LearningEngine.repairActiveRound(removed: Set<String>, allCleared: 
         }
     }
     val replaced = try { nextQuestion(round); true } catch (e: Exception) {
-        Diag.warn("Quiz", "题目删空或已全部暂停，作废进行中的一轮: ${e.message}")
+        Diag.warn("Quiz", "all questions deleted or paused, invalidating active round: ${e.message}")
         false
     }
     if (replaced) {

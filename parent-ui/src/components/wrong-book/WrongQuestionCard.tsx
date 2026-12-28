@@ -29,7 +29,7 @@ function formatLastAt(ts?: number): string {
   if (!ts) return '—';
   const date = new Date(ts);
   if (Number.isNaN(date.getTime())) return '—';
-  return date.toLocaleString('zh-CN', {
+  return date.toLocaleString('vi-VN', {
     month: '2-digit',
     day: '2-digit',
     hour: '2-digit',

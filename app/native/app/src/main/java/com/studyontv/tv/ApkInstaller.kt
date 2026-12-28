@@ -186,7 +186,7 @@ object ApkInstaller {
             onSource(name)
             val file = downloadFrom(ctx, candidate, sha256, onProgress)
             if (file != null) { Prefs.setUpdateLastSource(ctx, name); return file }
-            if (lastError.contains("chữ ký", ignoreCase = true) || lastError.contains("kiểm tra", ignoreCase = true) || lastError.contains("签名") || lastError.contains("校验")) android.util.Log.w("StudyOnTV", "Rejected update from $name: $lastError")
+            if (lastError.contains("chữ ký", ignoreCase = true) || lastError.contains("kiểm tra", ignoreCase = true)) android.util.Log.w("StudyOnTV", "Rejected update from $name: $lastError")
         }
         // #183：蒲公英 downloadURL 带有时效签名（?sig=...），缓存过期后会返回 HTML 网页；自动重新检查一次拿到新直链再试
         if (url.contains("pgyer.com/", ignoreCase = true) && !lastError.contains("Chữ ký gói cài đặt không khớp")) {
@@ -235,7 +235,7 @@ object ApkInstaller {
                     val loc = conn!!.getHeaderField("Location") ?: break
                     val nextUrl = URL(currentUrl, loc)
                     if (nextUrl.protocol !in listOf("http", "https")) {
-                        lastError = "不支持的重定向协议：${nextUrl.protocol}"
+                        lastError = "Giao thức chuyển hướng không được hỗ trợ: ${nextUrl.protocol}"
                         return null
                     }
                     currentUrl = nextUrl
@@ -243,10 +243,10 @@ object ApkInstaller {
                 }
                 break
             }
-            if (redirectCode !in 200..299) { lastError = "下载失败（HTTP $redirectCode）"; return null }
+            if (redirectCode !in 200..299) { lastError = "Tải xuống thất bại (HTTP $redirectCode)"; return null }
             val contentType = conn!!.contentType.orEmpty().lowercase(java.util.Locale.US)
             if (contentType.startsWith("text/html") || contentType.startsWith("application/json")) {
-                lastError = "下载链接已过期或返回了网页（$contentType），请重试"
+                lastError = "Liên kết tải đã hết hạn hoặc trả về trang web ($contentType), vui lòng thử lại"
                 Diag.warn("Update", "download rejected non-apk content-type=$contentType url=${currentUrl.host}")
                 return null
             }
@@ -264,7 +264,7 @@ object ApkInstaller {
                             checkedMagic = true
                             // APK 必然以 ZIP 魔数 PK (0x50 0x4B) 开头，若返回 HTML 立即中止
                             if (read < 2 || buf[0] != 0x50.toByte() || buf[1] != 0x4B.toByte()) {
-                                lastError = "下载内容不是有效的 APK 安装包（可能链接已过期）"
+                                lastError = "Tệp tải về không phải gói APK hợp lệ (có thể liên kết đã hết hạn)"
                                 Diag.warn("Update", "download rejected non-zip magic from ${currentUrl.host}")
                                 return null
                             }
@@ -280,15 +280,15 @@ object ApkInstaller {
             }
             validateDownloadedSize(done, total)?.let { lastError = it; return null }
             val actual = digest.digest().joinToString("") { "%02x".format(it) }
-            if (sha256.isNotEmpty() && !actual.equals(sha256, true)) { lastError = "安装包校验失败（SHA-256 不一致）"; return null }
+            if (sha256.isNotEmpty() && !actual.equals(sha256, true)) { lastError = "Kiểm tra gói cài đặt thất bại (SHA-256 không khớp)"; return null }
             validateArchive(ctx, partial)?.let { lastError = it; return null }
             if (target.exists()) target.delete()
-            if (!partial.renameTo(target)) { lastError = "无法保存安装包"; return null }
+            if (!partial.renameTo(target)) { lastError = "Không thể lưu gói cài đặt"; return null }
             lastDownloadSha256 = actual
             onProgress(100)
             return target
         } catch (e: Exception) {
-            lastError = "下载中断：" + (e.message ?: e.javaClass.simpleName).take(80)
+            lastError = "Tải xuống bị gián đoạn: " + (e.message ?: e.javaClass.simpleName).take(80)
             return null
         } finally {
             partial.delete()
@@ -302,12 +302,11 @@ object ApkInstaller {
         lastInstallUsedSession = false
         Prefs.setUpdateInstallError(ctx, "")
         if (!file.exists() || !file.isFile || file.length() <= 0L) {
-            lastError = "安装包不存在或已损坏，请重新下载"
+            lastError = "Gói cài đặt không tồn tại hoặc đã hỏng, vui lòng tải lại"
             return false
         }
         if (!canInstall(ctx)) {
-            // Android 8 起「安装未知应用」是按应用授权的，没开的话调起安装器只会失败，先把话说清楚
-            lastError = "系统还没允许「题了个题」安装应用"
+            lastError = "Hệ thống chưa cho phép StudyOnTV cài đặt ứng dụng"
             Diag.warn("Install", "canRequestPackageInstalls=false, install not started")
             return false
         }

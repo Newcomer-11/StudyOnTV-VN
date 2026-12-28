@@ -169,7 +169,7 @@ object RuntimeRemoteRelay {
         }
         if (request.method == "PUT") {
             if (hostBridge.env.localOnly) {
-                return RuntimeApiResponse(403, """{"error":"local_only","message":"仅本地隐私版不支持远程中继"}""")
+                return RuntimeApiResponse(403, """{"error":"local_only","message":"Bản Local-Only không hỗ trợ chuyển tiếp từ xa"}""")
             }
             val body = try { JSONObject(request.body.ifBlank { "{}" }) } catch (_: Exception) {
                 return RuntimeApiResponse(400, """{"error":"invalid_json"}""")
@@ -191,7 +191,7 @@ object RuntimeRemoteRelay {
                         nextCustomUrl = false
                     } else {
                         val norm = RemoteRelayCrypto.normalizeRelayUrl(rawUrl, defaultRelay)
-                            ?: return RuntimeApiResponse(400, """{"error":"invalid_relay_url","message":"中继地址需以 ws:// 或 wss:// 开头"}""")
+                            ?: return RuntimeApiResponse(400, """{"error":"invalid_relay_url","message":"Địa chỉ máy chủ chuyển tiếp phải bắt đầu bằng ws:// hoặc wss://"}""")
                         nextUrl = norm
                         nextCustomUrl = !RelayEndpointConfig.isOfficialUrl(norm, customUrl = null)
                     }
@@ -202,7 +202,7 @@ object RuntimeRemoteRelay {
                 }
                 val inOfficialMaintenance = !nextCustomUrl && RelayEndpointConfig.current()?.maintenance == true
                 if (nextEnabled && nextUrl.isEmpty() && !inOfficialMaintenance) {
-                    return RuntimeApiResponse(400, """{"error":"relay_url_required","message":"未配置中继服务器地址"}""")
+                    return RuntimeApiResponse(400, """{"error":"relay_url_required","message":"Chưa cấu hình địa chỉ máy chủ chuyển tiếp"}""")
                 }
                 val resetKey = body.optBoolean("resetKey", false)
                 val nextKey = when {
@@ -451,7 +451,7 @@ object RuntimeRemoteRelay {
     private fun classifyRelayFailure(errorMsg: String): RelayFailureKind {
         val m = errorMsg.trim().lowercase(Locale.US)
         if (m.isEmpty()) return RelayFailureKind.OTHER
-        if (m.contains("local_only") || m.contains("local-only") || m.contains("仅本地隐私版") || m.contains("phiên mới tiếp quản") || m.contains("新会话接管")) {
+        if (m.contains("local_only") || m.contains("local-only") || m.contains("phiên mới tiếp quản")) {
             return RelayFailureKind.OTHER
         }
         if (m.contains("econnrefused") ||

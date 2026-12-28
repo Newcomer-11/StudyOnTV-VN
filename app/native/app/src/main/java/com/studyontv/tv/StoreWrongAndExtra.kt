@@ -83,7 +83,7 @@ internal fun LocalStore.listWrongQuestionsImpl(
     if (!subject.isNullOrBlank()) {
         val subj = subject.trim()
         if (subj == "__uncategorized__") {
-            where.append(" AND (TRIM(COALESCE(questions.subject,''))='' OR questions.subject='Chưa phân loại' OR questions.subject='未分类')")
+            where.append(" AND (TRIM(COALESCE(questions.subject,''))='' OR questions.subject='Chưa phân loại')")
         } else {
             where.append(" AND questions.subject=?")
             args.add(subj)

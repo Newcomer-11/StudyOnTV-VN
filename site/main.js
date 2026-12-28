@@ -11,8 +11,8 @@
     var dark = root.getAttribute('data-theme') !== 'light';
     if (themeButton) {
       var label = dark
-        ? (isEn ? 'Switch to light theme' : '切换到浅色模式')
-        : (isEn ? 'Switch to dark theme' : '切换到深色模式');
+        ? (isEn ? 'Switch to light theme' : 'Chuyển sang giao diện sáng')
+        : (isEn ? 'Switch to dark theme' : 'Chuyển sang giao diện tối');
       themeButton.setAttribute('aria-label', label);
       themeButton.setAttribute('title', label);
     }
