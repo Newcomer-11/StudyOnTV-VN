@@ -1987,5 +1987,20 @@
   "stars.exchangeOk": "Đã đổi {p1} sao lấy {p2} phút xem",
   "stars.voidOk": "Đã hoàn tác giao dịch sao",
   "stars.titleRequired": "Vui lòng nhập tên giao dịch",
-  "stars.undoBtn": "Hoàn tác"
+  "stars.undoBtn": "Hoàn tác",
+  "rules.stylePlayful": "Vui nhộn",
+  "visuals.avatarTitle": "Nhân vật đại diện của bé",
+  "visuals.avatarHint": "Hiển thị trên màn hình chính và đồng hành cổ vũ bé làm bài",
+  "visuals.voiceFeedbackTitle": "Giọng đọc phản hồi & cảnh báo offline (Hoài My)",
+  "visuals.voiceFeedbackHint": "Tự phát giọng khen ngợi, động viên, bài Bé Tập Học và cảnh báo sắp hết giờ xem không cần mạng",
+  "visuals.pickBuiltinBtn": "Kho hình có sẵn",
+  "visuals.pickerTitle": "Chọn hình minh họa có sẵn (100% offline)",
+  "visuals.pickerSearch": "Tìm theo tên (mèo, táo, đồng hồ, đèn giao thông, chữ A…)",
+  "visuals.catAll": "Tất cả",
+  "visuals.catAnimals": "Con vật",
+  "visuals.catFruits": "Trái cây",
+  "visuals.catTransport": "Giao thông",
+  "visuals.catSchool": "Toán & Học tập",
+  "visuals.catNature": "Thiên nhiên",
+  "visuals.catLetters": "29 Chữ cái"
 }

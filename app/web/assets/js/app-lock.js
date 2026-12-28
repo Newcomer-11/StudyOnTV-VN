@@ -14,6 +14,7 @@
     app.show('lock'); state.round = null; app.clearRound();
     if (reason === 'feedback') { app.start(); return; }
     if (reason === 'rest') {
+      if (app.renderLockVisual) app.renderLockVisual(reason);
       $('lockTitle').textContent = T('lock.restTitle');
       $('lockDesc').textContent = T('lock.restDesc', { minutes: Math.ceil((state.learning.restSeconds || 0) / 60) });
       $('lockNote').textContent = T('lock.restNote'); $('lockActions').innerHTML = ''; app.focusDefault(); return;
@@ -57,6 +58,7 @@
       app.focusDefault(); return;
     }
     $('lockTitle').textContent = reason === 'schedule' ? T('lock.scheduleTitle') : reason === 'rounds' ? T('lock.roundsTitle') : reason === 'quota' ? T('lock.quotaTitle') : T('lock.timeupTitle');
+    if (app.renderLockVisual) app.renderLockVisual(reason);
     var when = '';
     if (state.learning.nextAvailableAt) {
       // 服务端按家长设置的时区算好文案，设备时区不对时也能和规则对得上

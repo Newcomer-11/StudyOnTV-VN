@@ -70,6 +70,7 @@
     if (opts.minutes > 0 && opts.total > 0) addScore(note, 'feedback.score', { done: opts.done }, { total: opts.total });
     if (opts.passed && days > 1) addScore(note, 'hub.streak', { days: days });
     note.style.display = note.textContent ? '' : 'none';
+    if (app.onRoundResultVisual) app.onRoundResultVisual(opts);
   }
 
   function addScore(note, key, values, plain) {

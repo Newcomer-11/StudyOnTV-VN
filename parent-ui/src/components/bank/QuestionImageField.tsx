@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Field as UiField } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { formatImageHint } from './question-image';
+import IllustrationPickerDialog from './IllustrationPickerDialog';
 
 type Props = {
   images: string[];
@@ -29,11 +30,12 @@ export default function QuestionImageField({
 }: Props) {
   const [urlInput, setUrlInput] = useState('');
   const [showUrlInput, setShowUrlInput] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
 
   function addUrl() {
     const u = urlInput.trim();
     if (!u) return;
-    if (!/^(\/api\/media\/.+|https?:\/\/.+)/.test(u)) {
+    if (!/^(\/api\/media\/.+|\/assets\/img\/.+|https?:\/\/.+)/.test(u)) {
       toast.error(t('bank.t242'));
       return;
     }
@@ -84,6 +86,15 @@ export default function QuestionImageField({
             onClick={() => fileRef.current?.click()}
           >
             {uploading ? t('bank.t246') : t('bank.t247')}
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={uploading || images.length >= maxImages}
+            onClick={() => setPickerOpen(true)}
+          >
+            {t('visuals.pickBuiltinBtn')}
           </Button>
           <Button
             type="button"
@@ -140,6 +151,15 @@ export default function QuestionImageField({
         >
           {t('bank.t251')}</button>
       )}
+      <IllustrationPickerDialog
+        open={pickerOpen}
+        onOpenChange={setPickerOpen}
+        onSelect={path => {
+          if (images.length >= maxImages) { toast.error(t('bank.t186', { p1: maxImages })); return; }
+          if (images.includes(path)) { toast.info(t('bank.t243')); return; }
+          onAddUrl(path);
+        }}
+      />
     </UiField>
   );
 }

@@ -97,6 +97,7 @@ internal class LanStaticAssets(
         path.endsWith(".webp") -> "image/webp"
         path.endsWith(".gif") -> "image/gif"
         path.endsWith(".svg") -> "image/svg+xml"
+        path.endsWith(".mp3") -> "audio/mpeg"
         path.endsWith(".woff2") -> "font/woff2"
         path.endsWith(".woff") -> "font/woff"
         path.endsWith(".ttf") -> "font/ttf"

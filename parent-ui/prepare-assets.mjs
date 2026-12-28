@@ -3,6 +3,7 @@ import {resolve} from 'node:path';
 mkdirSync('public/assets',{recursive:true});
 cpSync('../shared/katex','public/assets/vendor/katex',{recursive:true});
 copyFileSync('../shared/math.js','public/assets/math.js');
+if(existsSync('../app/web/assets/img')) cpSync('../app/web/assets/img','public/assets/img',{recursive:true});
 rmSync('public/analytics.js',{force:true});
 rmSync('public/assets/analytics.js',{force:true});
 mkdirSync('public/assets/notices',{recursive:true});

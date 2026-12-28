@@ -273,4 +273,32 @@ class MediaStoreTest {
         // 普通题目不带 listen 时仍按题干归一化去重
         assertEquals("1+1=", questionDedupKey(" 1 + 1 = ? ", ""))
     }
+
+    @Test
+    fun builtinAssetPathsAndAudioClipsValidateStrictly() {
+        val dir = temp.newFolder("media_builtin")
+        assertTrue(MediaStore.isBuiltinAssetPath("/assets/img/topics/meo.webp"))
+        assertTrue(MediaStore.isBuiltinAssetPath("/assets/img/topics/square-6cm.svg"))
+        assertTrue(MediaStore.isBuiltinAssetPath("/assets/img/letters/a.webp"))
+        assertTrue(MediaStore.isBuiltinAssetPath("/assets/img/avatars/cloud.svg"))
+        assertEquals("/assets/img/topics/meo.webp", MediaStore.normalizeImageRef(dir, "/assets/img/topics/meo.webp"))
+
+        assertFalse(MediaStore.isBuiltinAssetPath("/assets/img/topics/../secret.svg"))
+        assertFalse(MediaStore.isBuiltinAssetPath("/assets/img/topics/bad.html"))
+        assertFalse(MediaStore.isBuiltinAssetPath("assets/img/topics/meo.webp"))
+        var rejected = false
+        try {
+            MediaStore.normalizeImageRef(dir, "/assets/img/topics/../secret.svg")
+        } catch (_: IllegalArgumentException) {
+            rejected = true
+        }
+        assertTrue(rejected)
+
+        assertTrue(ClipAudioPlayer.isValidClipName("ui_dung_roi"))
+        assertTrue(ClipAudioPlayer.isValidClipName("num_100"))
+        assertFalse(ClipAudioPlayer.isValidClipName("../evil"))
+        assertFalse(ClipAudioPlayer.isValidClipName("clip.mp3"))
+        assertTrue(LanServer.isDeviceRouteAllowed("POST", "/api/audio/clips"))
+        assertTrue(LanServer.isDeviceRouteAllowed("POST", "/api/audio/stop"))
+    }
 }

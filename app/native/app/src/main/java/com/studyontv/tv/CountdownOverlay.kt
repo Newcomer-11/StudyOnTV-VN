@@ -26,6 +26,8 @@ class CountdownOverlay(private val context: Context) {
     private var lastUrgent: Boolean? = null
     private var lastText: String? = null
     private var lastPosition: String? = null
+    private var warnedTwoMin = false
+    private var warnedThirtySec = false
     var lastError: String = ""
         private set
 
@@ -86,6 +88,14 @@ class CountdownOverlay(private val context: Context) {
         if (seconds <= 0) { hide(); return }
         val normalizedPos = normalizePosition(position)
         val urgent = seconds <= 60
+        if (seconds > 125) { warnedTwoMin = false; warnedThirtySec = false }
+        else if (!warnedTwoMin && seconds in 115..120) {
+            warnedTwoMin = true
+            playWatchWarning("ui_warn_1")
+        } else if (!warnedThirtySec && seconds in 25..30) {
+            warnedThirtySec = true
+            playWatchWarning("ui_warn_2")
+        }
         val chip = chip()
         // Skip setText when the minute value has not changed: re-assigning the same text every
         // second still triggers a layout pass, which shows up as visible jitter on low-end TVs.
@@ -134,7 +144,17 @@ class CountdownOverlay(private val context: Context) {
         chip.visibility = if (urgent) { blinkOn = !blinkOn; if (blinkOn) View.VISIBLE else View.INVISIBLE } else View.VISIBLE
     }
 
+    private fun playWatchWarning(clipName: String) {
+        try {
+            if (DeviceRuntime.store.config().optBoolean("voiceFeedbackEnabled", true)) {
+                ClipAudioPlayer.play(context, listOf(clipName), 1.0f)
+            }
+        } catch (_: Throwable) { }
+    }
+
     fun hide() {
+        warnedTwoMin = false
+        warnedThirtySec = false
         val chip = view ?: return
         if (attached) try { manager.removeViewImmediate(chip) } catch (_: Exception) { }
         attached = false

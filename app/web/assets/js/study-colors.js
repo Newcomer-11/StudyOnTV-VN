@@ -52,9 +52,10 @@
   // 左题右答和课本用固定的暖灰、米白纸色；黑白配色不铺纸色，保持纯白纯黑
   var PAPER = {
     split: { light: ['#F5F4F0', '#FFFFFF'], dark: ['#171916', '#2A2E28'] },
-    book: { light: ['#FBF8F0', '#FFFDF7'], dark: ['#1B1A16', '#26241E'] }
+    book: { light: ['#FBF8F0', '#FFFDF7'], dark: ['#1B1A16', '#26241E'] },
+    playful: { light: ['#F3F6F4', '#FFFFFF'], dark: ['#122124', '#1B2F32'] }
   };
-  var STYLES = ['lines', 'split', 'cards', 'book'];
+  var STYLES = ['lines', 'split', 'cards', 'book', 'playful'];
 
   var RULES = [
     'html{color-scheme:$mode}',
@@ -105,6 +106,11 @@
   var STYLE_RULES = {
     lines: OUTLINED,
     cards: OUTLINED.concat('.sum{background:$card}'),
+    playful: OUTLINED.concat([
+      '.option,.hub-card,.dict-ans-item{background:$card;border-color:$line;box-shadow:0 6px 18px $shade}',
+      'html.tv-device .option.focused,html.tv-device .hub-card.focused{box-shadow:0 0 0 .5rem $page,0 0 0 1rem #E8833A}',
+      '.sum{background:$card}'
+    ]),
     split: ['html.tv-device .option.focused,html.tv-device .hub-card.focused,html.tv-device .dict-ans-item.focused{background:$card;box-shadow:0 1rem 3.4rem $shade}'],
     book: [
       '.option .letter{border-color:$mainInk}',

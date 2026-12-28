@@ -20,6 +20,7 @@ object MediaStore {
 
     private val NAME_PATTERN = Regex("^[0-9a-f]{64}\\.(webp|jpg|png|gif|svg)$")
     private val RASTER_NAME_PATTERN = Regex("^[0-9a-f]{64}\\.(webp|jpg|png|gif)$")
+    private val BUILTIN_ASSET_PATTERN = Regex("^/assets/img/(?:topics|letters|avatars|ui)/[a-z0-9_-]{1,64}\\.(?:svg|webp|png)$")
 
     /**
      * 扫描 JSON 文本里的媒体引用。Android 自带的 `org.json.JSONObject.toString()` 会把 `/` 转义成 `\/`，
@@ -270,6 +271,9 @@ object MediaStore {
         return trimmed.startsWith(PREFIX) && NAME_PATTERN.matches(trimmed.substring(PREFIX.length))
     }
 
+    /** Allowlist for built-in static illustrations packaged in APK assets/web/assets/img/. */
+    fun isBuiltinAssetPath(value: String): Boolean = BUILTIN_ASSET_PATTERN.matches(value.trim())
+
     /** 仅放行光栅图本地媒体路径（png/jpg/webp/gif），用于主观题手写图等不允许 SVG 的场景。 */
     fun isRasterMediaPath(value: String): Boolean {
         val trimmed = value.trim()
@@ -402,7 +406,7 @@ object MediaStore {
     ): String {
         val value = raw.trim()
         if (value.isEmpty()) return ""
-        if (isMediaPath(value)) return value
+        if (isMediaPath(value) || isBuiltinAssetPath(value)) return value
         if ((value.startsWith("https://") || value.startsWith("http://")) && value.length <= 2048) return value
         if (value.startsWith("data:image/", ignoreCase = true) && value.length <= maxDataUrlLen) {
             return try {

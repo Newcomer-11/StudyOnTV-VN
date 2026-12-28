@@ -2,20 +2,28 @@ import { t } from '@/i18n';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { api } from '@/api';
+import { api, resolveMediaUrl } from '@/api';
 import { Choice, NumberStepper } from '@/components/rules/RulePrimitives';
 import { SaveStatus, type SaveState } from '@/components/ui/save-status';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
-import { LEARNING_COLORS, normalizeRules, type Rules } from '@/schema';
+import { AVATAR_IDS, LEARNING_COLORS, normalizeRules, type Rules } from '@/schema';
 import { ListGroup, ListRow } from '@/components/ui/list';
 import LearningStylePicker from '@/components/settings/LearningStylePicker';
 
-type ScreenPrefs = Pick<Rules, 'showCountdown' | 'countdownPosition' | 'fontScale' | 'learningColor' | 'learningStyle'>;
+type ScreenPrefs = Pick<Rules, 'showCountdown' | 'countdownPosition' | 'fontScale' | 'learningColor' | 'learningStyle' | 'avatarId' | 'voiceFeedbackEnabled'>;
 
 function extractScreenPrefs(config: any): ScreenPrefs {
   const n = normalizeRules(config);
-  return { showCountdown: n.showCountdown, countdownPosition: n.countdownPosition, fontScale: n.fontScale, learningColor: n.learningColor, learningStyle: n.learningStyle };
+  return {
+    showCountdown: n.showCountdown,
+    countdownPosition: n.countdownPosition,
+    fontScale: n.fontScale,
+    learningColor: n.learningColor,
+    learningStyle: n.learningStyle,
+    avatarId: n.avatarId,
+    voiceFeedbackEnabled: n.voiceFeedbackEnabled,
+  };
 }
 
 const THEMES = ['dark', 'light', 'system'];
@@ -140,6 +148,32 @@ export default function ChildDisplaySettings({
       </ListRow>
       <ListRow id="setting-learning-style" title={t('rules.learningStyle')} stacked>
         <LearningStylePicker value={prefs.learningStyle} onChange={v => update('learningStyle', v)} />
+      </ListRow>
+      <ListRow id="setting-kid-avatar" title={t('visuals.avatarTitle')} hint={t('visuals.avatarHint')} stacked>
+        <div role="group" aria-label={t('visuals.avatarTitle')} className="flex flex-wrap gap-2 py-1">
+          {AVATAR_IDS.map(id => (
+            <button
+              key={id}
+              type="button"
+              aria-label={id}
+              aria-pressed={prefs.avatarId === id}
+              onClick={() => update('avatarId', id)}
+              className={cn(
+                'size-11 overflow-hidden rounded-full border-2 p-0.5 transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-ring',
+                prefs.avatarId === id ? 'border-primary ring-2 ring-primary/30' : 'border-border',
+              )}
+            >
+              <img src={resolveMediaUrl(`/assets/img/avatars/${id}.svg`)} alt={id} className="size-full rounded-full object-cover" />
+            </button>
+          ))}
+        </div>
+      </ListRow>
+      <ListRow id="setting-voice-feedback" title={t('visuals.voiceFeedbackTitle')} hint={t('visuals.voiceFeedbackHint')}>
+        <Switch
+          aria-label={t('visuals.voiceFeedbackTitle')}
+          checked={prefs.voiceFeedbackEnabled !== false}
+          onCheckedChange={v => update('voiceFeedbackEnabled', v)}
+        />
       </ListRow>
       <ListRow id="setting-learning-color" title={t('rules.learningColor')} hint={SWATCHES[prefs.learningColor].label()} stacked>
         <div role="group" aria-label={t('rules.learningColor')} className="flex w-full max-w-80 justify-between gap-3 py-1 sm:w-auto">

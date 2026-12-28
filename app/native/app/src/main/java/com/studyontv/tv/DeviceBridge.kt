@@ -25,6 +25,21 @@ class DeviceBridge(private val activity: Activity, private val connectionAllowed
     @JavascriptInterface
     fun apiToken(): String = AdminAuth.deviceToken
 
+    @JavascriptInterface
+    fun playClips(csv: String, rate: Float) {
+        val list = csv.split(',').map { it.trim() }.filter { it.isNotEmpty() }
+        ClipAudioPlayer.play(activity, list, rate) {
+            activity.runOnUiThread {
+                web?.evaluateJavascript("window.__sotvClipsDone&&window.__sotvClipsDone()", null)
+            }
+        }
+    }
+
+    @JavascriptInterface
+    fun stopClips() {
+        ClipAudioPlayer.stop()
+    }
+
     /** 连接页（家长已验证）里的按钮：权限设置 / 修改密码 */
     @JavascriptInterface
     fun openPermissions() {

@@ -174,6 +174,8 @@ internal class RuntimeLanPolicy(
             "/api/quiz/memorized",
             "/api/quiz/rate",
             "/api/stars/exchange",
+            "/api/audio/clips",
+            "/api/audio/stop",
             "/api/event"
         )
         private val INTEGRATION_READ_ROUTES = setOf("/api/state", "/api/device", "/api/coverage", "/api/analytics")

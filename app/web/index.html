@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="assets/css/tv.css">
 <link rel="stylesheet" href="assets/css/features.css">
 <link rel="stylesheet" href="assets/css/study-looks.css">
+<link rel="stylesheet" href="assets/css/visuals.css">
 <link rel="stylesheet" href="assets/css/tv-fit.css">
 <script src="assets/js/study-colors.js"></script>
 </head>
@@ -55,6 +56,7 @@
       </div>
       <div class="hub-stars" id="hubStars" style="display:none"></div>
       <div class="hub-levels" id="hubLevels" style="display:none"></div>
+      <div class="hub-early-bar" id="hubEarlyBar" style="display:none"></div>
       <!-- Primary tile leads with the recommended activity; other three share equal width -->
       <div class="hub-grid" id="hubGrid">
         <button class="hub-card focusable" data-action="start-study" data-focus="due"><span class="hub-card-text"><span class="hub-card-title" data-i18n="hub.cardDueTitle">Ôn tập trí nhớ hôm nay</span><span class="hub-card-count" id="hubDueBadge"></span></span><span class="hub-card-go" data-i18n="hub.go">Bắt đầu</span></button>
@@ -66,6 +68,9 @@
   </section>
   <section class="screen" id="screen-lock">
     <div class="lock-wrap"><div class="result-figure" id="resultFigure"></div><h1 class="lock-title" id="lockTitle"></h1><p class="lock-desc" id="lockDesc"></p><div class="lock-actions" id="lockActions"></div><p class="lock-note" id="lockNote"></p></div>
+  </section>
+  <section class="screen" id="screen-early">
+    <div class="early-wrap" id="earlyWrap"></div>
   </section>
   <section class="screen" id="screen-dictation">
     <div class="dict-wrap" id="dictWrap">
@@ -139,6 +144,8 @@
 <script src="assets/js/app-lock.js"></script>
 <script src="assets/js/app-dictation.js"></script>
 <script src="assets/js/app-study-plus.js"></script>
+<script src="assets/js/app-visuals.js"></script>
+<script src="assets/js/app-early-learn.js"></script>
 <script src="assets/js/app-nav.js"></script>
 <script src="assets/js/app.js"></script>
 </body>

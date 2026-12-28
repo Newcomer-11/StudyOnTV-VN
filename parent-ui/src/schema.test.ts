@@ -197,4 +197,10 @@ assert.equal(normalizeRules({questionTimeLimitSec:5,minutesPerStar:0,starRewardE
 assert.equal(normalizeRules({questionTimeLimitSec:450}).questionTimeLimitSec,300);
 assert.equal(normalizeRules({minutesPerStar:0}).minutesPerStar,1);
 assert.equal(normalizeRules({difficultyPenalties:{3:2.5}}).difficultyPenalties[3],2.5);
+// Kid visuals, playful style, avatarId, and offline voice feedback
+assert.equal(ruleSchema.parse({...defaults,learningStyle:'playful',avatarId:'panda',voiceFeedbackEnabled:false}).learningStyle,'playful');
+assert.equal(ruleSchema.parse({...defaults,avatarId:'dino'}).avatarId,'dino');
+assert.equal(ruleSchema.safeParse({...defaults,avatarId:'unknown_pet'}).success,false);
+assert.equal(normalizeRules({avatarId:'invalid' as any,voiceFeedbackEnabled:undefined}).avatarId,'cloud');
+assert.equal(normalizeRules({}).voiceFeedbackEnabled,true);
 console.log('PASS schedule validation, quotas, rest/review/font bounds, video settings, watch whitelist, question order, study modes and backward-compatible defaults');

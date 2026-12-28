@@ -60,11 +60,24 @@ const STYLES: Record<Style, { label: () => string; art: ReactNode }> = {
       </>
     ),
   },
+  playful: {
+    label: () => t('rules.stylePlayful'),
+    art: (
+      <>
+        <rect className="fill-accent" width="96" height="54" />
+        <circle className="fill-primary/25" cx="17" cy="14" r="6" />
+        <rect className={QUESTION} x="27" y="12" width="42" height="4" rx="2" />
+        {[[9, 25], [50, 25], [9, 38], [50, 38]].map(([x, y]) => (
+          <rect key={`${x}-${y}`} className="fill-card stroke-primary/40" strokeWidth="1.2" x={x} y={y} width="37" height="10" rx="5" />
+        ))}
+      </>
+    ),
+  },
 };
 
 export default function LearningStylePicker({ value, onChange }: { value: Style; onChange: (value: Style) => void }) {
   return (
-    <div role="group" aria-label={t('rules.learningStyle')} className="grid w-full max-w-xl grid-cols-2 gap-3 py-1 sm:grid-cols-4">
+    <div role="group" aria-label={t('rules.learningStyle')} className="grid w-full max-w-2xl grid-cols-2 gap-3 py-1 sm:grid-cols-5">
       {LEARNING_STYLES.map(style => (
         <button
           key={style}

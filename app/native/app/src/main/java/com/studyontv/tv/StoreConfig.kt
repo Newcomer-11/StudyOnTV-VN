@@ -19,8 +19,13 @@ internal val CONFIG_INT_RANGES = mapOf(
 // 学习页主色，取值与 app/web 的 study-colors.js 一致；第一项是默认色
 internal val LEARNING_COLORS = listOf("green", "teal", "blue", "violet", "clay", "honey", "mono")
 
-// 学习页样式：细线留白、左题右答、彩底白卡、课本，取值与 study-colors.js 一致；第一项是默认样式
-internal val LEARNING_STYLES = listOf("lines", "split", "cards", "book")
+// 学习页样式：细线留白、左题右答、彩底白卡、课本、童趣，取值与 study-colors.js 一致；第一项是默认样式
+internal val LEARNING_STYLES = listOf("lines", "split", "cards", "book", "playful")
+
+internal val AVATAR_IDS = listOf(
+    "cloud", "cat", "dog", "panda", "bunny", "dino", "owl",
+    "fox", "koala", "astronaut", "unicorn", "dolphin", "robot"
+)
 
 internal fun validateConfigIntField(input: JSONObject, key: String, range: IntRange, message: String = "$key vượt quá phạm vi cho phép"): Int {
     val value = input.getDouble(key)
@@ -50,8 +55,10 @@ internal fun LocalStore.configImpl(child: String): JSONObject {
         .put("questionTimeLimitSec", 0).put("minUnlockMinutes", 0).put("maxRoundRewardMinutes", 0)
         .put("starRewardEnabled", false).put("minutesPerStar", 5)
         .put("praisePhrases", JSONArray()).put("encouragePhrases", JSONArray())
-        .put("autoNextSeconds", 0).put("soundEffects", false).put("scheduleMode", "allow").put("blockSettingsDuringControl", true).put("theme", if (BuildConfig.FLAVOR == "tv") "dark" else "system")
+        .put("autoNextSeconds", 0).put("soundEffects", false).put("voiceFeedbackEnabled", true)
+        .put("scheduleMode", "allow").put("blockSettingsDuringControl", true).put("theme", if (BuildConfig.FLAVOR == "tv") "dark" else "system")
         .put("learningColor", LEARNING_COLORS.first()).put("learningStyle", LEARNING_STYLES.first())
+        .put("avatarId", AVATAR_IDS.first())
         .put("language", Prefs.language(appContext))
         .put("holidayMode", "sunday")
         .put("bootFreeMinutes", 0).put("bootFreeIntervalMinutes", 0)
@@ -84,6 +91,7 @@ internal fun LocalStore.configImpl(child: String): JSONObject {
     defaults.put("theme", when (defaults.optString("theme")) { "light", "daylight" -> "light"; "system" -> "system"; "dark", "midnight", "nord", "amber" -> "dark"; else -> if (BuildConfig.FLAVOR == "tv") "dark" else "system" })
     if (defaults.optString("learningColor") !in LEARNING_COLORS) defaults.put("learningColor", LEARNING_COLORS.first())
     if (defaults.optString("learningStyle") !in LEARNING_STYLES) defaults.put("learningStyle", LEARNING_STYLES.first())
+    if (defaults.optString("avatarId") !in AVATAR_IDS) defaults.put("avatarId", AVATAR_IDS.first())
     defaults.put("language", AppLocale.normalizeSetting(defaults.optString("language", Prefs.language(appContext))))
     // 历史版本把中文默认鼓励语直接写进了 config：未改动的旧默认归一化为空数组，以便随界面语言自动切换
     for ((key, legacy) in listOf("praisePhrases" to LocalStore.DEFAULT_PRAISE, "encouragePhrases" to LocalStore.DEFAULT_ENCOURAGE)) {
@@ -278,7 +286,7 @@ internal fun LocalStore.saveConfigImpl(input: JSONObject): JSONObject {
         "shuffleOptions", "showCountdown", "dailyLimitEnabled", "roundsLimitEnabled", "restEnabled",
         "childSelectLevel", "trafficAssistEnabled", "backgroundAnchorEnabled", "forceFullscreenGate",
         "lockScreenAudioEnabled", "wrongFirst", "wrongAnswerNext", "allowQuizUnlock", "autoRead", "soundEffects",
-        "weekendDailyEnabled", "typeMixEnabled", "starRewardEnabled"
+        "weekendDailyEnabled", "typeMixEnabled", "starRewardEnabled", "voiceFeedbackEnabled"
     ).forEach {
         if (input.has(it)) next.put(it, input.getBoolean(it))
     }
@@ -348,6 +356,10 @@ internal fun LocalStore.saveConfigImpl(input: JSONObject): JSONObject {
     if (input.has("learningStyle")) {
         require(input.getString("learningStyle") in LEARNING_STYLES) { "Kiểu dáng trang học không xác định" }
         next.put("learningStyle", input.getString("learningStyle"))
+    }
+    if (input.has("avatarId")) {
+        require(input.getString("avatarId") in AVATAR_IDS) { "Ảnh đại diện không xác định" }
+        next.put("avatarId", input.getString("avatarId"))
     }
     if (input.has("language")) {
         val rawLang = input.optString("language", AppLocale.SYSTEM).trim()

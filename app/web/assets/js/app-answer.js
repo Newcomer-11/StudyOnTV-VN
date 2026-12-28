@@ -148,6 +148,7 @@
     }
     box.className = 'feedback show ' + (right ? 'is-right' : 'is-wrong');
     $('fbTitle').textContent = title;
+    if (app.onAnswerVisualFeedback) app.onAnswerVisualFeedback(result);
     if (answer) {
       if (window.SOTV_RICH) window.SOTV_RICH($('fbAnswer'), T('feedback.answerPrefix') + answer);
       else $('fbAnswer').textContent = T('feedback.answerPrefix') + answer;

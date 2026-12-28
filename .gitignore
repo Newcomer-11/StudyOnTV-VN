@@ -37,6 +37,7 @@ StudyOnTV-*.apk
 /parent-ui/.vite/
 /parent-ui/**/._*
 /parent-ui/public/assets/vendor/
+/parent-ui/public/assets/img/
 /parent-ui/public/assets/math.js
 /parent-ui/public/assets/analytics.js
 /parent-ui/public/assets/notices/*

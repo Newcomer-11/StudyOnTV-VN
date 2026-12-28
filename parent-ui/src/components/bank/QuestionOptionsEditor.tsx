@@ -1,11 +1,12 @@
 import { t } from '@/i18n';
-import { useRef } from 'react';
-import { Check, ImagePlus, X } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { Check, ImagePlus, Images, X } from 'lucide-react';
 import { resolveMediaUrl } from '@/api';
 import { Button } from '@/components/ui/button';
 import { Field as UiField, FieldDescription, FieldGroup } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { browserFileDropAvailable, singleFileDrop } from '@/file-drop';
+import IllustrationPickerDialog from './IllustrationPickerDialog';
 import { Field } from './shared';
 
 type Props = {
@@ -31,6 +32,7 @@ export default function QuestionOptionsEditor({
 }: Props) {
   const optFileRef = useRef<HTMLInputElement>(null);
   const optTargetRef = useRef<number>(0);
+  const [pickerIndex, setPickerIndex] = useState<number | null>(null);
   const canDrop = type !== 'boolean' && browserFileDropAvailable();
 
   return (
@@ -115,6 +117,17 @@ export default function QuestionOptionsEditor({
                       type="button"
                       size="icon"
                       variant="ghost"
+                      title={t('visuals.pickBuiltinBtn')}
+                      aria-label={t('visuals.pickBuiltinBtn')}
+                      disabled={uploading}
+                      onClick={() => setPickerIndex(i)}
+                    >
+                      <Images className="size-4" />
+                    </Button>
+                    <Button
+                      type="button"
+                      size="icon"
+                      variant="ghost"
                       title={t('bank.t327', { p1: String.fromCharCode(65 + i) })}
                       aria-label={t('bank.t327', { p1: String.fromCharCode(65 + i) })}
                       disabled={uploading}
@@ -179,6 +192,17 @@ export default function QuestionOptionsEditor({
         >
           {t('bank.t330')}</Button>
       )}
+      <IllustrationPickerDialog
+        open={pickerIndex !== null}
+        onOpenChange={open => { if (!open) setPickerIndex(null); }}
+        onSelect={path => {
+          if (pickerIndex === null) return;
+          const next = opts.map((_, idx) => optionImages[idx] || '');
+          next[pickerIndex] = path;
+          onChangeField('optionImages', next);
+          setPickerIndex(null);
+        }}
+      />
     </Field>
   );
 }

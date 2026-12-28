@@ -69,4 +69,17 @@ internal fun LanServer.registerStudyExtrasRoutes() {
         val saved = StudyLevels.save(store, JSONObject(ctx.body))
         json(ctx, 200, StudyLevels.summary(store).put("saved", saved))
     }
+    router.post("/api/audio/clips") { ctx ->
+        val input = JSONObject(ctx.body.ifBlank { "{}" })
+        val arr = input.optJSONArray("clips")
+        val list = ArrayList<String>()
+        if (arr != null) for (i in 0 until arr.length()) arr.optString(i).trim().takeIf { it.isNotEmpty() }?.let { list.add(it) }
+        val rate = input.optDouble("rate", 1.0).toFloat()
+        ClipAudioPlayer.play(context, list, rate)
+        json(ctx, 200, JSONObject().put("ok", true).put("count", list.size))
+    }
+    router.post("/api/audio/stop") { ctx ->
+        ClipAudioPlayer.stop()
+        json(ctx, 200, JSONObject().put("ok", true))
+    }
 }

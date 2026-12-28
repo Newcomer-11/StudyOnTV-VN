@@ -1987,5 +1987,20 @@
   "stars.exchangeOk": "Redeemed {p1} star(s) for {p2} watch minutes",
   "stars.voidOk": "Star entry undone",
   "stars.titleRequired": "Please enter a title",
-  "stars.undoBtn": "Undo"
+  "stars.undoBtn": "Undo",
+  "rules.stylePlayful": "Playful",
+  "visuals.avatarTitle": "Child's Avatar Character",
+  "visuals.avatarHint": "Displayed on the home screen and cheers the child during quizzes",
+  "visuals.voiceFeedbackTitle": "Offline Voice Feedback & Watch Warnings (Hoai My)",
+  "visuals.voiceFeedbackHint": "Plays offline praise, early-learning audio, and gentle 2m/30s watch-time warnings",
+  "visuals.pickBuiltinBtn": "Built-in Art",
+  "visuals.pickerTitle": "Choose Built-in Illustration (100% Offline)",
+  "visuals.pickerSearch": "Search by name (cat, apple, clock, traffic light, letter A…)",
+  "visuals.catAll": "All",
+  "visuals.catAnimals": "Animals",
+  "visuals.catFruits": "Fruits",
+  "visuals.catTransport": "Transport",
+  "visuals.catSchool": "Math & School",
+  "visuals.catNature": "Nature",
+  "visuals.catLetters": "29 Letters"
 }
