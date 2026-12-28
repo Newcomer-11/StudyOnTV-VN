@@ -65,7 +65,7 @@ internal class RuntimeLanPolicy(
 
     override fun isDeviceRouteAllowed(method: String, path: String): Boolean = when {
         path.startsWith("/api/runtime-ext/device/") -> true
-        method == "GET" && (path == "/api/state" || path == "/api/learning/state") -> true
+        method == "GET" && (path == "/api/state" || path == "/api/learning/state" || path == "/api/stars" || path == "/api/levels") -> true
         method == "POST" && path in DEVICE_POST_ROUTES -> true
         else -> false
     }
@@ -173,6 +173,7 @@ internal class RuntimeLanPolicy(
             "/api/quiz/skip",
             "/api/quiz/memorized",
             "/api/quiz/rate",
+            "/api/stars/exchange",
             "/api/event"
         )
         private val INTEGRATION_READ_ROUTES = setOf("/api/state", "/api/device", "/api/coverage", "/api/analytics")

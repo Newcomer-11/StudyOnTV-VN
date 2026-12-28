@@ -11,7 +11,9 @@ internal val CONFIG_INT_RANGES = mapOf(
     "wrongThreshold" to 1..100, "extraQuestions" to 1..100,
     "bootFreeMinutes" to 0..120, "bootFreeIntervalMinutes" to 0..1440,
     "restWatchMinutes" to 1..480, "restMinutes" to 1..120,
-    "wrongReviewSeconds" to 0..300, "fontScale" to 75..200, "videoMinutes" to 1..30
+    "wrongReviewSeconds" to 0..300, "fontScale" to 75..200, "videoMinutes" to 1..30,
+    "questionTimeLimitSec" to 0..300, "minUnlockMinutes" to 0..120,
+    "maxRoundRewardMinutes" to 0..180, "minutesPerStar" to 1..60
 )
 
 // 学习页主色，取值与 app/web 的 study-colors.js 一致；第一项是默认色
@@ -44,6 +46,9 @@ internal fun LocalStore.configImpl(child: String): JSONObject {
         .put("wrongThreshold", 3).put("extraQuestions", 2)
         .put("difficultyRewardEnabled", false)
         .put("difficultyRewards", JSONObject().put("1", 1).put("2", 2).put("3", 3).put("4", 4).put("5", 5))
+        .put("difficultyPenalties", JSONObject().put("1", 0).put("2", 0).put("3", 0).put("4", 0).put("5", 0))
+        .put("questionTimeLimitSec", 0).put("minUnlockMinutes", 0).put("maxRoundRewardMinutes", 0)
+        .put("starRewardEnabled", false).put("minutesPerStar", 5)
         .put("praisePhrases", JSONArray()).put("encouragePhrases", JSONArray())
         .put("autoNextSeconds", 0).put("soundEffects", false).put("scheduleMode", "allow").put("blockSettingsDuringControl", true).put("theme", if (BuildConfig.FLAVOR == "tv") "dark" else "system")
         .put("learningColor", LEARNING_COLORS.first()).put("learningStyle", LEARNING_STYLES.first())
@@ -273,7 +278,7 @@ internal fun LocalStore.saveConfigImpl(input: JSONObject): JSONObject {
         "shuffleOptions", "showCountdown", "dailyLimitEnabled", "roundsLimitEnabled", "restEnabled",
         "childSelectLevel", "trafficAssistEnabled", "backgroundAnchorEnabled", "forceFullscreenGate",
         "lockScreenAudioEnabled", "wrongFirst", "wrongAnswerNext", "allowQuizUnlock", "autoRead", "soundEffects",
-        "weekendDailyEnabled", "typeMixEnabled"
+        "weekendDailyEnabled", "typeMixEnabled", "starRewardEnabled"
     ).forEach {
         if (input.has(it)) next.put(it, input.getBoolean(it))
     }
@@ -363,6 +368,20 @@ internal fun LocalStore.saveConfigImpl(input: JSONObject): JSONObject {
             require(minutes.isFinite() && minutes in 0.1..120.0) { "Thưởng mỗi câu phải từ 0.1–120 phút" }
         }
         next.put("difficultyRewards", rewards)
+    }
+    if (input.has("difficultyPenalties")) {
+        val penalties = input.getJSONObject("difficultyPenalties")
+        val cleanPen = JSONObject()
+        for (star in 1..5) {
+            val minutes = penalties.optDouble(star.toString(), 0.0)
+            require(minutes.isFinite() && minutes in 0.0..60.0) { "Mức phạt mỗi câu phải từ 0–60 phút" }
+            cleanPen.put(star.toString(), minutes)
+        }
+        next.put("difficultyPenalties", cleanPen)
+    }
+    if (input.has("questionTimeLimitSec")) {
+        val sec = next.optInt("questionTimeLimitSec", 0)
+        require(sec == 0 || sec in 10..300) { "Giới hạn thời gian mỗi câu phải là 0 (tắt) hoặc 10–300 giây" }
     }
     next.put("version", next.optInt("version", 1) + 1)
     val snapshot = next.toString()

@@ -295,6 +295,7 @@ class LanServer(
     private fun registerRoutes() {
         registerDeviceRoutes()
         registerQuizRoutes()
+        registerStudyExtrasRoutes()
         registerQuestionRoutes()
         registerSettingsRoutes()
         registerBackupRoutes()

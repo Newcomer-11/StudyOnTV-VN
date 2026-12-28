@@ -159,7 +159,8 @@ internal fun LearningEngine.answerImpl(input: JSONObject, verdict: Boolean?, qua
     }
     val question = round.getJSONObject("question")
     val type = question.optString("type", "single")
-    if (verdict == null && (type == "subjective" || input.optString("drawing").isNotEmpty())) {
+    val timedOut = verdict == null && input.optBoolean("timedOut", false)
+    if (!timedOut && verdict == null && (type == "subjective" || input.optString("drawing").isNotEmpty())) {
         val rawDrawing = input.optString("drawing").trim()
         require(input.optString("text").isNotBlank() || rawDrawing.isNotEmpty()) { "Vui lòng trả lời trước" }
         require(MediaStore.isAllowedDrawingRef(rawDrawing, 2_000_000)) { "Ảnh viết tay không đúng định dạng hoặc quá lớn" }
@@ -192,7 +193,7 @@ internal fun LearningEngine.answerImpl(input: JSONObject, verdict: Boolean?, qua
         else -> JSONArray().put(question.optInt("k"))
     }
     fun indices(array: JSONArray): Set<Int> = (0 until array.length()).map { array.getInt(it) }.toSet()
-    val correct = if (verdict != null) verdict else if (type == "text") {
+    val correct = if (timedOut) false else if (verdict != null) verdict else if (type == "text") {
         val rawText = input.optString("text")
         val accepted = question.getJSONArray("answers")
         rawText.isNotBlank() && (0 until accepted.length()).any { LearningEngine.matchesTextAnswer(rawText, accepted.getString(it)) }
@@ -227,12 +228,18 @@ internal fun LearningEngine.answerImpl(input: JSONObject, verdict: Boolean?, qua
             round.put("answered", round.getInt("answered") + 1)
             if (correct) round.put("correct", round.getInt("correct") + 1)
             round.put("streak", if (correct) round.getInt("streak") + 1 else 0)
-            if (correct && rules.optBoolean("difficultyRewardEnabled")) {
-                val minutes = rules.getJSONObject("difficultyRewards").getDouble(question.optInt("difficulty", 2).toString())
-                round.put("earnedMs", round.getLong("earnedMs") + (minutes * 60000).toLong())
+            if (rules.optBoolean("difficultyRewardEnabled")) {
+                val diffKey = question.optInt("difficulty", 2).toString()
+                if (correct) {
+                    val minutes = rules.getJSONObject("difficultyRewards").getDouble(diffKey)
+                    round.put("earnedMs", round.getLong("earnedMs") + (minutes * 60000).toLong())
+                } else {
+                    val penalty = rules.optJSONObject("difficultyPenalties")?.optDouble(diffKey, 0.0) ?: 0.0
+                    if (penalty > 0.0) round.put("penaltyMs", round.optLong("penaltyMs") + (penalty * 60000).toLong())
+                }
             }
         }
-        val wrongAnswer = if (correct) "" else formatChildWrongAnswer(question, input)
+        val wrongAnswer = if (correct) "" else if (timedOut) "Hết giờ" else formatChildWrongAnswer(question, input)
         store.recordProgress(question.getString("id"), quality ?: if (correct) 4 else 1)
         store.answered(question.getString("id"), correct, wrongAnswer = wrongAnswer)
         store.logEvent(
@@ -251,6 +258,7 @@ internal fun LearningEngine.answerImpl(input: JSONObject, verdict: Boolean?, qua
         }
         val result = JSONObject()
             .put("correct", correct)
+            .put("timedOut", timedOut)
             .put("wrongAnswerNext", !correct && rules.optBoolean("wrongAnswerNext"))
             .put("correctIndices", if (type == "text" || type == "subjective") JSONArray() else expected)
             .put("answerText", answerText)
@@ -259,17 +267,44 @@ internal fun LearningEngine.answerImpl(input: JSONObject, verdict: Boolean?, qua
             .put("passed", finished && passed)
         if (finished) {
             var grant = 0L
-            if (passed && !voluntary) {
-                val requested = if (rules.optBoolean("difficultyRewardEnabled")) round.getLong("earnedMs") else rules.getLong("sessionMinutes") * 60000
-                val budget = time.dailyLimit(limitConfig(store.config())) - number("used_ms") - number("credit_ms") - freeBalance()
-                grant = min(requested, budget.coerceAtLeast(0))
-                put("credit_ms", number("credit_ms") + grant)
-                store.logEvent("quiz_pass", JSONObject().put("roundId", round.getString("id")).put("minutes", grant / 60000.0))
+            var earnedStars = 0
+            val diffEnabled = rules.optBoolean("difficultyRewardEnabled")
+            val grossMs = if (diffEnabled) round.optLong("earnedMs") else rules.optLong("sessionMinutes", 10L) * 60000L
+            val penaltyMs = if (diffEnabled) round.optLong("penaltyMs") else 0L
+            var netMs = (grossMs - penaltyMs).coerceAtLeast(0L)
+            val maxCapMin = rules.optLong("maxRoundRewardMinutes", 0L)
+            if (maxCapMin > 0L) netMs = min(netMs, maxCapMin * 60000L)
+            val minUnlockMin = rules.optLong("minUnlockMinutes", 0L)
+            val unlockReached = passed && (minUnlockMin <= 0L || netMs >= minUnlockMin * 60000L)
+            result.put("passed", unlockReached)
+                .put("grossMinutes", grossMs / 60000.0)
+                .put("penaltyMinutes", penaltyMs / 60000.0)
+                .put("netMinutes", netMs / 60000.0)
+                .put("minUnlockMinutes", minUnlockMin)
+                .put("unlockReached", unlockReached)
+            if (unlockReached && !voluntary) {
+                if (rules.optBoolean("starRewardEnabled", false)) {
+                    val mps = rules.optInt("minutesPerStar", 5).coerceIn(1, 60)
+                    earnedStars = if (netMs > 0L) ceil(netMs / (mps * 60000.0)).toInt().coerceAtLeast(1) else 0
+                    if (earnedStars > 0) {
+                        val levelLabel = round.optString("studyLevelName").trim()
+                        val title = if (levelLabel.isNotEmpty()) "Hoàn thành: $levelLabel" else "Hoàn thành lượt học"
+                        StarLedger.credit(store, earnedStars, title = title, source = "quiz", requestId = "round:${round.getString("id")}")
+                    }
+                    store.logEvent("quiz_pass", JSONObject().put("roundId", round.getString("id")).put("minutes", 0.0).put("stars", earnedStars))
+                } else {
+                    val budget = time.dailyLimit(limitConfig(store.config())) - number("used_ms") - number("credit_ms") - freeBalance()
+                    grant = min(netMs, budget.coerceAtLeast(0L))
+                    put("credit_ms", number("credit_ms") + grant)
+                    store.logEvent("quiz_pass", JSONObject().put("roundId", round.getString("id")).put("minutes", grant / 60000.0))
+                }
             }
             store.logEvent("quiz", JSONObject().put("native", true).put("voluntary", voluntary)
-                .put("total", round.getInt("answered")).put("correct", round.getInt("correct")).put("passed", passed))
+                .put("total", round.getInt("answered")).put("correct", round.getInt("correct")).put("passed", unlockReached))
             store.set("active_round", "")
             result.put("rewardMinutes", grant / 60000.0)
+                .put("earnedStars", earnedStars)
+                .put("starBalance", StarLedger.read(store).optInt("balance", 0))
         } else {
             var aborted = false
             val refreshWrong = !correct && rules.optBoolean("wrongAnswerNext")

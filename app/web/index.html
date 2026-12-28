@@ -30,7 +30,7 @@
             <div class="ask-main">
               <div class="question-media" id="qMedia"></div>
               <div class="ask-text">
-                <div class="quiz-tags" id="qTags"><span class="quiz-tag" id="qMode"></span><span class="quiz-tag" id="qKind"></span></div>
+                <div class="quiz-tags" id="qTags"><span class="quiz-tag" id="qMode"></span><span class="quiz-tag" id="qKind"></span><span class="quiz-tag quiz-timer" id="qTimer" style="display:none"></span></div>
                 <h1 class="question" id="qText"><span class="question-body" id="qBody" data-i18n="common.loading">Đang tải…</span><button class="btn btn-ghost focusable read-aloud-btn" id="readAloudBtn" data-action="read-aloud" style="display:none" data-i18n-aria-label="common.readQuestion" aria-label="Đọc câu hỏi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></h1>
                 <div class="feedback" id="qFeedback" role="status" aria-live="polite"><div class="fb-title" id="fbTitle"></div><div class="fb-answer" id="fbAnswer"></div><div class="fb-tip" id="fbTip"></div></div>
               </div>
@@ -53,6 +53,8 @@
         </div>
         <div class="hub-stats"><span class="hub-stat" id="hubStreak"></span><span class="hub-stat" id="hubMastered"></span><span class="hub-stat" id="hubToday"></span></div>
       </div>
+      <div class="hub-stars" id="hubStars" style="display:none"></div>
+      <div class="hub-levels" id="hubLevels" style="display:none"></div>
       <!-- Primary tile leads with the recommended activity; other three share equal width -->
       <div class="hub-grid" id="hubGrid">
         <button class="hub-card focusable" data-action="start-study" data-focus="due"><span class="hub-card-text"><span class="hub-card-title" data-i18n="hub.cardDueTitle">Ôn tập trí nhớ hôm nay</span><span class="hub-card-count" id="hubDueBadge"></span></span><span class="hub-card-go" data-i18n="hub.go">Bắt đầu</span></button>
@@ -136,6 +138,7 @@
 <script src="assets/js/app-answer.js"></script>
 <script src="assets/js/app-lock.js"></script>
 <script src="assets/js/app-dictation.js"></script>
+<script src="assets/js/app-study-plus.js"></script>
 <script src="assets/js/app-nav.js"></script>
 <script src="assets/js/app.js"></script>
 </body>

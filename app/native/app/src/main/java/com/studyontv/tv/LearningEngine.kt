@@ -281,4 +281,44 @@ class LearningEngine(
     @Synchronized
     fun answer(input: JSONObject, verdict: Boolean? = null, quality: Int? = null): JSONObject =
         answerImpl(input, verdict, quality)
+
+    @Synchronized
+    fun dailyRemainingWatchMinutes(): Int {
+        day()
+        val cfg = store.config()
+        val budgetMs = (time.dailyLimit(limitConfig(cfg)) - number("used_ms") - number("credit_ms") - freeBalance()).coerceAtLeast(0L)
+        return (budgetMs / 60_000L).toInt()
+    }
+
+    @Synchronized
+    fun exchangeStarsForWatch(stars: Int, requestId: String = ""): JSONObject {
+        day()
+        val cfg = store.config()
+        require(stars in 1..StarLedger.MAX_SINGLE_AMOUNT) { "Số sao đổi phải từ 1–${StarLedger.MAX_SINGLE_AMOUNT}" }
+        val mps = cfg.optInt("minutesPerStar", 5).coerceIn(1, 60)
+        val requestedMinutes = stars * mps
+        val limitEnabled = cfg.optBoolean("dailyLimitEnabled", true)
+        val remainingMin = dailyRemainingWatchMinutes()
+        if (limitEnabled) {
+            require(remainingMin >= mps) { "Hôm nay đã hết hạn mức xem, hãy để dành sao cho ngày mai nhé" }
+            require(requestedMinutes <= remainingMin) { "Hôm nay chỉ còn tối đa $remainingMin phút, hãy đổi ít sao hơn" }
+        }
+        val db = store.writableDatabase
+        db.beginTransaction()
+        try {
+            val ledger = StarLedger.recordWatchExchange(store, stars, requestedMinutes, mps, requestId = requestId)
+            put("credit_ms", number("credit_ms") + requestedMinutes * 60_000L)
+            db.setTransactionSuccessful()
+            return JSONObject()
+                .put("ok", true)
+                .put("stars", stars)
+                .put("grantedMinutes", requestedMinutes)
+                .put("ledger", ledger)
+                .put("dailyRemainingMinutes", dailyRemainingWatchMinutes())
+                .put("status", status())
+        } finally {
+            db.endTransaction()
+            publishNavigation()
+        }
+    }
 }

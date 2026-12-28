@@ -356,6 +356,8 @@
         state.learning = result.learning || {};
         state.speech = result.speech || {};
         if (result.study || !polling) state.study = result.study || {};
+        if (result.stars) state.stars = result.stars;
+        if (result.studyLevels) state.studyLevels = result.studyLevels;
         // 多孩子（#132）：孩子列表和当前是谁由设备端算好，页面只负责显示 / 切换
         state.children = result.children || [];
         state.activeChild = result.activeChild || '';

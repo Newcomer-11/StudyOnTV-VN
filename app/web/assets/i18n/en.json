@@ -279,5 +279,21 @@
   "dictation.closeAnswers": "Done & Close",
   "lock.appLimitTitle": "Daily App Limit Reached",
   "lock.appLimitDesc": "This app has reached its daily time limit. Try again tomorrow.",
-  "lock.appLimitDescNamed": "\"{app}\" has reached its {minutes}-minute daily limit. Try again tomorrow."
+  "lock.appLimitDescNamed": "\"{app}\" has reached its {minutes}-minute daily limit. Try again tomorrow.",
+  "quiz.timerSec": "{seconds}s left",
+  "feedback.timedOutTitle": "Time's up!",
+  "feedback.netScoreDetail": "Gross {gross}m · Penalty {penalty}m · Net {net}m",
+  "stars.balance": "{count} stars",
+  "stars.rateHint": "1 star = {minutes} min watch",
+  "stars.exchangeBtn": "Redeem {stars}★ → +{minutes}m",
+  "stars.needMore": "Complete quizzes to earn stars",
+  "stars.dailyFull": "Daily watch limit reached; save stars for tomorrow",
+  "stars.exchangedToast": "Redeemed {stars} star(s) for {minutes} minutes!",
+  "stars.roundEarnedTitle": "Earned +{stars} bonus star(s)!",
+  "stars.earnedResult": "Earned +{stars} stars (Total {balance})",
+  "levels.pickerTitle": "Choose a Stage",
+  "levels.metaCount": "{count} Qs",
+  "levels.wrongReviewDefault": "Mistake Review",
+  "levels.wrongCount": "{count} wrong (min {min})",
+  "levels.wrongInsufficientToast": "{count} mistakes available; need at least {min} to start review"
 }

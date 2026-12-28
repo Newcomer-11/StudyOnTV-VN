@@ -88,12 +88,44 @@ internal fun LearningEngine.startImpl(options: JSONObject): JSONObject {
     val c = store.config()
     val supervision = c.optBoolean("supervisionEnabled", true)
     val requestedLevel = options.optString("level").trim().takeIf { it.isNotEmpty() }
-    val requestedSubject = options.optString("subject").trim()
-    val requestedBank = options.optString("bank").trim()
-    val focus = options.optString("focus").trim()
+    val requestedStudyLevelId = options.optString("studyLevelId").trim().ifEmpty { options.optString("levelId").trim() }
+    val matchedStudyLevel = if (requestedStudyLevelId.isNotEmpty()) StudyLevels.findLevel(store, requestedStudyLevelId) else null
+    var requestedSubject = options.optString("subject").trim()
+    var requestedBank = options.optString("bank").trim()
+    var focus = options.optString("focus").trim()
+    var levelGradeFilter = ""
+    var levelTargetCount = 0
+    var levelTimeLimitSec = c.optInt("questionTimeLimitSec", 0)
+    var levelTypesFilter = JSONArray()
+    var studyLevelName = ""
+    if (matchedStudyLevel != null) {
+        studyLevelName = matchedStudyLevel.optString("name", "")
+        if (matchedStudyLevel.optBoolean("wrongReview", false)) {
+            val wrongCount = store.studySummary().optInt("wrongCount")
+            val minCount = matchedStudyLevel.optInt("minCount", 3).coerceAtLeast(1)
+            if (wrongCount < minCount) {
+                return JSONObject()
+                    .put("wrongInsufficient", true)
+                    .put("wrongCount", wrongCount)
+                    .put("minCount", minCount)
+                    .put("status", st)
+                    .put("study", store.studySummary())
+            }
+            focus = "wrong"
+            levelTargetCount = minOf(c.getInt("questionsPerRound"), wrongCount).coerceAtLeast(minCount)
+        } else {
+            if (requestedBank.isEmpty()) requestedBank = matchedStudyLevel.optString("bank", "").trim()
+            if (requestedSubject.isEmpty()) requestedSubject = matchedStudyLevel.optString("subject", "").trim()
+            levelGradeFilter = matchedStudyLevel.optString("level", "").trim()
+            levelTargetCount = matchedStudyLevel.optInt("questionCount", 0)
+            val customTime = matchedStudyLevel.optInt("timeLimitSec", 0)
+            if (customTime in 10..300) levelTimeLimitSec = customTime
+            levelTypesFilter = matchedStudyLevel.optJSONArray("types") ?: JSONArray()
+        }
+    }
     require(focus in listOf("", "due", "wrong", "memorize", "quiz")) { "Chế độ học không xác định" }
     val explicitStudy = options.optBoolean("forceStart", false) || focus.isNotEmpty() ||
-        requestedSubject.isNotEmpty() || requestedBank.isNotEmpty() || options.has("memorizeFirst")
+        requestedSubject.isNotEmpty() || requestedBank.isNotEmpty() || requestedStudyLevelId.isNotEmpty() || options.has("memorizeFirst")
     val wantMemorizeFirst = when {
         focus == "memorize" -> true
         options.has("memorizeFirst") -> options.optBoolean("memorizeFirst")
@@ -153,6 +185,7 @@ internal fun LearningEngine.startImpl(options: JSONObject): JSONObject {
         val changed = (focus.isNotEmpty() && focus != round.optString("focus")) ||
             requestedSubject != round.optString("subjectFilter") ||
             requestedBank != round.optString("bankFilter") ||
+            requestedStudyLevelId != round.optString("studyLevelId") ||
             (options.has("memorizeFirst") && wantMemorizeFirst != round.optBoolean("memorizeFirst"))
         if (changed) round = null
     }
@@ -166,13 +199,13 @@ internal fun LearningEngine.startImpl(options: JSONObject): JSONObject {
         else c.getString("playMode")
 
     if (round == null || (!round.optBoolean("voluntary") && round.optString("mode") != c.getString("playMode"))) {
-        var selectedLevel = ""
+        var selectedLevel = levelGradeFilter
         val subjects = if (requestedSubject.isNotEmpty()) listOf(requestedSubject) else scopeValues(c, "quizSubjects")
         val hasExplicitSubject = requestedSubject.isNotEmpty()
         val banks = effectiveBanks(c, requestedBank)
         val allowedLevels = scopeValues(c, "quizLevels")
         val gradeSubjects = LocalStore.parseGradeSubjects(c.optJSONObject("gradeSubjects"))
-        if (c.optBoolean("childSelectLevel")) {
+        if (selectedLevel.isEmpty() && c.optBoolean("childSelectLevel")) {
             val choices = store.distinctLevels(
                 allowedLevels = allowedLevels,
                 subjects = subjects,
@@ -204,6 +237,7 @@ internal fun LearningEngine.startImpl(options: JSONObject): JSONObject {
             }
         }
 
+        val effectiveTarget = if (levelTargetCount > 0) levelTargetCount else c.getInt("questionsPerRound")
         round = JSONObject()
             .put("id", UUID.randomUUID().toString())
             .put("mode", desiredMode)
@@ -211,11 +245,15 @@ internal fun LearningEngine.startImpl(options: JSONObject): JSONObject {
             .put("focus", focus)
             .put("subjectFilter", requestedSubject)
             .put("bankFilter", requestedBank)
+            .put("studyLevelId", requestedStudyLevelId)
+            .put("studyLevelName", studyLevelName)
+            .put("typeFilter", levelTypesFilter)
+            .put("questionTimeLimitSec", levelTimeLimitSec)
             .put("memorizeFirst", wantMemorizeFirst)
             .put("level", selectedLevel)
-            .put("target", c.getInt("questionsPerRound"))
+            .put("target", effectiveTarget)
             .put("answered", 0).put("correct", 0)
-            .put("streak", 0).put("earnedMs", 0).put("rules", c)
+            .put("streak", 0).put("earnedMs", 0).put("penaltyMs", 0).put("rules", c)
 
         if (wantMemorizeFirst) {
             val deckCount = c.getInt("questionsPerRound").coerceIn(1, 20)

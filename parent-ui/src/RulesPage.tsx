@@ -10,6 +10,7 @@ import { Choice, createRuleControls } from './components/rules/RulePrimitives';
 import { AppGuardRules, ScheduleRules } from './components/rules/AccessRules';
 import { QuizExperienceRules, RestRules } from './components/rules/EverydayRules';
 import ExtraTimeRules from './components/rules/ExtraTimeRules';
+import StudyLevelsSection from './components/rules/StudyLevelsSection';
 import { LearningContentRules, QuizFlowRules } from './components/rules/QuizFlowRules';
 import ReviewRules from './components/rules/ReviewRules';
 import { RULE_TOPICS } from './components/rules/rule-topics';
@@ -211,6 +212,7 @@ export default function RulesPage({
           {topic === 'quiz' && (
             <>
               <QuizFlowRules id="setting-adv-quiz" form={form} c={c} change={change} toggle={toggle} number={number} status={status} />
+              <StudyLevelsSection sessionId={sessionId} />
               <QuizExperienceRules c={c} typeCounts={state?.questionTypeCounts} change={change} toggle={toggle} number={number} />
               <LearningContentRules id="setting-adv-rare" form={form} c={c} change={change} number={number} />
             </>

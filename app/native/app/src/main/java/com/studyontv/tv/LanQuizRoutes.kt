@@ -11,12 +11,20 @@ internal fun LanServer.registerQuizRoutes() {
         val config = store.config()
         val speech = SpeechReader.settings(store)
         val learning = DeviceRuntime.learning.status()
+        val starDoc = StarLedger.read(store)
         val page = JSONObject()
             .put("config", config)
             .put("learning", learning)
             .put("children", store.children()).put("activeChild", store.activeChild())
             .put("speech", JSONObject().put("autoRead", speech.optBoolean("autoRead"))
                 .put("readScope", speech.optString("readScope", "question")))
+            .put("stars", JSONObject()
+                .put("balance", starDoc.optInt("balance", 0))
+                .put("minutesPerStar", config.optInt("minutesPerStar", 5))
+                .put("starRewardEnabled", config.optBoolean("starRewardEnabled", false))
+                .put("dailyRemainingMinutes", DeviceRuntime.learning.dailyRemainingWatchMinutes())
+                .put("dailyLimitEnabled", config.optBoolean("dailyLimitEnabled", true)))
+            .put("studyLevels", StudyLevels.summary(store))
         GateService.restrictedAppInfo(context)?.let { page.put("restrictedApp", it) }
         if (ctx.query["study"] == "1" || !config.optBoolean("supervisionEnabled", true) ||
             learning.optBoolean("free")) {
@@ -39,6 +47,7 @@ internal fun LanServer.registerQuizRoutes() {
         val runtimeExt = try {
             RuntimeManager.withFallback { it.extraStateJson() }?.takeIf { it.isNotBlank() }?.let { JSONObject(it) }
         } catch (_: Exception) { null }
+        val starDoc = StarLedger.read(store)
         json(ctx, 200, JSONObject()
             .put("config", cfg)
             .put("today", store.todayStats())
@@ -47,6 +56,13 @@ internal fun LanServer.registerQuizRoutes() {
             .put("repetition", store.repetitionStats())
             .put("study", store.studySummary())
             .put("learning", learning)
+            .put("stars", JSONObject()
+                .put("balance", starDoc.optInt("balance", 0))
+                .put("minutesPerStar", cfg.optInt("minutesPerStar", 5))
+                .put("starRewardEnabled", cfg.optBoolean("starRewardEnabled", false))
+                .put("dailyRemainingMinutes", DeviceRuntime.learning.dailyRemainingWatchMinutes())
+                .put("dailyLimitEnabled", cfg.optBoolean("dailyLimitEnabled", true)))
+            .put("studyLevels", StudyLevels.summary(store))
             .put("children", store.children()).put("activeChild", store.activeChild())
             .put("speech", JSONObject()
                 .put("autoRead", SpeechReader.settings(store).optBoolean("autoRead"))

@@ -82,6 +82,7 @@
     // 必听题：一次都没播过不让提交，避免不看听力直接猜
     if (item.listenRequired && item.listen && app.listenLeft(item) === app.listenCap(item)) { app.toast(T('quiz.listenRequiredToast')); return; }
     if (written ? (!written.value.trim() && !state.draft.drawing) : !state.selected.length) { app.toast(T('quiz.fillRequiredToast')); return; }
+    if (app.stopQuestionTimer) app.stopQuestionTimer();
     state.busy = true;
     app.request('/api/quiz/answer', { roundId: round.id, nonce: round.nonce, selections: state.selected, text: written ? written.value : '', drawing: state.draft ? state.draft.drawing : '' }, function (error, result) {
       if (state.screen !== 'quiz' || !state.round || state.round.id !== round.id || state.round.nonce !== round.nonce) return;
@@ -135,7 +136,7 @@
     app.clearNextTimer(); state.feedbackAutoAt = null; state.continuing = false;
     state.feedback = result;
     var box = $('qFeedback'), c = state.config, right = !!result.correct;
-    var title = right ? phrase(c.praisePhrases, defaultPraise()) : phrase(c.encouragePhrases, defaultEncourage());
+    var title = right ? phrase(c.praisePhrases, defaultPraise()) : (result.timedOut ? T('feedback.timedOutTitle') : phrase(c.encouragePhrases, defaultEncourage()));
     var streakCount = (result.next && result.next.streak) || result.streak || 0;
     if (right && streakCount >= 3) title = T('feedback.streakPrefix', { count: streakCount, title: title });
     if (result.repeatedQuestion) title += T('feedback.repeatedSuffix');
@@ -251,10 +252,21 @@
         return;
       }
       if (result.passed) {
+        if (result.earnedStars > 0) {
+          var starExtra = app.formatResultExtra ? app.formatResultExtra(result) : '';
+          app.loadState();
+          app.showRoundResult({ title: T('stars.roundEarnedTitle', { stars: result.earnedStars }), done: score.done, total: score.total, passed: true, desc: starExtra });
+          var mps = (state.stars && state.stars.minutesPerStar) || (state.config && state.config.minutesPerStar) || 5;
+          $('lockActions').innerHTML = '<button class="btn btn-primary focusable" data-action="exchange-stars" data-stars="1">' + T('stars.exchangeBtn', { stars: 1, minutes: mps }) + '</button>' +
+            '<button class="btn btn-ghost focusable" data-action="back-hub">' + T('common.backHub') + '</button>';
+          app.focusDefault();
+          return;
+        }
         if (result.status && result.status.reason) { app.lock(result.status.reason); app.toast(T('feedback.rewardSavedToast')); return; }
         var reward = Math.round((result.rewardMinutes || 0) * 10) / 10;
+        var extraNote = app.formatResultExtra ? app.formatResultExtra(result) : '';
         state.lockReason = '';
-        app.showRoundResult({ title: T('feedback.taskDoneTitle'), done: score.done, total: score.total, passed: true, minutes: reward, desc: T('feedback.quotaFullDesc') });
+        app.showRoundResult({ title: T('feedback.taskDoneTitle'), done: score.done, total: score.total, passed: true, minutes: reward, desc: extraNote || T('feedback.quotaFullDesc') });
         $('lockActions').innerHTML = '<button class="btn btn-primary focusable" data-action="resume">' + T('feedback.startUsing') + '</button>';
         app.focusDefault();
         // 解锁后回到解题前正在看的应用，不要跳回桌面（#68 / #74）

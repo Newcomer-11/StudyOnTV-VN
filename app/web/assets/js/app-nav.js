@@ -109,6 +109,7 @@
     if (el.hasAttribute('data-opt')) return app.choose(+el.getAttribute('data-opt'));
     if (app.handlePinAction(action, el)) return;
     if (app.handleDictationAction && app.handleDictationAction(action, el)) return;
+    if (app.handleStudyPlusAction && app.handleStudyPlusAction(action, el)) return;
     if (action === 'submit') app.submit();
     if (action === 'next') app.proceed();
     if (action === 'back-hub') { app.renderHub(); return; }

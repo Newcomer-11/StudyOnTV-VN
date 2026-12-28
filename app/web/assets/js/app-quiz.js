@@ -24,6 +24,7 @@
     }
     var out = {};
     if (arg.level) out.level = arg.level;
+    if (arg.studyLevelId) out.studyLevelId = arg.studyLevelId;
     if (arg.focus) out.focus = arg.focus;
     if (arg.memorizeFirst) out.memorizeFirst = true;
     return out;
@@ -51,6 +52,11 @@
         app.loadState(function () {
           if (app.isHubAvailable()) app.renderHub();
         });
+        if (app.isHubAvailable()) app.renderHub();
+        return;
+      }
+      if (result.wrongInsufficient) {
+        app.toast(T('levels.wrongInsufficientToast', { count: result.wrongCount || 0, min: result.minCount || 3 }));
         if (app.isHubAvailable()) app.renderHub();
         return;
       }
@@ -318,6 +324,7 @@
     // #141：排版要等公式 / 图片渲染完再量；这一步不会改变正常字号下的显示
     window.setTimeout(fitQuiz, 0);
     app.markQuestionRendered(round.nonce || (round.id + ':' + (round.answered || 0) + ':' + (item.id || '')));
+    if (app.startQuestionTimer) app.startQuestionTimer();
   }
 
   // #141：电视上系统字体被调大、或家长把「学习页字号」调大后，整页会超出屏幕。

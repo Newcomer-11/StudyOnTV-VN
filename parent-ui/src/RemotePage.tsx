@@ -7,6 +7,7 @@ import RemoteActionDialog, { type CustomRemoteAction } from './components/remote
 import ReminderDialog from './components/remote/ReminderDialog';
 import DictationDialog from './components/remote/DictationDialog';
 import RemoteSummaryCard from './components/remote/RemoteSummaryCard';
+import StarWalletCard from './components/remote/StarWalletCard';
 import TodayTodoList, { permissionIssues } from './components/remote/TodayTodoList';
 import WeekPractice from './components/remote/WeekPractice';
 import PageColumns from './components/PageColumns';
@@ -237,6 +238,7 @@ export default function RemotePage({
                 switchMode.mutate({ memorizeFirst: true, spacedRepetitionEnabled: true })
               }
             />
+            <StarWalletCard className="order-2" sessionId={sessionId} />
             <WeekPractice
               className="order-3"
               days={history.data?.items || []}

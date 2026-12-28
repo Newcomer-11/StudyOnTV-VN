@@ -141,6 +141,8 @@
     var schedule = pure || unlocked ? '' : app.scheduleText();
     $('hubSubtitle').textContent = schedule ? T('hub.subtitleSchedule', { schedule: schedule }) : '';
     $('hubSubtitle').style.display = schedule ? '' : 'none';
+    if (app.renderStarBar) app.renderStarBar();
+    if (app.renderStudyLevels) app.renderStudyLevels();
   }
 
   function fitHub() {

@@ -279,5 +279,21 @@
   "dictation.closeAnswers": "Hoàn tất và đóng",
   "lock.appLimitTitle": "Đã hết thời gian dùng ứng dụng hôm nay",
   "lock.appLimitDesc": "Ứng dụng này đã đạt giới hạn thời gian hôm nay. Hãy quay lại vào ngày mai.",
-  "lock.appLimitDescNamed": "\"{app}\" đã dùng hết giới hạn {minutes} phút hôm nay. Hãy quay lại vào ngày mai."
+  "lock.appLimitDescNamed": "\"{app}\" đã dùng hết giới hạn {minutes} phút hôm nay. Hãy quay lại vào ngày mai.",
+  "quiz.timerSec": "Còn {seconds} giây",
+  "feedback.timedOutTitle": "Hết giờ trả lời!",
+  "feedback.netScoreDetail": "Thưởng {gross}p · Trừ {penalty}p · Thực nhận {net}p",
+  "stars.balance": "{count} sao",
+  "stars.rateHint": "1 sao = {minutes} phút xem",
+  "stars.exchangeBtn": "Đổi {stars}★ → +{minutes}p",
+  "stars.needMore": "Làm bài để tích sao nhé",
+  "stars.dailyFull": "Đã đủ giờ xem hôm nay, để dành sao nhé",
+  "stars.exchangedToast": "Đã đổi {stars} sao lấy {minutes} phút xem!",
+  "stars.roundEarnedTitle": "Nhận +{stars} sao thưởng!",
+  "stars.earnedResult": "Nhận +{stars} sao (Tổng {balance} sao)",
+  "levels.pickerTitle": "Chọn màn chơi",
+  "levels.metaCount": "{count} câu",
+  "levels.wrongReviewDefault": "Ôn câu sai",
+  "levels.wrongCount": "{count} câu sai (cần từ {min})",
+  "levels.wrongInsufficientToast": "Hiện có {count} câu sai, cần ít nhất {min} câu để mở màn ôn tập"
 }

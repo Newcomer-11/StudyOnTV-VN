@@ -204,20 +204,28 @@ internal fun LearningEngine.nextQuestion(round: JSONObject, afterWrong: Boolean 
         }
     }
 
+    val levelTypesFilter = scopeValues(round, "typeFilter").toSet()
+
     fun query(
         excluded: Set<String>,
         onlyWrong: Boolean = false,
         missedOnly: Boolean = false,
         types: Set<String> = emptySet()
-    ): JSONObject? =
-        store.pickQuestion(
+    ): JSONObject? {
+        val effectiveTypes = when {
+            levelTypesFilter.isEmpty() -> types
+            types.isEmpty() -> levelTypesFilter
+            else -> types.intersect(levelTypesFilter).ifEmpty { levelTypesFilter }
+        }
+        return store.pickQuestion(
             subjects = subjects, levels = levels, selectedLevel = selectedLevel, banks = banks,
             spaced = spaced, spacedWrongOnly = spacedWrongOnly,
             wrongFirst = wrongFirst, coverageFirst = coverageFirst, newFirst = newFirst,
             excludeIds = excluded, onlyWrong = onlyWrong, missedOnly = missedOnly,
             gradeSubjects = gradeSubjects, explicitSubjectFilter = hasExplicitSubject,
-            types = types
+            types = effectiveTypes
         )
+    }
 
     if (afterWrong) {
         val pickReq = QuestionPickRequest(
