@@ -80,8 +80,9 @@ internal fun LocalStore.upsertQuestionImpl(item: JSONObject): String {
             details.put("image", validImages.getString(0))
         }
     }
-    val language = item.optString("language", "zh-CN")
-    require(language in SpeechReader.LANGUAGES) { "Ngôn ngữ đọc/nhận diện phải là Tiếng Việt, Tiếng Anh hoặc Tiếng Trung (để trống = theo hệ thống)" }
+    val rawLang = item.optString("language", "vi-VN").trim()
+    val language = if (rawLang.equals("zh-CN", ignoreCase = true)) "vi-VN" else rawLang
+    require(language in SpeechReader.LANGUAGES) { "Ngôn ngữ đọc/nhận diện phải là Tiếng Việt hoặc Tiếng Anh (để trống = theo hệ thống)" }
     details.put("language", language)
     val enabled = if (!item.has("enabled") || item.optBoolean("enabled", true)) 1 else 0
     val createdAt = item.optLong("createdAt", System.currentTimeMillis())

@@ -21,29 +21,48 @@ object SeedAssets {
         return context.assets.open("questions.json").use { it.readBytes().toString(Charsets.UTF_8) }
     }
 
+    private const val PACK_MARKER = "seed_pack_tong_hop_tieu_hoc_v1"
+
+    private fun normalizeSeedItem(src: JSONObject): JSONObject {
+        val copy = JSONObject(src.toString())
+        copy.put("subject", src.optString("subject", "Kiến thức chung"))
+        copy.put("level", src.optString("level", src.optString("grade", "Lớp 3")))
+        copy.put("difficulty", src.optInt("difficulty", 2).coerceIn(1, 5))
+        copy.put("q", src.optString("q", src.optString("stem")))
+        copy.put("tip", src.optString("tip", ""))
+        if (!copy.has("type")) copy.put("type", "single")
+        val type = copy.optString("type", "single")
+        if (type != "text" && type != "subjective" && type != "boolean") {
+            val opts = src.optJSONArray("a") ?: src.optJSONArray("options")
+            if (opts != null) copy.put("a", opts)
+        }
+        if (type == "single" || type == "boolean") {
+            copy.put("k", if (src.has("k")) src.optInt("k") else src.optInt("answerIndex", 0))
+        }
+        if (!copy.has("language")) copy.put("language", "vi-VN")
+        return copy
+    }
+
     fun ensureQuestions(context: Context, store: LocalStore) {
-        if (store.countQuestions() > 0) return
+        val existingCount = store.countQuestions()
+        val packApplied = store.get(PACK_MARKER, "") == "1"
+        if (existingCount > 0 && packApplied) return
         try {
             val raw = readSeedJson(context)
             val arr = JSONArray(raw)
             val normalized = JSONArray()
             for (i in 0 until arr.length()) {
                 val src = arr.getJSONObject(i)
-                normalized.put(
-                    JSONObject()
-                        .put("id", src.optString("id"))
-                        .put("subject", src.optString("subject", "Kiến thức chung"))
-                        .put("level", src.optString("level", src.optString("grade", "Lớp 3")))
-                        .put("difficulty", src.optInt("difficulty", 2))
-                        .put("q", src.optString("q", src.optString("stem")))
-                        .put("a", src.optJSONArray("a") ?: src.optJSONArray("options"))
-                        .put("k", if (src.has("k")) src.optInt("k") else src.optInt("answerIndex", 0))
-                        .put("tip", src.optString("tip", ""))
-                )
+                if (existingCount == 0 || src.optString("bank") == "Tong_hop_tieu_hoc") {
+                    normalized.put(normalizeSeedItem(src))
+                }
             }
-            store.importQuestions(normalized)
+            if (normalized.length() > 0) {
+                store.importQuestions(normalized, skipDuplicates = true)
+            }
+            store.set(PACK_MARKER, "1")
         } catch (e: Exception) {
-            
+            Diag.warn("Seed", "ensureQuestions failed: ${e.message}")
         }
     }
 }
