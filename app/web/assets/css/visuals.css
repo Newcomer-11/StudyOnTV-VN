@@ -130,3 +130,18 @@ html[data-look="playful"] .question-media-image,
 html[data-look="playful"] .opt-image { border-radius: 22px; box-shadow: 0 8px 22px rgba(30,52,55,.10); }
 html.tv-device[data-look="playful"] .option.focused,
 html.tv-device[data-look="playful"] .hub-card.focused { -webkit-transform: scale(1.03); transform: scale(1.03); }
+
+/* Pre-quiz Grade / Level Picker cards */
+.lock-actions.grade-picker-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 780px; width: 100%; }
+.grade-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-width: 132px; width: auto !important; padding: 16px 20px; border-radius: 22px; text-align: center; }
+.grade-card-badge { width: 42px; height: 42px; border-radius: 50%; background: rgba(44,110,105,.16); color: #2C6E69; font-size: 20px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; }
+html[data-mode="dark"] .grade-card-badge { background: rgba(113,201,197,.2); color: #87D8D5; }
+.grade-card.is-all .grade-card-badge { background: rgba(232,131,58,.18); color: #E8833A; }
+.grade-card-name { font-size: 18px; font-weight: 800; line-height: 1.2; }
+.grade-card-count { font-size: 12px; opacity: .76; font-weight: 600; }
+html.tv-device .lock-actions.grade-picker-grid { max-width: 112rem; gap: 2rem; }
+html.tv-device .grade-card { min-width: 20rem !important; min-height: 17rem; padding: 2.2rem 2.8rem; border-radius: 3rem; margin: 0 !important; }
+html.tv-device .grade-card-badge { width: 6.4rem; height: 6.4rem; font-size: 3.4rem; }
+html.tv-device .grade-card-name { font-size: 3.2rem; }
+html.tv-device .grade-card-count { font-size: 2.1rem; }
+html.tv-device .grade-card.focused { -webkit-transform: scale(1.05); transform: scale(1.05); }

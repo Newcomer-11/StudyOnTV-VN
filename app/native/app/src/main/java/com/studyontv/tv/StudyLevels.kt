@@ -206,4 +206,29 @@ object StudyLevels {
             if (it.moveToFirst()) it.getInt(0) else 0
         }
     }
+
+    /** Counts enabled questions per grade level using the active scope filters. */
+    fun levelCounts(
+        store: LocalStore,
+        allowedLevels: List<String>,
+        subjects: List<String>,
+        banks: List<String>,
+        gradeSubjects: Map<String, List<String>>,
+        explicitSubjectFilter: Boolean
+    ): JSONObject {
+        val where = StringBuilder("questions.enabled=1 AND TRIM(COALESCE(questions.level,''))!=''")
+        val args = mutableListOf<String>()
+        appendScopeFilters(where, args, subjects, allowedLevels, "", banks, gradeSubjects, explicitSubjectFilter)
+        val out = JSONObject()
+        store.readableDatabase.rawQuery(
+            "SELECT TRIM(questions.level), COUNT(*) FROM questions WHERE $where GROUP BY TRIM(questions.level)",
+            args.toTypedArray()
+        ).use { c ->
+            while (c.moveToNext()) {
+                val lvl = c.getString(0)?.trim().orEmpty()
+                if (lvl.isNotEmpty()) out.put(lvl, c.getInt(1))
+            }
+        }
+        return out
+    }
 }

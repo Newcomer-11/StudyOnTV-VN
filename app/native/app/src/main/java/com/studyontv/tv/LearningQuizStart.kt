@@ -221,9 +221,19 @@ internal fun LearningEngine.startImpl(options: JSONObject): JSONObject {
                     else "Vui lòng gắn lớp cho câu hỏi hoặc tắt tùy chọn để bé tự chọn lớp"
                 )
             }
-            if (requestedLevel == null && choices.size > 1) return JSONObject().put("chooseLevel", JSONArray(choices)).put("status", st)
-            selectedLevel = requestedLevel ?: choices.single()
-            require(selectedLevel in choices) { "Vui lòng chọn lớp mà phụ huynh cho phép" }
+            if (requestedLevel == null && choices.size > 1) {
+                val counts = StudyLevels.levelCounts(store, allowedLevels, subjects, banks, gradeSubjects, hasExplicitSubject)
+                return JSONObject()
+                    .put("chooseLevel", JSONArray(choices))
+                    .put("chooseLevelCounts", counts)
+                    .put("status", st)
+            }
+            if (requestedLevel == "__all__") {
+                selectedLevel = ""
+            } else {
+                selectedLevel = requestedLevel ?: choices.single()
+                require(selectedLevel in choices) { "Vui lòng chọn lớp mà phụ huynh cho phép" }
+            }
         }
 
         if (focus == "wrong") {

@@ -251,6 +251,50 @@
     }
   }
 
+  function renderLevelChooser(result) {
+    app.show('lock');
+    if (app.isHubAvailable && app.isHubAvailable()) app.setTopNav(T('common.back'), 'back-hub');
+    var fig = $('resultFigure');
+    if (fig) {
+      fig.innerHTML = '<div class="lock-visual"><img class="lock-mascot anim-bob" src="' + avatarSrc() + '" alt=""></div>';
+    }
+    $('lockTitle').textContent = T('quiz.chooseLevelTitle');
+    $('lockDesc').textContent = T('quiz.chooseLevelDesc');
+    $('lockDesc').style.display = '';
+    $('lockNote').textContent = '';
+    $('lockNote').style.display = 'none';
+    var actions = $('lockActions');
+    actions.className = 'lock-actions grade-picker-grid';
+    actions.innerHTML = '';
+    var counts = (result && result.chooseLevelCounts) || {};
+    var totalAll = 0;
+    var list = (result && result.chooseLevel) || [];
+    for (var i = 0; i < list.length; i++) {
+      var lv = list[i];
+      var cnt = +counts[lv] || 0;
+      totalAll += cnt;
+      var btn = document.createElement('button');
+      btn.className = 'btn grade-card focusable';
+      btn.setAttribute('data-action', 'choose-level');
+      btn.setAttribute('data-level', lv);
+      var numMatch = String(lv).match(/\d+/);
+      var badge = numMatch ? numMatch[0] : (i + 1);
+      btn.innerHTML = '<span class="grade-card-badge">' + badge + '</span>' +
+        '<span class="grade-card-name">' + lv.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>' +
+        (cnt > 0 ? '<span class="grade-card-count">' + T('quiz.levelQuestionCount', { count: cnt }) + '</span>' : '');
+      actions.appendChild(btn);
+    }
+    var allBtn = document.createElement('button');
+    allBtn.className = 'btn btn-ghost grade-card is-all focusable';
+    allBtn.setAttribute('data-action', 'choose-level');
+    allBtn.setAttribute('data-level', '__all__');
+    allBtn.innerHTML = '<span class="grade-card-badge">★</span>' +
+      '<span class="grade-card-name">' + T('quiz.allLevels') + '</span>' +
+      (totalAll > 0 ? '<span class="grade-card-count">' + T('quiz.levelQuestionCount', { count: totalAll }) + '</span>' : '');
+    actions.appendChild(allBtn);
+    app.focusDefault();
+  }
+
   app.avatarSrc = avatarSrc;
   app.applyAvatar = applyAvatar;
   app.enhanceHubCards = enhanceHubCards;
@@ -260,4 +304,5 @@
   app.onAnswerVisualFeedback = onAnswerVisualFeedback;
   app.onRoundResultVisual = onRoundResultVisual;
   app.renderLockVisual = renderLockVisual;
+  app.renderLevelChooser = renderLevelChooser;
 })();

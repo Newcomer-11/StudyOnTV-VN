@@ -2,15 +2,115 @@
   "name": "Tiếng Anh cơ bản (Từ vựng + Ngữ pháp)",
   "version": 1,
   "items": [
-    {"q": "«Quả táo» trong tiếng Anh là gì?", "a": ["apple", "banana", "orange", "pear"], "k": 0, "tip": "apple = quả táo."},
-    {"q": "«Cảm ơn» trong tiếng Anh nói thế nào?", "a": ["Sorry", "Thank you", "Hello", "Goodbye"], "k": 1, "tip": "Thank you = Cảm ơn."},
-    {"q": "«Thư viện» trong tiếng Anh là gì?", "a": ["lab", "library", "bookstore", "school"], "k": 1, "tip": "library = thư viện."},
-    {"q": "«Thứ Hai» trong tiếng Anh là gì?", "a": ["Sunday", "Monday", "Tuesday", "Friday"], "k": 1, "tip": "Monday = Thứ Hai."},
-    {"q": "Câu nào đúng nghĩa «Tôi thích đọc sách»?", "a": ["I like read books.", "I likes reading books.", "I like reading books.", "I liking read books."], "k": 2, "tip": "Cấu trúc like + V-ing: I like reading books."},
-    {"q": "Điền từ đúng: «She ___ to school by bus.»", "a": ["go", "goes", "going", "gone"], "k": 1, "tip": "Chủ ngữ ngôi thứ ba số ít (she) thì động từ thêm es: goes."},
-    {"q": "Dạng số nhiều của «cat» là gì?", "a": ["cat", "cates", "cats", "caties"], "k": 2, "tip": "Danh từ thông thường thêm s để thành số nhiều: cats."},
-    {"q": "Từ trái nghĩa với «big» là gì?", "a": ["small", "tall", "long", "fat"], "k": 0, "tip": "big (to) ↔ small (nhỏ)."},
-    {"q": "«How old are you?» có nghĩa là gì?", "a": ["Bạn bao nhiêu tuổi?", "Bạn ở đâu?", "Bạn tên là gì?", "Bạn có khỏe không?"], "k": 0, "tip": "How old are you? = Bạn bao nhiêu tuổi?"},
-    {"q": "«Bữa sáng» trong tiếng Anh là gì?", "a": ["lunch", "dinner", "breakfast", "supper"], "k": 2, "tip": "breakfast = bữa sáng."}
+    {
+      "q": "\"Quả táo\" trong tiếng Anh là gì?",
+      "a": [
+        "apple",
+        "banana",
+        "orange",
+        "pear"
+      ],
+      "k": 0,
+      "tip": "apple = quả táo."
+    },
+    {
+      "q": "\"Cảm ơn\" trong tiếng Anh nói thế nào?",
+      "a": [
+        "Sorry",
+        "Thank you",
+        "Hello",
+        "Goodbye"
+      ],
+      "k": 1,
+      "tip": "Thank you = Cảm ơn."
+    },
+    {
+      "q": "\"Thư viện\" trong tiếng Anh là gì?",
+      "a": [
+        "lab",
+        "library",
+        "bookstore",
+        "school"
+      ],
+      "k": 1,
+      "tip": "library = thư viện."
+    },
+    {
+      "q": "\"Thứ Hai\" trong tiếng Anh là gì?",
+      "a": [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Friday"
+      ],
+      "k": 1,
+      "tip": "Monday = Thứ Hai."
+    },
+    {
+      "q": "Câu nào đúng nghĩa \"Tôi thích đọc sách\"?",
+      "a": [
+        "I like read books.",
+        "I likes reading books.",
+        "I like reading books.",
+        "I liking read books."
+      ],
+      "k": 2,
+      "tip": "Cấu trúc like + V-ing: I like reading books."
+    },
+    {
+      "q": "Điền từ đúng: \"She ___ to school by bus.\"",
+      "a": [
+        "go",
+        "goes",
+        "going",
+        "gone"
+      ],
+      "k": 1,
+      "tip": "Chủ ngữ ngôi thứ ba số ít (she) thì động từ thêm es: goes."
+    },
+    {
+      "q": "Dạng số nhiều của \"cat\" là gì?",
+      "a": [
+        "cat",
+        "cates",
+        "cats",
+        "caties"
+      ],
+      "k": 2,
+      "tip": "Danh từ thông thường thêm s để thành số nhiều: cats."
+    },
+    {
+      "q": "Từ trái nghĩa với \"big\" là gì?",
+      "a": [
+        "small",
+        "tall",
+        "long",
+        "fat"
+      ],
+      "k": 0,
+      "tip": "big (to) ↔ small (nhỏ)."
+    },
+    {
+      "q": "\"How old are you?\" có nghĩa là gì?",
+      "a": [
+        "Bạn bao nhiêu tuổi?",
+        "Bạn ở đâu?",
+        "Bạn tên là gì?",
+        "Bạn có khỏe không?"
+      ],
+      "k": 0,
+      "tip": "How old are you? = Bạn bao nhiêu tuổi?"
+    },
+    {
+      "q": "\"Bữa sáng\" trong tiếng Anh là gì?",
+      "a": [
+        "lunch",
+        "dinner",
+        "breakfast",
+        "supper"
+      ],
+      "k": 2,
+      "tip": "breakfast = bữa sáng."
+    }
   ]
 }

@@ -21,7 +21,21 @@ object SeedAssets {
         return context.assets.open("questions.json").use { it.readBytes().toString(Charsets.UTF_8) }
     }
 
-    private const val PACK_MARKER = "seed_pack_tong_hop_tieu_hoc_v1"
+    private const val PACK_MARKER = "seed_pack_tong_hop_tieu_hoc_v2"
+
+    private fun cleanGuillemetsInDb(store: LocalStore) {
+        try {
+            val db = store.writableDatabase
+            db.execSQL(
+                "UPDATE questions SET " +
+                    "stem = REPLACE(REPLACE(stem, '«', '\"'), '»', '\"'), " +
+                    "options = REPLACE(REPLACE(options, '«', '\\\"'), '»', '\\\"'), " +
+                    "tip = REPLACE(REPLACE(tip, '«', '\"'), '»', '\"'), " +
+                    "details = REPLACE(REPLACE(details, '«', '\\\"'), '»', '\\\"') " +
+                    "WHERE stem LIKE '%«%' OR stem LIKE '%»%' OR tip LIKE '%«%' OR tip LIKE '%»%' OR details LIKE '%«%' OR details LIKE '%»%'"
+            )
+        } catch (_: Exception) { }
+    }
 
     private fun normalizeSeedItem(src: JSONObject): JSONObject {
         val copy = JSONObject(src.toString())
@@ -60,6 +74,7 @@ object SeedAssets {
             if (normalized.length() > 0) {
                 store.importQuestions(normalized, skipDuplicates = true)
             }
+            cleanGuillemetsInDb(store)
             store.set(PACK_MARKER, "1")
         } catch (e: Exception) {
             Diag.warn("Seed", "ensureQuestions failed: ${e.message}")

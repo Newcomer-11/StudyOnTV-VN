@@ -2,33 +2,347 @@
   "name": "Bộ đề mẫu đa dạng",
   "version": 2,
   "items": [
-    {"type":"single","q":"Tính $\\frac{3}{4}-\\frac{1}{4}$.","a":["$\\frac{1}{4}$","$\\frac{1}{2}$","$\\frac{3}{8}$"],"k":1,"difficulty":2,"tip":"Cùng mẫu số, lấy tử số trừ nhau: $3-1=2$, được $\\frac{2}{4}=\\frac{1}{2}$.","subject":"Toán","level":"Lớp 4","bank":"Bộ đề mẫu"},
-    {"type":"single","q":"Trong câu tục ngữ «Ăn quả nhớ kẻ trồng cây», từ «trồng» thuộc từ loại nào?","a":["Danh từ","Động từ","Tính từ","Số từ"],"k":1,"difficulty":2,"tip":"«trồng» chỉ hoạt động của con người nên là động từ.","subject":"Tiếng Việt","level":"Lớp 4","bank":"Bộ đề mẫu"},
-    {"type":"single","q":"Which word means «vui vẻ / hạnh phúc»?","a":["happy","sad","angry","tired"],"k":0,"difficulty":1,"tip":"happy: vui vẻ; sad: buồn; angry: tức giận; tired: mệt mỏi.","subject":"Tiếng Anh","level":"Lớp 3","bank":"Bộ đề mẫu","language":"en-US"},
-    {"type":"single","q":"Thực vật quang hợp chủ yếu ở bộ phận nào?","a":["Rễ","Thân","Lá","Hoa"],"k":2,"difficulty":1,"tip":"Lá là cơ quan quang hợp chính nhờ chứa nhiều lục lạp hấp thụ ánh sáng.","subject":"Khoa học","level":"Lớp 5","bank":"Bộ đề mẫu"},
-    {"type":"single","q":"Nếu ngửi thấy mùi khí ga rò rỉ trong nhà, bước đầu tiên nên làm gì?","a":["Bật ngay quạt hút mùi","Khóa van bình ga và mở cửa sổ thông gió","Bật đèn kiểm tra chỗ rò rỉ","Dùng bật lửa để soi tìm chỗ hở"],"k":1,"difficulty":2,"tip":"Khóa van ga, mở cửa thông gió, tuyệt đối không bật/tắt công tắc điện hay tạo tia lửa.","subject":"Kỹ năng sống","level":"Lớp 3","bank":"Bộ đề mẫu"},
-    {"type":"single","q":"Đại dương có diện tích lớn nhất trên Trái Đất là đại dương nào?","a":["Đại Tây Dương","Ấn Độ Dương","Thái Bình Dương","Bắc Băng Dương"],"k":2,"difficulty":1,"tip":"Thái Bình Dương chiếm gần một nửa diện tích đại dương toàn cầu.","subject":"Địa lý","level":"Lớp 5","bank":"Bộ đề mẫu"},
-    {"type":"single","q":"Ngày Quốc khánh nước Việt Nam là ngày nào?","a":["30 tháng 4","2 tháng 9","19 tháng 5","1 tháng 5"],"k":1,"difficulty":1,"tip":"Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình.","subject":"Lịch sử","level":"Lớp 5","bank":"Bộ đề mẫu"},
-    {"type":"single","q":"Một hình tròn có bán kính $r = 2\\ \\text{cm}$. Diện tích hình tròn đó là bao nhiêu?","a":["$2\\pi\\ \\text{cm}^2$","$4\\pi\\ \\text{cm}^2$","$8\\pi\\ \\text{cm}^2$","$16\\pi\\ \\text{cm}^2$"],"k":1,"difficulty":3,"tip":"$S=\\pi r^2$, thay $r=2$ được $4\\pi\\ \\text{cm}^2$.","subject":"Toán","level":"Lớp 6","bank":"Bộ đề mẫu"},
-
-    {"type":"multiple","q":"Trong các loài sau, những loài nào là động vật có vú?","a":["Cá voi","Dơi","Chim cánh cụt","Cá heo"],"correctIndices":[0,1,3],"difficulty":2,"tip":"Cá voi, dơi và cá heo đều thở bằng phổi, đẻ con và nuôi con bằng sữa; chim cánh cụt thuộc lớp chim.","subject":"Khoa học","level":"Lớp 4","bank":"Bộ đề mẫu"},
-    {"type":"multiple","q":"Những việc làm nào sau đây giúp tiết kiệm điện?","a":["Tắt đèn khi ra khỏi phòng","Đặt điều hòa mùa hè từ 26 °C trở lên","Để tivi và máy tính bật suốt đêm không dùng","Thay bóng đèn sợi đốt bằng đèn LED"],"correctIndices":[0,1,3],"difficulty":2,"tip":"Tắt thiết bị khi không dùng và dùng đèn LED giúp giảm tiêu thụ điện đáng kể.","subject":"Kỹ năng sống","level":"Lớp 3","bank":"Bộ đề mẫu"},
-    {"type":"multiple","q":"Những từ nào dưới đây đồng nghĩa với «lập tức»?","a":["Ngay lập tức","Tức thì","Chậm rãi","Ngay tức khắc"],"correctIndices":[0,1,3],"difficulty":3,"tip":"«ngay lập tức», «tức thì» và «ngay tức khắc» đều chỉ việc diễn ra ngay, không chậm trễ.","subject":"Tiếng Việt","level":"Lớp 4","bank":"Bộ đề mẫu"},
-    {"type":"multiple","q":"Trong các số sau, những số nào là số nguyên tố?","a":["2","9","11","15"],"correctIndices":[0,2],"difficulty":2,"tip":"Số nguyên tố chỉ chia hết cho 1 và chính nó; $9=3\\times3$, $15=3\\times5$.","subject":"Toán","level":"Lớp 6","bank":"Bộ đề mẫu"},
-
-    {"type":"boolean","q":"Ở áp suất khí quyển tiêu chuẩn, nước sôi ở 100 °C.","k":0,"difficulty":1,"tip":"Ở vùng núi cao áp suất thấp hơn nên nước sôi ở nhiệt độ thấp hơn 100 °C.","subject":"Khoa học","level":"Lớp 4","bank":"Bộ đề mẫu"},
-    {"type":"boolean","q":"Trái Đất là hành tinh gần Mặt Trời nhất trong Hệ Mặt Trời.","k":1,"difficulty":2,"tip":"Sai. Hành tinh gần Mặt Trời nhất là Sao Thủy.","subject":"Khoa học","level":"Lớp 5","bank":"Bộ đề mẫu"},
-    {"type":"boolean","q":"Câu «Uốn cây từ thuở còn non» khuyên cần giáo dục trẻ em từ nhỏ.","k":0,"difficulty":2,"tip":"Đúng. Câu đầy đủ là «Uốn cây từ thuở còn non / Dạy con từ thuở hãy còn thơ ngây».","subject":"Tiếng Việt","level":"Lớp 3","bank":"Bộ đề mẫu"},
-    {"type":"boolean","q":"Âm thanh có thể truyền đi trong môi trường chân không.","k":1,"difficulty":2,"tip":"Sai. Âm thanh cần môi trường vật chất (rắn, lỏng, khí) để truyền đi.","subject":"Khoa học","level":"Lớp 5","bank":"Bộ đề mẫu"},
-
-    {"type":"text","q":"Công thức hóa học của nước là gì?","answers":["H2O","H₂O"],"difficulty":2,"tip":"Gồm 2 nguyên tử Hydro và 1 nguyên tử Oxy.","subject":"Khoa học","level":"Lớp 5","bank":"Bộ đề mẫu"},
-    {"type":"text","q":"Con sông dài nhất chảy qua miền Nam Việt Nam là sông gì?","answers":["Sông Mê Kông","Mê Kông","Sông Cửu Long","Cửu Long"],"difficulty":2,"tip":"Sông Mê Kông chảy vào Việt Nam chia thành hai nhánh sông Tiền và sông Hậu (Sông Cửu Long).","subject":"Địa lý","level":"Lớp 5","bank":"Bộ đề mẫu"},
-    {"type":"text","q":"Điền từ còn thiếu: «Học thầy không tày ...»","answers":["học bạn"],"difficulty":1,"tip":"Tục ngữ: «Học thầy không tày học bạn» — khuyên biết học hỏi thêm từ bạn bè.","subject":"Tiếng Việt","level":"Lớp 3","bank":"Bộ đề mẫu"},
-    {"type":"text","q":"«Cảm ơn» trong tiếng Anh viết như thế nào?","answers":["thank you","thanks","thanks a lot"],"difficulty":1,"tip":"«thank you» lịch sự hơn, «thanks» dùng thân mật hơn.","subject":"Tiếng Anh","level":"Lớp 3","bank":"Bộ đề mẫu","language":"en-US"},
-
-    {"type":"subjective","q":"Giải phương trình $x^2-5x+6=0$ và nêu các bước làm.","modelAnswer":"$(x-2)(x-3)=0$, suy ra $x=2$ hoặc $x=3$.","rubric":"Phân tích nhân tử đúng 50 điểm, tìm đủ hai nghiệm 50 điểm.","difficulty":3,"subject":"Toán","level":"THCS","bank":"Bộ đề mẫu"},
-    {"type":"subjective","q":"Khi thấy người bị đuối nước, em nên làm gì để cứu giúp an toàn? Nêu 2 việc cần làm.","modelAnswer":"Hô hoán thật to gọi người lớn xung quanh hoặc gọi cứu hộ; đứng trên bờ ném phao, dây hoặc đưa sào dài, không tự ý nhảy xuống nước.","rubric":"Nêu rõ cách gọi người lớn/cứu hộ 50 điểm, nêu cách cứu gián tiếp từ trên bờ và không nhảy xuống nước 50 điểm.","difficulty":2,"subject":"Kỹ năng sống","level":"Lớp 3","bank":"Bộ đề mẫu"},
-    {"type":"subjective","q":"Vào ban ngày mùa hè ở vùng biển, gió thường thổi từ biển vào đất liền. Hãy giải thích ngắn gọn vì sao.","modelAnswer":"Ban ngày đất liền nóng lên nhanh hơn nước biển, không khí trên đất liền nóng nở ra và bay lên cao, không khí mát hơn từ biển tràn vào thay thế tạo thành gió biển.","rubric":"Nêu được đất liền nóng nhanh hơn biển 50 điểm, nêu được đối lưu khí nóng bốc lên và khí mát từ biển tràn vào 50 điểm.","difficulty":4,"subject":"Khoa học","level":"Lớp 6","bank":"Bộ đề mẫu"},
-    {"type":"subjective","q":"Minh có 20.000 đồng, mua 3 quyển vở giá 5.000 đồng mỗi quyển. Hỏi Minh còn lại bao nhiêu tiền? Viết phép tính và đáp số.","modelAnswer":"$20000 - 3 \\times 5000 = 5000$, còn lại 5.000 đồng.","rubric":"Viết đúng phép tính 50 điểm, tính đúng kết quả và đơn vị 50 điểm.","difficulty":2,"subject":"Toán","level":"Lớp 3","bank":"Bộ đề mẫu"}
+    {
+      "type": "single",
+      "q": "Tính $\\frac{3}{4}-\\frac{1}{4}$.",
+      "a": [
+        "$\\frac{1}{4}$",
+        "$\\frac{1}{2}$",
+        "$\\frac{3}{8}$"
+      ],
+      "k": 1,
+      "difficulty": 2,
+      "tip": "Cùng mẫu số, lấy tử số trừ nhau: $3-1=2$, được $\\frac{2}{4}=\\frac{1}{2}$.",
+      "subject": "Toán",
+      "level": "Lớp 4",
+      "bank": "Bộ đề mẫu"
+    },
+    {
+      "type": "single",
+      "q": "Trong câu tục ngữ \"Ăn quả nhớ kẻ trồng cây\", từ \"trồng\" thuộc từ loại nào?",
+      "a": [
+        "Danh từ",
+        "Động từ",
+        "Tính từ",
+        "Số từ"
+      ],
+      "k": 1,
+      "difficulty": 2,
+      "tip": "\"trồng\" chỉ hoạt động của con người nên là động từ.",
+      "subject": "Tiếng Việt",
+      "level": "Lớp 4",
+      "bank": "Bộ đề mẫu"
+    },
+    {
+      "type": "single",
+      "q": "Which word means \"vui vẻ / hạnh phúc\"?",
+      "a": [
+        "happy",
+        "sad",
+        "angry",
+        "tired"
+      ],
+      "k": 0,
+      "difficulty": 1,
+      "tip": "happy: vui vẻ; sad: buồn; angry: tức giận; tired: mệt mỏi.",
+      "subject": "Tiếng Anh",
+      "level": "Lớp 3",
+      "bank": "Bộ đề mẫu",
+      "language": "en-US"
+    },
+    {
+      "type": "single",
+      "q": "Thực vật quang hợp chủ yếu ở bộ phận nào?",
+      "a": [
+        "Rễ",
+        "Thân",
+        "Lá",
+        "Hoa"
+      ],
+      "k": 2,
+      "difficulty": 1,
+      "tip": "Lá là cơ quan quang hợp chính nhờ chứa nhiều lục lạp hấp thụ ánh sáng.",
+      "subject": "Khoa học",
+      "level": "Lớp 5",
+      "bank": "Bộ đề mẫu"
+    },
+    {
+      "type": "single",
+      "q": "Nếu ngửi thấy mùi khí ga rò rỉ trong nhà, bước đầu tiên nên làm gì?",
+      "a": [
+        "Bật ngay quạt hút mùi",
+        "Khóa van bình ga và mở cửa sổ thông gió",
+        "Bật đèn kiểm tra chỗ rò rỉ",
+        "Dùng bật lửa để soi tìm chỗ hở"
+      ],
+      "k": 1,
+      "difficulty": 2,
+      "tip": "Khóa van ga, mở cửa thông gió, tuyệt đối không bật/tắt công tắc điện hay tạo tia lửa.",
+      "subject": "Kỹ năng sống",
+      "level": "Lớp 3",
+      "bank": "Bộ đề mẫu"
+    },
+    {
+      "type": "single",
+      "q": "Đại dương có diện tích lớn nhất trên Trái Đất là đại dương nào?",
+      "a": [
+        "Đại Tây Dương",
+        "Ấn Độ Dương",
+        "Thái Bình Dương",
+        "Bắc Băng Dương"
+      ],
+      "k": 2,
+      "difficulty": 1,
+      "tip": "Thái Bình Dương chiếm gần một nửa diện tích đại dương toàn cầu.",
+      "subject": "Địa lý",
+      "level": "Lớp 5",
+      "bank": "Bộ đề mẫu"
+    },
+    {
+      "type": "single",
+      "q": "Ngày Quốc khánh nước Việt Nam là ngày nào?",
+      "a": [
+        "30 tháng 4",
+        "2 tháng 9",
+        "19 tháng 5",
+        "1 tháng 5"
+      ],
+      "k": 1,
+      "difficulty": 1,
+      "tip": "Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình.",
+      "subject": "Lịch sử",
+      "level": "Lớp 5",
+      "bank": "Bộ đề mẫu"
+    },
+    {
+      "type": "single",
+      "q": "Một hình tròn có bán kính $r = 2\\ \\text{cm}$. Diện tích hình tròn đó là bao nhiêu?",
+      "a": [
+        "$2\\pi\\ \\text{cm}^2$",
+        "$4\\pi\\ \\text{cm}^2$",
+        "$8\\pi\\ \\text{cm}^2$",
+        "$16\\pi\\ \\text{cm}^2$"
+      ],
+      "k": 1,
+      "difficulty": 3,
+      "tip": "$S=\\pi r^2$, thay $r=2$ được $4\\pi\\ \\text{cm}^2$.",
+      "subject": "Toán",
+      "level": "Lớp 6",
+      "bank": "Bộ đề mẫu"
+    },
+    {
+      "type": "multiple",
+      "q": "Trong các loài sau, những loài nào là động vật có vú?",
+      "a": [
+        "Cá voi",
+        "Dơi",
+        "Chim cánh cụt",
+        "Cá heo"
+      ],
+      "correctIndices": [
+        0,
+        1,
+        3
+      ],
+      "difficulty": 2,
+      "tip": "Cá voi, dơi và cá heo đều thở bằng phổi, đẻ con và nuôi con bằng sữa; chim cánh cụt thuộc lớp chim.",
+      "subject": "Khoa học",
+      "level": "Lớp 4",
+      "bank": "Bộ đề mẫu"
+    },
+    {
+      "type": "multiple",
+      "q": "Những việc làm nào sau đây giúp tiết kiệm điện?",
+      "a": [
+        "Tắt đèn khi ra khỏi phòng",
+        "Đặt điều hòa mùa hè từ 26 °C trở lên",
+        "Để tivi và máy tính bật suốt đêm không dùng",
+        "Thay bóng đèn sợi đốt bằng đèn LED"
+      ],
+      "correctIndices": [
+        0,
+        1,
+        3
+      ],
+      "difficulty": 2,
+      "tip": "Tắt thiết bị khi không dùng và dùng đèn LED giúp giảm tiêu thụ điện đáng kể.",
+      "subject": "Kỹ năng sống",
+      "level": "Lớp 3",
+      "bank": "Bộ đề mẫu"
+    },
+    {
+      "type": "multiple",
+      "q": "Những từ nào dưới đây đồng nghĩa với \"lập tức\"?",
+      "a": [
+        "Ngay lập tức",
+        "Tức thì",
+        "Chậm rãi",
+        "Ngay tức khắc"
+      ],
+      "correctIndices": [
+        0,
+        1,
+        3
+      ],
+      "difficulty": 3,
+      "tip": "\"ngay lập tức\", \"tức thì\" và \"ngay tức khắc\" đều chỉ việc diễn ra ngay, không chậm trễ.",
+      "subject": "Tiếng Việt",
+      "level": "Lớp 4",
+      "bank": "Bộ đề mẫu"
+    },
+    {
+      "type": "multiple",
+      "q": "Trong các số sau, những số nào là số nguyên tố?",
+      "a": [
+        "2",
+        "9",
+        "11",
+        "15"
+      ],
+      "correctIndices": [
+        0,
+        2
+      ],
+      "difficulty": 2,
+      "tip": "Số nguyên tố chỉ chia hết cho 1 và chính nó; $9=3\\times3$, $15=3\\times5$.",
+      "subject": "Toán",
+      "level": "Lớp 6",
+      "bank": "Bộ đề mẫu"
+    },
+    {
+      "type": "boolean",
+      "q": "Ở áp suất khí quyển tiêu chuẩn, nước sôi ở 100 °C.",
+      "k": 0,
+      "difficulty": 1,
+      "tip": "Ở vùng núi cao áp suất thấp hơn nên nước sôi ở nhiệt độ thấp hơn 100 °C.",
+      "subject": "Khoa học",
+      "level": "Lớp 4",
+      "bank": "Bộ đề mẫu"
+    },
+    {
+      "type": "boolean",
+      "q": "Trái Đất là hành tinh gần Mặt Trời nhất trong Hệ Mặt Trời.",
+      "k": 1,
+      "difficulty": 2,
+      "tip": "Sai. Hành tinh gần Mặt Trời nhất là Sao Thủy.",
+      "subject": "Khoa học",
+      "level": "Lớp 5",
+      "bank": "Bộ đề mẫu"
+    },
+    {
+      "type": "boolean",
+      "q": "Câu \"Uốn cây từ thuở còn non\" khuyên cần giáo dục trẻ em từ nhỏ.",
+      "k": 0,
+      "difficulty": 2,
+      "tip": "Đúng. Câu đầy đủ là \"Uốn cây từ thuở còn non / Dạy con từ thuở hãy còn thơ ngây\".",
+      "subject": "Tiếng Việt",
+      "level": "Lớp 3",
+      "bank": "Bộ đề mẫu"
+    },
+    {
+      "type": "boolean",
+      "q": "Âm thanh có thể truyền đi trong môi trường chân không.",
+      "k": 1,
+      "difficulty": 2,
+      "tip": "Sai. Âm thanh cần môi trường vật chất (rắn, lỏng, khí) để truyền đi.",
+      "subject": "Khoa học",
+      "level": "Lớp 5",
+      "bank": "Bộ đề mẫu"
+    },
+    {
+      "type": "text",
+      "q": "Công thức hóa học của nước là gì?",
+      "answers": [
+        "H2O",
+        "H₂O"
+      ],
+      "difficulty": 2,
+      "tip": "Gồm 2 nguyên tử Hydro và 1 nguyên tử Oxy.",
+      "subject": "Khoa học",
+      "level": "Lớp 5",
+      "bank": "Bộ đề mẫu"
+    },
+    {
+      "type": "text",
+      "q": "Con sông dài nhất chảy qua miền Nam Việt Nam là sông gì?",
+      "answers": [
+        "Sông Mê Kông",
+        "Mê Kông",
+        "Sông Cửu Long",
+        "Cửu Long"
+      ],
+      "difficulty": 2,
+      "tip": "Sông Mê Kông chảy vào Việt Nam chia thành hai nhánh sông Tiền và sông Hậu (Sông Cửu Long).",
+      "subject": "Địa lý",
+      "level": "Lớp 5",
+      "bank": "Bộ đề mẫu"
+    },
+    {
+      "type": "text",
+      "q": "Điền từ còn thiếu: \"Học thầy không tày ...\"",
+      "answers": [
+        "học bạn"
+      ],
+      "difficulty": 1,
+      "tip": "Tục ngữ: \"Học thầy không tày học bạn\" — khuyên biết học hỏi thêm từ bạn bè.",
+      "subject": "Tiếng Việt",
+      "level": "Lớp 3",
+      "bank": "Bộ đề mẫu"
+    },
+    {
+      "type": "text",
+      "q": "\"Cảm ơn\" trong tiếng Anh viết như thế nào?",
+      "answers": [
+        "thank you",
+        "thanks",
+        "thanks a lot"
+      ],
+      "difficulty": 1,
+      "tip": "\"thank you\" lịch sự hơn, \"thanks\" dùng thân mật hơn.",
+      "subject": "Tiếng Anh",
+      "level": "Lớp 3",
+      "bank": "Bộ đề mẫu",
+      "language": "en-US"
+    },
+    {
+      "type": "subjective",
+      "q": "Giải phương trình $x^2-5x+6=0$ và nêu các bước làm.",
+      "modelAnswer": "$(x-2)(x-3)=0$, suy ra $x=2$ hoặc $x=3$.",
+      "rubric": "Phân tích nhân tử đúng 50 điểm, tìm đủ hai nghiệm 50 điểm.",
+      "difficulty": 3,
+      "subject": "Toán",
+      "level": "THCS",
+      "bank": "Bộ đề mẫu"
+    },
+    {
+      "type": "subjective",
+      "q": "Khi thấy người bị đuối nước, em nên làm gì để cứu giúp an toàn? Nêu 2 việc cần làm.",
+      "modelAnswer": "Hô hoán thật to gọi người lớn xung quanh hoặc gọi cứu hộ; đứng trên bờ ném phao, dây hoặc đưa sào dài, không tự ý nhảy xuống nước.",
+      "rubric": "Nêu rõ cách gọi người lớn/cứu hộ 50 điểm, nêu cách cứu gián tiếp từ trên bờ và không nhảy xuống nước 50 điểm.",
+      "difficulty": 2,
+      "subject": "Kỹ năng sống",
+      "level": "Lớp 3",
+      "bank": "Bộ đề mẫu"
+    },
+    {
+      "type": "subjective",
+      "q": "Vào ban ngày mùa hè ở vùng biển, gió thường thổi từ biển vào đất liền. Hãy giải thích ngắn gọn vì sao.",
+      "modelAnswer": "Ban ngày đất liền nóng lên nhanh hơn nước biển, không khí trên đất liền nóng nở ra và bay lên cao, không khí mát hơn từ biển tràn vào thay thế tạo thành gió biển.",
+      "rubric": "Nêu được đất liền nóng nhanh hơn biển 50 điểm, nêu được đối lưu khí nóng bốc lên và khí mát từ biển tràn vào 50 điểm.",
+      "difficulty": 4,
+      "subject": "Khoa học",
+      "level": "Lớp 6",
+      "bank": "Bộ đề mẫu"
+    },
+    {
+      "type": "subjective",
+      "q": "Minh có 20.000 đồng, mua 3 quyển vở giá 5.000 đồng mỗi quyển. Hỏi Minh còn lại bao nhiêu tiền? Viết phép tính và đáp số.",
+      "modelAnswer": "$20000 - 3 \\times 5000 = 5000$, còn lại 5.000 đồng.",
+      "rubric": "Viết đúng phép tính 50 điểm, tính đúng kết quả và đơn vị 50 điểm.",
+      "difficulty": 2,
+      "subject": "Toán",
+      "level": "Lớp 3",
+      "bank": "Bộ đề mẫu"
+    }
   ]
 }

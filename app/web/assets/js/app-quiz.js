@@ -17,6 +17,7 @@
       var base = {};
       if (state.lastStartOpts) {
         if (state.lastStartOpts.focus) base.focus = state.lastStartOpts.focus;
+        if (state.lastStartOpts.studyLevelId) base.studyLevelId = state.lastStartOpts.studyLevelId;
         if (state.lastStartOpts.memorizeFirst) base.memorizeFirst = true;
       }
       base.level = arg;
@@ -33,7 +34,7 @@
   function start(arg, fromGate) {
     if (state.busy) return;
     var payload = buildStartPayload(arg);
-    if (payload.focus) state.lastStartOpts = payload;
+    if (payload.focus || payload.studyLevelId) state.lastStartOpts = payload;
     else if (!arg) state.lastStartOpts = null;
     if (fromGate === true) payload.fromGate = true;
     state.busy = true;
@@ -78,16 +79,13 @@
       }
       if (result.chooseLevel) {
         state.lockReason = state.learning.reason; state.wasFree = !!state.learning.free;
+        if (app.renderLevelChooser) { app.renderLevelChooser(result); return; }
         app.show('lock'); $('lockTitle').textContent = T('quiz.chooseLevelTitle');
-        $('lockDesc').textContent = ''; $('lockDesc').style.display = 'none';
-        $('lockNote').textContent = ''; $('lockNote').style.display = 'none';
         $('lockActions').innerHTML = '';
         result.chooseLevel.forEach(function (value) {
           var button = document.createElement('button');
-          button.className = 'btn btn-primary focusable';
-          button.textContent = value;
-          button.setAttribute('data-action', 'choose-level');
-          button.setAttribute('data-level', value);
+          button.className = 'btn btn-primary focusable'; button.textContent = value;
+          button.setAttribute('data-action', 'choose-level'); button.setAttribute('data-level', value);
           $('lockActions').appendChild(button);
         });
         app.focusDefault(); return;

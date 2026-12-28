@@ -1,6 +1,6 @@
 [
   {
-    "q": "Điền tiếp câu tục ngữ: «Học ăn, học nói, học gói, ...»",
+    "q": "Điền tiếp câu tục ngữ: \"Học ăn, học nói, học gói, ...\"",
     "a": [
       "học mở",
       "học đi",
@@ -11,10 +11,10 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 2",
     "difficulty": 1,
-    "tip": "Tục ngữ: «Học ăn, học nói, học gói, học mở» — khuyên ta học cách cư xử khéo léo trong cuộc sống."
+    "tip": "Tục ngữ: \"Học ăn, học nói, học gói, học mở\" — khuyên ta học cách cư xử khéo léo trong cuộc sống."
   },
   {
-    "q": "Điền tiếp câu tục ngữ: «Uống nước nhớ ...»",
+    "q": "Điền tiếp câu tục ngữ: \"Uống nước nhớ ...\"",
     "a": [
       "nguồn",
       "sông",
@@ -25,10 +25,10 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 2",
     "difficulty": 1,
-    "tip": "«Uống nước nhớ nguồn» — nhắc nhở lòng biết ơn tổ tiên và người giúp đỡ mình."
+    "tip": "\"Uống nước nhớ nguồn\" — nhắc nhở lòng biết ơn tổ tiên và người giúp đỡ mình."
   },
   {
-    "q": "Điền tiếp câu tục ngữ: «Có công mài sắt, ...»",
+    "q": "Điền tiếp câu tục ngữ: \"Có công mài sắt, ...\"",
     "a": [
       "có ngày nên kim",
       "có ngày thành công",
@@ -39,10 +39,10 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 2",
     "difficulty": 1,
-    "tip": "«Có công mài sắt, có ngày nên kim» — khuyên kiên trì nỗ lực sẽ thành công."
+    "tip": "\"Có công mài sắt, có ngày nên kim\" — khuyên kiên trì nỗ lực sẽ thành công."
   },
   {
-    "q": "Điền tiếp câu tục ngữ: «Một cây làm chẳng nên non, ba cây chụm lại ...»",
+    "q": "Điền tiếp câu tục ngữ: \"Một cây làm chẳng nên non, ba cây chụm lại ...\"",
     "a": [
       "nên hòn núi cao",
       "nên khu rừng xanh",
@@ -56,7 +56,7 @@
     "tip": "Câu ca dao đề cao sức mạnh của tinh thần đoàn kết."
   },
   {
-    "q": "Điền tiếp câu ca dao: «Công cha như núi Thái Sơn, nghĩa mẹ như nước ...»",
+    "q": "Điền tiếp câu ca dao: \"Công cha như núi Thái Sơn, nghĩa mẹ như nước ...\"",
     "a": [
       "trong nguồn chảy ra",
       "trên trời rơi xuống",
@@ -67,10 +67,10 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 2",
     "difficulty": 1,
-    "tip": "«Công cha như núi Thái Sơn / Nghĩa mẹ như nước trong nguồn chảy ra»."
+    "tip": "\"Công cha như núi Thái Sơn / Nghĩa mẹ như nước trong nguồn chảy ra\"."
   },
   {
-    "q": "Điền tiếp câu tục ngữ: «Đi một ngày đàng, ...»",
+    "q": "Điền tiếp câu tục ngữ: \"Đi một ngày đàng, ...\"",
     "a": [
       "học một sàng khôn",
       "biết thêm nhiều bạn",
@@ -81,10 +81,10 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 3",
     "difficulty": 1,
-    "tip": "«Đi một ngày đàng, học một sàng khôn» — đi nhiều, trải nghiệm nhiều sẽ mở mang hiểu biết."
+    "tip": "\"Đi một ngày đàng, học một sàng khôn\" — đi nhiều, trải nghiệm nhiều sẽ mở mang hiểu biết."
   },
   {
-    "q": "Điền tiếp câu tục ngữ: «Gần mực thì đen, ...»",
+    "q": "Điền tiếp câu tục ngữ: \"Gần mực thì đen, ...\"",
     "a": [
       "gần đèn thì rạng",
       "gần lửa thì ấm",
@@ -95,10 +95,10 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 3",
     "difficulty": 1,
-    "tip": "«Gần mực thì đen, gần đèn thì rạng» (hoặc «thì sáng») — nói về ảnh hưởng của môi trường xung quanh."
+    "tip": "\"Gần mực thì đen, gần đèn thì rạng\" (hoặc \"thì sáng\") — nói về ảnh hưởng của môi trường xung quanh."
   },
   {
-    "q": "Điền tiếp câu tục ngữ: «Lá lành đùm ...»",
+    "q": "Điền tiếp câu tục ngữ: \"Lá lành đùm ...\"",
     "a": [
       "lá rách",
       "lá xanh",
@@ -109,7 +109,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 2",
     "difficulty": 1,
-    "tip": "«Lá lành đùm lá rách» — khuyên người may mắn giúp đỡ người gặp khó khăn."
+    "tip": "\"Lá lành đùm lá rách\" — khuyên người may mắn giúp đỡ người gặp khó khăn."
   },
   {
     "q": "Từ nào sau đây viết ĐÚNG chính tả?",
@@ -123,10 +123,10 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 2",
     "difficulty": 1,
-    "tip": "«chăm chỉ» dùng âm đầu «ch» và thanh hỏi."
+    "tip": "\"chăm chỉ\" dùng âm đầu \"ch\" và thanh hỏi."
   },
   {
-    "q": "Từ nào sau đây trái nghĩa với từ «dũng cảm»?",
+    "q": "Từ nào sau đây trái nghĩa với từ \"dũng cảm\"?",
     "a": [
       "nhút nhát",
       "gan dạ",
@@ -137,10 +137,10 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 3",
     "difficulty": 1,
-    "tip": "«nhút nhát» trái nghĩa với «dũng cảm»; gan dạ, kiên cường là từ đồng nghĩa."
+    "tip": "\"nhút nhát\" trái nghĩa với \"dũng cảm\"; gan dạ, kiên cường là từ đồng nghĩa."
   },
   {
-    "q": "Từ nào sau đây đồng nghĩa với từ «siêng năng»?",
+    "q": "Từ nào sau đây đồng nghĩa với từ \"siêng năng\"?",
     "a": [
       "chăm chỉ",
       "lười biếng",
@@ -151,10 +151,10 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 3",
     "difficulty": 1,
-    "tip": "«siêng năng» và «chăm chỉ» đều chỉ sự chịu khó làm việc, học tập."
+    "tip": "\"siêng năng\" và \"chăm chỉ\" đều chỉ sự chịu khó làm việc, học tập."
   },
   {
-    "q": "Trong câu «Chú mèo mướp đang nằm ngủ trên ghế», từ «ngủ» thuộc từ loại nào?",
+    "q": "Trong câu \"Chú mèo mướp đang nằm ngủ trên ghế\", từ \"ngủ\" thuộc từ loại nào?",
     "a": [
       "Động từ",
       "Danh từ",
@@ -166,10 +166,10 @@
     "level": "Lớp 4",
     "difficulty": 2,
     "image": "/assets/img/topics/meo.webp",
-    "tip": "«ngủ» chỉ trạng thái/hoạt động nên là động từ."
+    "tip": "\"ngủ\" chỉ trạng thái/hoạt động nên là động từ."
   },
   {
-    "q": "Trong câu «Bông hoa hướng dương vàng rực dưới nắng», từ «vàng rực» thuộc từ loại nào?",
+    "q": "Trong câu \"Bông hoa hướng dương vàng rực dưới nắng\", từ \"vàng rực\" thuộc từ loại nào?",
     "a": [
       "Tính từ",
       "Động từ",
@@ -180,10 +180,10 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 4",
     "difficulty": 2,
-    "tip": "«vàng rực» miêu tả màu sắc, đặc điểm của bông hoa nên là tính từ."
+    "tip": "\"vàng rực\" miêu tả màu sắc, đặc điểm của bông hoa nên là tính từ."
   },
   {
-    "q": "Điền tiếp câu tục ngữ: «Tốt gỗ hơn ...»",
+    "q": "Điền tiếp câu tục ngữ: \"Tốt gỗ hơn ...\"",
     "a": [
       "tốt nước sơn",
       "tốt màu hoa",
@@ -194,10 +194,10 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 3",
     "difficulty": 1,
-    "tip": "«Tốt gỗ hơn tốt nước sơn» — coi trọng phẩm chất bên trong hơn vẻ bề ngoài."
+    "tip": "\"Tốt gỗ hơn tốt nước sơn\" — coi trọng phẩm chất bên trong hơn vẻ bề ngoài."
   },
   {
-    "q": "Điền tiếp câu tục ngữ: «Ăn quả nhớ kẻ ...»",
+    "q": "Điền tiếp câu tục ngữ: \"Ăn quả nhớ kẻ ...\"",
     "a": [
       "trồng cây",
       "hái quả",
@@ -209,7 +209,7 @@
     "level": "Lớp 2",
     "difficulty": 1,
     "image": "/assets/img/topics/cay.webp",
-    "tip": "«Ăn quả nhớ kẻ trồng cây» — khi hưởng thành quả cần biết ơn người tạo dựng."
+    "tip": "\"Ăn quả nhớ kẻ trồng cây\" — khi hưởng thành quả cần biết ơn người tạo dựng."
   },
   {
     "q": "27 + 35 = ?",
@@ -542,7 +542,7 @@
     "level": "Lớp 4",
     "difficulty": 2,
     "image": "/assets/img/topics/fansipan.svg",
-    "tip": "Phan Xi Păng cao 3.143 m ở Lào Cai, được mệnh danh là «Nóc nhà Đông Dương»."
+    "tip": "Phan Xi Păng cao 3.143 m ở Lào Cai, được mệnh danh là \"Nóc nhà Đông Dương\"."
   },
   {
     "q": "Loài vật nào sau đây là động vật có vú (đẻ con và nuôi con bằng sữa)?",
@@ -575,7 +575,7 @@
     "tip": "Thứ tự từ gần Mặt Trời nhất: Sao Thủy, Sao Kim, Trái Đất, Sao Hỏa..."
   },
   {
-    "q": "«Quả táo» trong tiếng Anh là gì?",
+    "q": "\"Quả táo\" trong tiếng Anh là gì?",
     "a": [
       "apple",
       "banana",
@@ -596,7 +596,7 @@
     "tip": "apple = quả táo, banana = quả chuối, orange = quả cam, grape = quả nho."
   },
   {
-    "q": "«Cảm ơn» trong tiếng Anh nói thế nào?",
+    "q": "\"Cảm ơn\" trong tiếng Anh nói thế nào?",
     "a": [
       "Thank you",
       "Sorry",
@@ -610,7 +610,7 @@
     "tip": "Thank you = Cảm ơn; Sorry = Xin lỗi; Goodbye = Tạm biệt."
   },
   {
-    "q": "«Thứ Hai» trong tiếng Anh là gì?",
+    "q": "\"Thứ Hai\" trong tiếng Anh là gì?",
     "a": [
       "Monday",
       "Sunday",
@@ -624,7 +624,7 @@
     "tip": "Monday = Thứ Hai, Sunday = Chủ Nhật, Friday = Thứ Sáu."
   },
   {
-    "q": "«Màu xanh dương» trong tiếng Anh là gì?",
+    "q": "\"Màu xanh dương\" trong tiếng Anh là gì?",
     "a": [
       "blue",
       "green",
@@ -639,7 +639,7 @@
     "tip": "blue = xanh dương, green = xanh lá, yellow = vàng, red = đỏ."
   },
   {
-    "q": "«Thư viện» trong tiếng Anh là gì?",
+    "q": "\"Thư viện\" trong tiếng Anh là gì?",
     "a": [
       "library",
       "school",
@@ -654,7 +654,7 @@
     "tip": "library = thư viện, school = trường học, hospital = bệnh viện, park = công viên."
   },
   {
-    "q": "Từ nào trái nghĩa với «big» (to lớn)?",
+    "q": "Từ nào trái nghĩa với \"big\" (to lớn)?",
     "a": [
       "small",
       "tall",
@@ -668,7 +668,7 @@
     "tip": "big (to) trái nghĩa với small (nhỏ)."
   },
   {
-    "q": "«Bữa sáng» trong tiếng Anh là gì?",
+    "q": "\"Bữa sáng\" trong tiếng Anh là gì?",
     "a": [
       "breakfast",
       "lunch",
@@ -682,7 +682,7 @@
     "tip": "breakfast = bữa sáng, lunch = bữa trưa, dinner = bữa tối."
   },
   {
-    "q": "Chọn từ đúng điền vào chỗ trống: «She ___ a student.»",
+    "q": "Chọn từ đúng điền vào chỗ trống: \"She ___ a student.\"",
     "a": [
       "is",
       "am",
@@ -693,10 +693,10 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 3",
     "difficulty": 2,
-    "tip": "Chủ ngữ ngôi thứ ba số ít (he/she/it) đi với động từ to be «is»."
+    "tip": "Chủ ngữ ngôi thứ ba số ít (he/she/it) đi với động từ to be \"is\"."
   },
   {
-    "q": "«Chào buổi sáng» trong tiếng Anh nói là gì?",
+    "q": "\"Chào buổi sáng\" trong tiếng Anh nói là gì?",
     "a": [
       "Good morning",
       "Good night",
@@ -710,7 +710,7 @@
     "tip": "Good morning = Chào buổi sáng; Good afternoon = Chào buổi chiều; Good night = Chúc ngủ ngon."
   },
   {
-    "q": "Từ nào chỉ «Con mèo» trong tiếng Anh?",
+    "q": "Từ nào chỉ \"Con mèo\" trong tiếng Anh?",
     "a": [
       "cat",
       "dog",
@@ -1289,7 +1289,7 @@
   },
   {
     "type": "single",
-    "q": "Chữ cái đứng ngay sau chữ «A» trong bảng chữ cái tiếng Việt là chữ nào?",
+    "q": "Chữ cái đứng ngay sau chữ \"A\" trong bảng chữ cái tiếng Việt là chữ nào?",
     "a": [
       "Ă",
       "B",
@@ -1308,7 +1308,7 @@
   },
   {
     "type": "single",
-    "q": "Tiếng «mèo» có dấu thanh nào?",
+    "q": "Tiếng \"mèo\" có dấu thanh nào?",
     "a": [
       "Dấu nặng",
       "Dấu huyền",
@@ -1319,7 +1319,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 1",
     "difficulty": 1,
-    "tip": "Tiếng «mèo» mang thanh huyền (dấu ` trên chữ e).",
+    "tip": "Tiếng \"mèo\" mang thanh huyền (dấu ` trên chữ e).",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "image": "/assets/img/topics/meo.webp",
@@ -1327,7 +1327,7 @@
   },
   {
     "type": "single",
-    "q": "Tiếng «cá» có dấu thanh nào?",
+    "q": "Tiếng \"cá\" có dấu thanh nào?",
     "a": [
       "Dấu ngã",
       "Dấu hỏi",
@@ -1338,7 +1338,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 1",
     "difficulty": 1,
-    "tip": "Tiếng «cá» mang thanh sắc (dấu ´ trên chữ a).",
+    "tip": "Tiếng \"cá\" mang thanh sắc (dấu ´ trên chữ a).",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "image": "/assets/img/topics/ca.webp",
@@ -1346,7 +1346,7 @@
   },
   {
     "type": "single",
-    "q": "Trong hình con gà, tiếng «gà» bắt đầu bằng âm nào?",
+    "q": "Trong hình con gà, tiếng \"gà\" bắt đầu bằng âm nào?",
     "a": [
       "c",
       "k",
@@ -1357,7 +1357,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 1",
     "difficulty": 1,
-    "tip": "Tiếng «gà» gồm âm đầu g, vần a và thanh huyền.",
+    "tip": "Tiếng \"gà\" gồm âm đầu g, vần a và thanh huyền.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "image": "/assets/img/topics/ga.webp",
@@ -1365,7 +1365,7 @@
   },
   {
     "type": "single",
-    "q": "Chọn từ chỉ con vật viết ĐÚNG chính tả với âm đầu «v»:",
+    "q": "Chọn từ chỉ con vật viết ĐÚNG chính tả với âm đầu \"v\":",
     "a": [
       "con vịt",
       "con dịt",
@@ -1376,7 +1376,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 1",
     "difficulty": 1,
-    "tip": "«con vịt» viết với âm đầu «v».",
+    "tip": "\"con vịt\" viết với âm đầu \"v\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "image": "/assets/img/topics/vit.webp",
@@ -1384,7 +1384,7 @@
   },
   {
     "type": "single",
-    "q": "Chọn từ chỉ trái cây viết ĐÚNG chính tả với âm đầu «qu» và «ch»:",
+    "q": "Chọn từ chỉ trái cây viết ĐÚNG chính tả với âm đầu \"qu\" và \"ch\":",
     "a": [
       "quả xuối",
       "quả chuối",
@@ -1395,7 +1395,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 1",
     "difficulty": 2,
-    "tip": "«quả chuối» dùng âm đầu «qu» và «ch».",
+    "tip": "\"quả chuối\" dùng âm đầu \"qu\" và \"ch\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "image": "/assets/img/topics/chuoi.webp",
@@ -1414,7 +1414,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 1",
     "difficulty": 2,
-    "tip": "Quy tắc chính tả lớp 1: «k» đứng trước e, ê, i (ví dụ: kẻ, kể, kính).",
+    "tip": "Quy tắc chính tả lớp 1: \"k\" đứng trước e, ê, i (ví dụ: kẻ, kể, kính).",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l1_038"
@@ -1432,14 +1432,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 1",
     "difficulty": 2,
-    "tip": "Quy tắc chính tả: «gh» đi với e, ê, i (ghế, ghi, ghé).",
+    "tip": "Quy tắc chính tả: \"gh\" đi với e, ê, i (ghế, ghi, ghé).",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l1_039"
   },
   {
     "type": "single",
-    "q": "Tiếng «nhà» có vần gì?",
+    "q": "Tiếng \"nhà\" có vần gì?",
     "a": [
       "a",
       "nh",
@@ -1450,7 +1450,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 1",
     "difficulty": 2,
-    "tip": "Tiếng «nhà» gồm âm đầu «nh», vần «a» và thanh huyền.",
+    "tip": "Tiếng \"nhà\" gồm âm đầu \"nh\", vần \"a\" và thanh huyền.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "image": "/assets/img/topics/nha.webp",
@@ -1469,7 +1469,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 1",
     "difficulty": 1,
-    "tip": "«quả cam» là tên trái cây.",
+    "tip": "\"quả cam\" là tên trái cây.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "image": "/assets/img/topics/cam.webp",
@@ -1477,7 +1477,7 @@
   },
   {
     "type": "single",
-    "q": "Tiếng «thuyền» chứa vần nào?",
+    "q": "Tiếng \"thuyền\" chứa vần nào?",
     "a": [
       "uôn",
       "iên",
@@ -1488,7 +1488,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 1",
     "difficulty": 3,
-    "tip": "Tiếng «thuyền» gồm âm đầu «th», vần «uyên» và thanh huyền.",
+    "tip": "Tiếng \"thuyền\" gồm âm đầu \"th\", vần \"uyên\" và thanh huyền.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "image": "/assets/img/topics/thuyen.webp",
@@ -1496,7 +1496,7 @@
   },
   {
     "type": "single",
-    "q": "Trong từ «mặt trăng», tiếng «mặt» có dấu thanh gì?",
+    "q": "Trong từ \"mặt trăng\", tiếng \"mặt\" có dấu thanh gì?",
     "a": [
       "Dấu hỏi",
       "Dấu ngã",
@@ -1507,7 +1507,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 1",
     "difficulty": 2,
-    "tip": "Chữ «ặ» có dấu chấm ở dưới là dấu nặng.",
+    "tip": "Chữ \"ặ\" có dấu chấm ở dưới là dấu nặng.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "image": "/assets/img/topics/mat-trang.webp",
@@ -1526,7 +1526,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 1",
     "difficulty": 1,
-    "tip": "«Bé rất chăm học» là câu khen ngợi sự chăm chỉ.",
+    "tip": "\"Bé rất chăm học\" là câu khen ngợi sự chăm chỉ.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l1_044"
@@ -1549,7 +1549,7 @@
   },
   {
     "type": "boolean",
-    "q": "Chữ «ng» đứng trước các chữ e, ê, i là đúng chính tả.",
+    "q": "Chữ \"ng\" đứng trước các chữ e, ê, i là đúng chính tả.",
     "a": [
       "Đúng",
       "Sai"
@@ -1558,14 +1558,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 1",
     "difficulty": 2,
-    "tip": "Sai. Trước e, ê, i phải viết «ngh» (ví dụ: nghe, nghệ, nghỉ).",
+    "tip": "Sai. Trước e, ê, i phải viết \"ngh\" (ví dụ: nghe, nghệ, nghỉ).",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l1_046"
   },
   {
     "type": "boolean",
-    "q": "Từ «xe đạp» viết đúng chính tả tiếng Việt.",
+    "q": "Từ \"xe đạp\" viết đúng chính tả tiếng Việt.",
     "a": [
       "Đúng",
       "Sai"
@@ -1574,7 +1574,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 1",
     "difficulty": 1,
-    "tip": "Đúng. «xe đạp» gồm âm đầu x và đ viết đúng quy tắc.",
+    "tip": "Đúng. \"xe đạp\" gồm âm đầu x và đ viết đúng quy tắc.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "image": "/assets/img/topics/xe-dap.webp",
@@ -1619,14 +1619,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 1",
     "difficulty": 2,
-    "tip": "Các tiếng «quả», «hỏi», «ngủ» mang dấu hỏi; «mưa» là thanh ngang.",
+    "tip": "Các tiếng \"quả\", \"hỏi\", \"ngủ\" mang dấu hỏi; \"mưa\" là thanh ngang.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l1_049"
   },
   {
     "type": "text",
-    "q": "Điền chữ «c» hoặc «k» vào chỗ chấm: con ...á",
+    "q": "Điền chữ \"c\" hoặc \"k\" vào chỗ chấm: con ...á",
     "answers": [
       "c",
       "con cá"
@@ -1634,7 +1634,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 1",
     "difficulty": 1,
-    "tip": "Trước «a» ta viết «c»: con cá.",
+    "tip": "Trước \"a\" ta viết \"c\": con cá.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "image": "/assets/img/topics/ca.webp",
@@ -1642,7 +1642,7 @@
   },
   {
     "type": "single",
-    "q": "Từ tiếng Anh nào có nghĩa là «Con chó»?",
+    "q": "Từ tiếng Anh nào có nghĩa là \"Con chó\"?",
     "a": [
       "cat",
       "duck",
@@ -1661,7 +1661,7 @@
   },
   {
     "type": "single",
-    "q": "Từ tiếng Anh nào có nghĩa là «Quả chuối»?",
+    "q": "Từ tiếng Anh nào có nghĩa là \"Quả chuối\"?",
     "a": [
       "banana",
       "apple",
@@ -1680,7 +1680,7 @@
   },
   {
     "type": "single",
-    "q": "Từ tiếng Anh nào có nghĩa là «Con cá»?",
+    "q": "Từ tiếng Anh nào có nghĩa là \"Con cá\"?",
     "a": [
       "chicken",
       "fish",
@@ -1699,7 +1699,7 @@
   },
   {
     "type": "single",
-    "q": "Từ tiếng Anh nào có nghĩa là «Con vịt»?",
+    "q": "Từ tiếng Anh nào có nghĩa là \"Con vịt\"?",
     "a": [
       "pig",
       "cat",
@@ -1718,7 +1718,7 @@
   },
   {
     "type": "single",
-    "q": "Số «5» trong tiếng Anh đọc và viết là gì?",
+    "q": "Số \"5\" trong tiếng Anh đọc và viết là gì?",
     "a": [
       "four",
       "six",
@@ -1736,7 +1736,7 @@
   },
   {
     "type": "single",
-    "q": "Số «10» trong tiếng Anh là gì?",
+    "q": "Số \"10\" trong tiếng Anh là gì?",
     "a": [
       "ten",
       "two",
@@ -1754,7 +1754,7 @@
   },
   {
     "type": "single",
-    "q": "«Màu đỏ» trong tiếng Anh là gì?",
+    "q": "\"Màu đỏ\" trong tiếng Anh là gì?",
     "a": [
       "yellow",
       "red",
@@ -1772,7 +1772,7 @@
   },
   {
     "type": "single",
-    "q": "«Màu vàng» trong tiếng Anh là gì?",
+    "q": "\"Màu vàng\" trong tiếng Anh là gì?",
     "a": [
       "black",
       "white",
@@ -1790,7 +1790,7 @@
   },
   {
     "type": "single",
-    "q": "«Ô tô» trong tiếng Anh gọi là gì?",
+    "q": "\"Ô tô\" trong tiếng Anh gọi là gì?",
     "a": [
       "bus",
       "bike",
@@ -1809,7 +1809,7 @@
   },
   {
     "type": "single",
-    "q": "«Xe buýt» trong tiếng Anh là gì?",
+    "q": "\"Xe buýt\" trong tiếng Anh là gì?",
     "a": [
       "bus",
       "car",
@@ -1828,7 +1828,7 @@
   },
   {
     "type": "single",
-    "q": "«Xin chào» trong tiếng Anh là gì?",
+    "q": "\"Xin chào\" trong tiếng Anh là gì?",
     "a": [
       "Thanks",
       "Hello",
@@ -1846,7 +1846,7 @@
   },
   {
     "type": "single",
-    "q": "«Tạm biệt» trong tiếng Anh là gì?",
+    "q": "\"Tạm biệt\" trong tiếng Anh là gì?",
     "a": [
       "Please",
       "Welcome",
@@ -1864,7 +1864,7 @@
   },
   {
     "type": "single",
-    "q": "«Bố / Ba» trong tiếng Anh gọi thân mật là gì?",
+    "q": "\"Bố / Ba\" trong tiếng Anh gọi thân mật là gì?",
     "a": [
       "mom",
       "sister",
@@ -1882,7 +1882,7 @@
   },
   {
     "type": "single",
-    "q": "«Mặt Trời» trong tiếng Anh là gì?",
+    "q": "\"Mặt Trời\" trong tiếng Anh là gì?",
     "a": [
       "sun",
       "moon",
@@ -1901,7 +1901,7 @@
   },
   {
     "type": "boolean",
-    "q": "Trong tiếng Anh, «one» nghĩa là số 1.",
+    "q": "Trong tiếng Anh, \"one\" nghĩa là số 1.",
     "a": [
       "Đúng",
       "Sai"
@@ -1917,7 +1917,7 @@
   },
   {
     "type": "boolean",
-    "q": "Trong tiếng Anh, «green» nghĩa là màu đỏ.",
+    "q": "Trong tiếng Anh, \"green\" nghĩa là màu đỏ.",
     "a": [
       "Đúng",
       "Sai"
@@ -1933,7 +1933,7 @@
   },
   {
     "type": "boolean",
-    "q": "Trong tiếng Anh, «mom» có nghĩa là mẹ.",
+    "q": "Trong tiếng Anh, \"mom\" có nghĩa là mẹ.",
     "a": [
       "Đúng",
       "Sai"
@@ -1993,7 +1993,7 @@
   },
   {
     "type": "text",
-    "q": "Viết từ tiếng Anh có nghĩa là «Quả cam»:",
+    "q": "Viết từ tiếng Anh có nghĩa là \"Quả cam\":",
     "answers": [
       "orange"
     ],
@@ -2328,7 +2328,7 @@
     "subject": "Kiến thức đời sống",
     "level": "Lớp 1",
     "difficulty": 1,
-    "tip": "Nói lời «cảm ơn» thể hiện sự lễ phép và biết ơn.",
+    "tip": "Nói lời \"cảm ơn\" thể hiện sự lễ phép và biết ơn.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l1_088"
@@ -2346,7 +2346,7 @@
     "subject": "Kiến thức đời sống",
     "level": "Lớp 1",
     "difficulty": 1,
-    "tip": "Biết nói lời «xin lỗi» khi mắc lỗi là đức tính tốt.",
+    "tip": "Biết nói lời \"xin lỗi\" khi mắc lỗi là đức tính tốt.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l1_089"
@@ -2971,7 +2971,7 @@
   },
   {
     "type": "boolean",
-    "q": "Số 809 đọc là «Tám trăm linh chín».",
+    "q": "Số 809 đọc là \"Tám trăm linh chín\".",
     "a": [
       "Đúng",
       "Sai"
@@ -3098,7 +3098,7 @@
   },
   {
     "type": "single",
-    "q": "Câu «Em là học sinh lớp Hai.» thuộc mẫu câu nào?",
+    "q": "Câu \"Em là học sinh lớp Hai.\" thuộc mẫu câu nào?",
     "a": [
       "Ai làm gì?",
       "Ai thế nào?",
@@ -3109,14 +3109,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 2",
     "difficulty": 2,
-    "tip": "Câu có từ «là» giới thiệu về nhân vật nên thuộc mẫu câu «Ai là gì?».",
+    "tip": "Câu có từ \"là\" giới thiệu về nhân vật nên thuộc mẫu câu \"Ai là gì?\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l2_031"
   },
   {
     "type": "single",
-    "q": "Câu «Chú chó đang chạy ngoài sân.» thuộc mẫu câu nào?",
+    "q": "Câu \"Chú chó đang chạy ngoài sân.\" thuộc mẫu câu nào?",
     "a": [
       "Ai làm gì?",
       "Ai là gì?",
@@ -3127,7 +3127,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 2",
     "difficulty": 2,
-    "tip": "«đang chạy ngoài sân» chỉ hoạt động, thuộc mẫu câu «Ai làm gì?».",
+    "tip": "\"đang chạy ngoài sân\" chỉ hoạt động, thuộc mẫu câu \"Ai làm gì?\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "image": "/assets/img/topics/cho.webp",
@@ -3135,7 +3135,7 @@
   },
   {
     "type": "single",
-    "q": "Câu «Quả dưa hấu rất ngọt và mát.» thuộc mẫu câu nào?",
+    "q": "Câu \"Quả dưa hấu rất ngọt và mát.\" thuộc mẫu câu nào?",
     "a": [
       "Câu khiến",
       "Ai (cái gì) thế nào?",
@@ -3146,7 +3146,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 2",
     "difficulty": 2,
-    "tip": "«rất ngọt và mát» chỉ đặc điểm, thuộc mẫu câu «Cái gì thế nào?».",
+    "tip": "\"rất ngọt và mát\" chỉ đặc điểm, thuộc mẫu câu \"Cái gì thế nào?\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "image": "/assets/img/topics/dua-hau.webp",
@@ -3183,7 +3183,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 2",
     "difficulty": 1,
-    "tip": "«chạy nhảy» là từ chỉ hoạt động; bàn học, quyển vở là sự vật; màu xanh là đặc điểm.",
+    "tip": "\"chạy nhảy\" là từ chỉ hoạt động; bàn học, quyển vở là sự vật; màu xanh là đặc điểm.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l2_035"
@@ -3201,7 +3201,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 2",
     "difficulty": 1,
-    "tip": "«xinh đẹp» miêu tả đặc điểm, tính chất.",
+    "tip": "\"xinh đẹp\" miêu tả đặc điểm, tính chất.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l2_036"
@@ -3219,7 +3219,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 2",
     "difficulty": 1,
-    "tip": "«chiếc xe buýt» là từ chỉ sự vật.",
+    "tip": "\"chiếc xe buýt\" là từ chỉ sự vật.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "image": "/assets/img/topics/xe-buyt.webp",
@@ -3227,7 +3227,7 @@
   },
   {
     "type": "single",
-    "q": "Từ nào trái nghĩa với từ «nhanh»?",
+    "q": "Từ nào trái nghĩa với từ \"nhanh\"?",
     "a": [
       "vội",
       "gấp",
@@ -3238,14 +3238,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 2",
     "difficulty": 1,
-    "tip": "«nhanh» trái nghĩa với «chậm».",
+    "tip": "\"nhanh\" trái nghĩa với \"chậm\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l2_038"
   },
   {
     "type": "single",
-    "q": "Từ nào trái nghĩa với từ «sáng»?",
+    "q": "Từ nào trái nghĩa với từ \"sáng\"?",
     "a": [
       "rạng",
       "trắng",
@@ -3256,7 +3256,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 2",
     "difficulty": 1,
-    "tip": "«sáng» trái nghĩa với «tối».",
+    "tip": "\"sáng\" trái nghĩa với \"tối\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l2_039"
@@ -3274,7 +3274,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 2",
     "difficulty": 2,
-    "tip": "«sạch sẽ» cả hai tiếng đều dùng âm đầu «s».",
+    "tip": "\"sạch sẽ\" cả hai tiếng đều dùng âm đầu \"s\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l2_040"
@@ -3292,7 +3292,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 2",
     "difficulty": 2,
-    "tip": "«tròn trĩnh» cả hai tiếng đều dùng âm đầu «tr».",
+    "tip": "\"tròn trĩnh\" cả hai tiếng đều dùng âm đầu \"tr\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l2_041"
@@ -3328,14 +3328,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 2",
     "difficulty": 1,
-    "tip": "Chữ A đứng đầu bảng chữ cái nên «An» đứng đầu.",
+    "tip": "Chữ A đứng đầu bảng chữ cái nên \"An\" đứng đầu.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l2_043"
   },
   {
     "type": "single",
-    "q": "Từ nào cùng nghĩa với từ «vui vẻ»?",
+    "q": "Từ nào cùng nghĩa với từ \"vui vẻ\"?",
     "a": [
       "hớn hở",
       "buồn bã",
@@ -3346,7 +3346,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 2",
     "difficulty": 2,
-    "tip": "«hớn hở» và «vui vẻ» đều chỉ tâm trạng phấn khởi, vui mừng.",
+    "tip": "\"hớn hở\" và \"vui vẻ\" đều chỉ tâm trạng phấn khởi, vui mừng.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l2_044"
@@ -3369,7 +3369,7 @@
   },
   {
     "type": "boolean",
-    "q": "Từ «nông dân» là từ chỉ đặc điểm.",
+    "q": "Từ \"nông dân\" là từ chỉ đặc điểm.",
     "a": [
       "Đúng",
       "Sai"
@@ -3378,14 +3378,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 2",
     "difficulty": 2,
-    "tip": "Sai. «nông dân» là từ chỉ người (sự vật).",
+    "tip": "Sai. \"nông dân\" là từ chỉ người (sự vật).",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l2_046"
   },
   {
     "type": "boolean",
-    "q": "Tên riêng địa danh như «Hà Nội», «Đà Nẵng» cần viết hoa chữ cái đầu mỗi tiếng.",
+    "q": "Tên riêng địa danh như \"Hà Nội\", \"Đà Nẵng\" cần viết hoa chữ cái đầu mỗi tiếng.",
     "a": [
       "Đúng",
       "Sai"
@@ -3445,7 +3445,7 @@
   },
   {
     "type": "text",
-    "q": "Điền từ trái nghĩa với «nóng» vào chỗ chấm: Mùa hè trời nóng, mùa đông trời ...",
+    "q": "Điền từ trái nghĩa với \"nóng\" vào chỗ chấm: Mùa hè trời nóng, mùa đông trời ...",
     "answers": [
       "lạnh",
       "rét"
@@ -3453,14 +3453,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 2",
     "difficulty": 1,
-    "tip": "Từ trái nghĩa với «nóng» là «lạnh» (hoặc «rét»).",
+    "tip": "Từ trái nghĩa với \"nóng\" là \"lạnh\" (hoặc \"rét\").",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l2_050"
   },
   {
     "type": "single",
-    "q": "«Quyển sách» trong tiếng Anh là gì?",
+    "q": "\"Quyển sách\" trong tiếng Anh là gì?",
     "a": [
       "pen",
       "bag",
@@ -3479,7 +3479,7 @@
   },
   {
     "type": "single",
-    "q": "«Bút chì» trong tiếng Anh là gì?",
+    "q": "\"Bút chì\" trong tiếng Anh là gì?",
     "a": [
       "pencil",
       "book",
@@ -3497,7 +3497,7 @@
   },
   {
     "type": "single",
-    "q": "«Quả dưa hấu» trong tiếng Anh là gì?",
+    "q": "\"Quả dưa hấu\" trong tiếng Anh là gì?",
     "a": [
       "apple",
       "watermelon",
@@ -3516,7 +3516,7 @@
   },
   {
     "type": "single",
-    "q": "«Quả dâu tây» trong tiếng Anh là gì?",
+    "q": "\"Quả dâu tây\" trong tiếng Anh là gì?",
     "a": [
       "orange",
       "apple",
@@ -3535,7 +3535,7 @@
   },
   {
     "type": "single",
-    "q": "«Xe đạp» trong tiếng Anh là gì?",
+    "q": "\"Xe đạp\" trong tiếng Anh là gì?",
     "a": [
       "car",
       "train",
@@ -3554,7 +3554,7 @@
   },
   {
     "type": "single",
-    "q": "«Máy bay» trong tiếng Anh là gì?",
+    "q": "\"Máy bay\" trong tiếng Anh là gì?",
     "a": [
       "plane",
       "boat",
@@ -3573,7 +3573,7 @@
   },
   {
     "type": "single",
-    "q": "«Tàu hỏa» trong tiếng Anh là gì?",
+    "q": "\"Tàu hỏa\" trong tiếng Anh là gì?",
     "a": [
       "plane",
       "train",
@@ -3592,7 +3592,7 @@
   },
   {
     "type": "single",
-    "q": "«Ngôi nhà» trong tiếng Anh là gì?",
+    "q": "\"Ngôi nhà\" trong tiếng Anh là gì?",
     "a": [
       "sun",
       "moon",
@@ -3611,7 +3611,7 @@
   },
   {
     "type": "single",
-    "q": "«Mặt Trăng» trong tiếng Anh là gì?",
+    "q": "\"Mặt Trăng\" trong tiếng Anh là gì?",
     "a": [
       "sun",
       "star",
@@ -3630,7 +3630,7 @@
   },
   {
     "type": "single",
-    "q": "Số «12» trong tiếng Anh là gì?",
+    "q": "Số \"12\" trong tiếng Anh là gì?",
     "a": [
       "twelve",
       "twenty",
@@ -3648,7 +3648,7 @@
   },
   {
     "type": "single",
-    "q": "Số «15» trong tiếng Anh là gì?",
+    "q": "Số \"15\" trong tiếng Anh là gì?",
     "a": [
       "fourteen",
       "fifteen",
@@ -3666,7 +3666,7 @@
   },
   {
     "type": "single",
-    "q": "Chọn câu trả lời phù hợp cho câu hỏi «What is your name?»",
+    "q": "Chọn câu trả lời phù hợp cho câu hỏi \"What is your name?\"",
     "a": [
       "It is red.",
       "Yes, it is.",
@@ -3677,14 +3677,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 2",
     "difficulty": 2,
-    "tip": "«What is your name?» hỏi tên nên trả lời «My name is ...».",
+    "tip": "\"What is your name?\" hỏi tên nên trả lời \"My name is ...\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l2_062"
   },
   {
     "type": "single",
-    "q": "Chọn câu trả lời đúng cho «How old are you?»",
+    "q": "Chọn câu trả lời đúng cho \"How old are you?\"",
     "a": [
       "My name is Lan.",
       "It is a cat.",
@@ -3695,14 +3695,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 2",
     "difficulty": 2,
-    "tip": "«How old are you?» hỏi tuổi nên trả lời «I am ... years old.».",
+    "tip": "\"How old are you?\" hỏi tuổi nên trả lời \"I am ... years old.\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l2_063"
   },
   {
     "type": "single",
-    "q": "«Cái cây» trong tiếng Anh là gì?",
+    "q": "\"Cái cây\" trong tiếng Anh là gì?",
     "a": [
       "tree",
       "flower",
@@ -3721,7 +3721,7 @@
   },
   {
     "type": "boolean",
-    "q": "Trong tiếng Anh, «ruler» có nghĩa là cái thước kẻ.",
+    "q": "Trong tiếng Anh, \"ruler\" có nghĩa là cái thước kẻ.",
     "a": [
       "Đúng",
       "Sai"
@@ -3738,7 +3738,7 @@
   },
   {
     "type": "boolean",
-    "q": "Trong tiếng Anh, «boat» có nghĩa là máy bay.",
+    "q": "Trong tiếng Anh, \"boat\" có nghĩa là máy bay.",
     "a": [
       "Đúng",
       "Sai"
@@ -3755,7 +3755,7 @@
   },
   {
     "type": "boolean",
-    "q": "Trong tiếng Anh, «rain» có nghĩa là mưa.",
+    "q": "Trong tiếng Anh, \"rain\" có nghĩa là mưa.",
     "a": [
       "Đúng",
       "Sai"
@@ -3816,14 +3816,14 @@
   },
   {
     "type": "text",
-    "q": "Điền từ tiếng Anh thích hợp vào chỗ trống: «I ___ a student.» (am / is / are)",
+    "q": "Điền từ tiếng Anh thích hợp vào chỗ trống: \"I ___ a student.\" (am / is / are)",
     "answers": [
       "am"
     ],
     "subject": "Tiếng Anh",
     "level": "Lớp 2",
     "difficulty": 2,
-    "tip": "Chủ ngữ «I» luôn đi với động từ to be «am».",
+    "tip": "Chủ ngữ \"I\" luôn đi với động từ to be \"am\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l2_070"
@@ -4609,7 +4609,7 @@
   },
   {
     "type": "single",
-    "q": "Số La Mã «IX» biểu diễn số tự nhiên nào?",
+    "q": "Số La Mã \"IX\" biểu diễn số tự nhiên nào?",
     "a": [
       "4",
       "6",
@@ -4627,7 +4627,7 @@
   },
   {
     "type": "single",
-    "q": "Số La Mã «XIV» biểu diễn số nào?",
+    "q": "Số La Mã \"XIV\" biểu diễn số nào?",
     "a": [
       "16",
       "15",
@@ -4913,7 +4913,7 @@
   },
   {
     "type": "single",
-    "q": "Trong câu «Mặt Trời đỏ rực như hòn lửa», tác giả sử dụng biện pháp nghệ thuật gì?",
+    "q": "Trong câu \"Mặt Trời đỏ rực như hòn lửa\", tác giả sử dụng biện pháp nghệ thuật gì?",
     "a": [
       "Nhân hóa",
       "Điệp ngữ",
@@ -4924,7 +4924,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 3",
     "difficulty": 2,
-    "tip": "Từ «như» dùng để so sánh Mặt Trời với hòn lửa.",
+    "tip": "Từ \"như\" dùng để so sánh Mặt Trời với hòn lửa.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "image": "/assets/img/topics/anh-nang.webp",
@@ -4932,7 +4932,7 @@
   },
   {
     "type": "single",
-    "q": "Trong câu «Ông Mặt Trời thức dậy vươn vai sau rặng tre», tác giả dùng biện pháp gì?",
+    "q": "Trong câu \"Ông Mặt Trời thức dậy vươn vai sau rặng tre\", tác giả dùng biện pháp gì?",
     "a": [
       "Nhân hóa",
       "Liệt kê",
@@ -4943,7 +4943,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 3",
     "difficulty": 2,
-    "tip": "Gọi Mặt Trời bằng «Ông» và tả hoạt động «thức dậy vươn vai» như người là nhân hóa.",
+    "tip": "Gọi Mặt Trời bằng \"Ông\" và tả hoạt động \"thức dậy vươn vai\" như người là nhân hóa.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l3_032"
@@ -4968,7 +4968,7 @@
   },
   {
     "type": "single",
-    "q": "Câu «Ôi, bông hoa này đẹp quá!» thuộc kiểu câu nào?",
+    "q": "Câu \"Ôi, bông hoa này đẹp quá!\" thuộc kiểu câu nào?",
     "a": [
       "Câu kể",
       "Câu khiến",
@@ -4986,7 +4986,7 @@
   },
   {
     "type": "single",
-    "q": "Câu «Em hãy giữ trật tự trong thư viện!» thuộc kiểu câu nào?",
+    "q": "Câu \"Em hãy giữ trật tự trong thư viện!\" thuộc kiểu câu nào?",
     "a": [
       "Câu hỏi",
       "Câu kể",
@@ -4997,7 +4997,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 3",
     "difficulty": 2,
-    "tip": "Câu có từ «hãy» nêu yêu cầu, đề nghị là câu khiến.",
+    "tip": "Câu có từ \"hãy\" nêu yêu cầu, đề nghị là câu khiến.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "image": "/assets/img/topics/library.svg",
@@ -5016,7 +5016,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 3",
     "difficulty": 2,
-    "tip": "«chia sẻ» viết với âm đầu «ch» và «s».",
+    "tip": "\"chia sẻ\" viết với âm đầu \"ch\" và \"s\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l3_036"
@@ -5034,14 +5034,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 3",
     "difficulty": 2,
-    "tip": "«xuất sắc» viết đúng là «xuất» (x) và «sắc» (s).",
+    "tip": "\"xuất sắc\" viết đúng là \"xuất\" (x) và \"sắc\" (s).",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l3_037"
   },
   {
     "type": "single",
-    "q": "Trong câu «Mùa thu, lá vàng rơi đầy sân trường.», bộ phận «Mùa thu» trả lời cho câu hỏi nào?",
+    "q": "Trong câu \"Mùa thu, lá vàng rơi đầy sân trường.\", bộ phận \"Mùa thu\" trả lời cho câu hỏi nào?",
     "a": [
       "Vì sao?",
       "Bằng gì?",
@@ -5052,14 +5052,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 3",
     "difficulty": 2,
-    "tip": "«Mùa thu» chỉ thời gian nên trả lời câu hỏi «Khi nào?».",
+    "tip": "\"Mùa thu\" chỉ thời gian nên trả lời câu hỏi \"Khi nào?\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l3_038"
   },
   {
     "type": "single",
-    "q": "Trong câu «Các bạn học sinh đang đọc sách trong thư viện.», bộ phận «trong thư viện» trả lời câu hỏi nào?",
+    "q": "Trong câu \"Các bạn học sinh đang đọc sách trong thư viện.\", bộ phận \"trong thư viện\" trả lời câu hỏi nào?",
     "a": [
       "Khi nào?",
       "Như thế nào?",
@@ -5070,14 +5070,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 3",
     "difficulty": 2,
-    "tip": "«trong thư viện» chỉ địa điểm, trả lời câu hỏi «Ở đâu?».",
+    "tip": "\"trong thư viện\" chỉ địa điểm, trả lời câu hỏi \"Ở đâu?\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l3_039"
   },
   {
     "type": "single",
-    "q": "Điền tiếp câu tục ngữ: «Thất bại là mẹ ...»",
+    "q": "Điền tiếp câu tục ngữ: \"Thất bại là mẹ ...\"",
     "a": [
       "thành công",
       "chiến thắng",
@@ -5088,14 +5088,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 3",
     "difficulty": 1,
-    "tip": "«Thất bại là mẹ thành công» — rút kinh nghiệm từ sai lầm sẽ dẫn tới thành công.",
+    "tip": "\"Thất bại là mẹ thành công\" — rút kinh nghiệm từ sai lầm sẽ dẫn tới thành công.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l3_040"
   },
   {
     "type": "single",
-    "q": "Điền tiếp câu tục ngữ: «Đói cho sạch, rách cho ...»",
+    "q": "Điền tiếp câu tục ngữ: \"Đói cho sạch, rách cho ...\"",
     "a": [
       "lành",
       "thơm",
@@ -5106,14 +5106,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 3",
     "difficulty": 2,
-    "tip": "«Đói cho sạch, rách cho thơm» khuyên sống ngay thẳng, giữ phẩm giá dù khó khăn.",
+    "tip": "\"Đói cho sạch, rách cho thơm\" khuyên sống ngay thẳng, giữ phẩm giá dù khó khăn.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l3_041"
   },
   {
     "type": "single",
-    "q": "Từ nào cùng nhóm nghĩa với «quê hương»?",
+    "q": "Từ nào cùng nhóm nghĩa với \"quê hương\"?",
     "a": [
       "chạy bộ, đá bóng",
       "xanh biếc, đỏ thắm",
@@ -5149,7 +5149,7 @@
   },
   {
     "type": "single",
-    "q": "Từ «rì rào» thường dùng để miêu tả điều gì?",
+    "q": "Từ \"rì rào\" thường dùng để miêu tả điều gì?",
     "a": [
       "Âm thanh của gió thổi qua hàng cây hay sóng biển",
       "Màu sắc của bầu trời",
@@ -5160,14 +5160,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 3",
     "difficulty": 2,
-    "tip": "«rì rào» là từ tượng thanh gợi tiếng gió, tiếng lá hoặc tiếng sóng nhẹ.",
+    "tip": "\"rì rào\" là từ tượng thanh gợi tiếng gió, tiếng lá hoặc tiếng sóng nhẹ.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l3_044"
   },
   {
     "type": "boolean",
-    "q": "Trong phép so sánh, ta thường gặp các từ so sánh như: «như», «tựa», «giống như», «là».",
+    "q": "Trong phép so sánh, ta thường gặp các từ so sánh như: \"như\", \"tựa\", \"giống như\", \"là\".",
     "a": [
       "Đúng",
       "Sai"
@@ -5230,7 +5230,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 3",
     "difficulty": 2,
-    "tip": "Ba câu đều so sánh bằng từ «như» và «tựa».",
+    "tip": "Ba câu đều so sánh bằng từ \"như\" và \"tựa\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l3_048"
@@ -5259,21 +5259,21 @@
   },
   {
     "type": "text",
-    "q": "Điền từ còn thiếu vào câu tục ngữ: «Có chí thì ...»",
+    "q": "Điền từ còn thiếu vào câu tục ngữ: \"Có chí thì ...\"",
     "answers": [
       "nên"
     ],
     "subject": "Tiếng Việt",
     "level": "Lớp 3",
     "difficulty": 1,
-    "tip": "«Có chí thì nên» — có ý chí quyết tâm sẽ làm nên việc lớn.",
+    "tip": "\"Có chí thì nên\" — có ý chí quyết tâm sẽ làm nên việc lớn.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l3_050"
   },
   {
     "type": "single",
-    "q": "Chọn câu đúng giới thiệu về trường học của em: «This ___ my school.»",
+    "q": "Chọn câu đúng giới thiệu về trường học của em: \"This ___ my school.\"",
     "a": [
       "are",
       "am",
@@ -5284,14 +5284,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 3",
     "difficulty": 1,
-    "tip": "«This» (số ít) đi với «is».",
+    "tip": "\"This\" (số ít) đi với \"is\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l3_051"
   },
   {
     "type": "single",
-    "q": "Chọn câu trả lời phù hợp cho «How are you?»",
+    "q": "Chọn câu trả lời phù hợp cho \"How are you?\"",
     "a": [
       "I'm fine, thank you.",
       "I'm eight years old.",
@@ -5302,14 +5302,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 3",
     "difficulty": 1,
-    "tip": "«How are you?» hỏi thăm sức khỏe → «I'm fine, thank you.».",
+    "tip": "\"How are you?\" hỏi thăm sức khỏe → \"I'm fine, thank you.\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l3_052"
   },
   {
     "type": "single",
-    "q": "«Phòng học» trong tiếng Anh là gì?",
+    "q": "\"Phòng học\" trong tiếng Anh là gì?",
     "a": [
       "bathroom",
       "classroom",
@@ -5327,7 +5327,7 @@
   },
   {
     "type": "single",
-    "q": "«Chơi bóng đá» trong tiếng Anh là gì?",
+    "q": "\"Chơi bóng đá\" trong tiếng Anh là gì?",
     "a": [
       "draw a picture",
       "ride a bike",
@@ -5345,7 +5345,7 @@
   },
   {
     "type": "single",
-    "q": "Chọn mạo từ đúng: «It is ___ apple.»",
+    "q": "Chọn mạo từ đúng: \"It is ___ apple.\"",
     "a": [
       "a",
       "two",
@@ -5356,7 +5356,7 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 3",
     "difficulty": 2,
-    "tip": "Trước từ bắt đầu bằng âm nguyên âm (a, e, i, o, u) dùng «an»: an apple.",
+    "tip": "Trước từ bắt đầu bằng âm nguyên âm (a, e, i, o, u) dùng \"an\": an apple.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "image": "/assets/img/topics/tao.webp",
@@ -5364,7 +5364,7 @@
   },
   {
     "type": "single",
-    "q": "Chọn dạng số nhiều đúng của từ «book»:",
+    "q": "Chọn dạng số nhiều đúng của từ \"book\":",
     "a": [
       "books",
       "bookes",
@@ -5375,14 +5375,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 3",
     "difficulty": 1,
-    "tip": "Thêm «s» để tạo số nhiều của book → books.",
+    "tip": "Thêm \"s\" để tạo số nhiều của book → books.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l3_056"
   },
   {
     "type": "single",
-    "q": "«Mùa hè» trong tiếng Anh là gì?",
+    "q": "\"Mùa hè\" trong tiếng Anh là gì?",
     "a": [
       "autumn",
       "summer",
@@ -5401,7 +5401,7 @@
   },
   {
     "type": "single",
-    "q": "«Mùa đông» trong tiếng Anh là gì?",
+    "q": "\"Mùa đông\" trong tiếng Anh là gì?",
     "a": [
       "spring",
       "sunny",
@@ -5419,7 +5419,7 @@
   },
   {
     "type": "single",
-    "q": "«Chủ Nhật» trong tiếng Anh là gì?",
+    "q": "\"Chủ Nhật\" trong tiếng Anh là gì?",
     "a": [
       "Monday",
       "Saturday",
@@ -5437,7 +5437,7 @@
   },
   {
     "type": "single",
-    "q": "«Đứng lên» (mệnh lệnh trong lớp học) trong tiếng Anh là gì?",
+    "q": "\"Đứng lên\" (mệnh lệnh trong lớp học) trong tiếng Anh là gì?",
     "a": [
       "Stand up",
       "Sit down",
@@ -5455,7 +5455,7 @@
   },
   {
     "type": "single",
-    "q": "Chọn từ đúng điền vào chỗ trống: «They ___ my friends.»",
+    "q": "Chọn từ đúng điền vào chỗ trống: \"They ___ my friends.\"",
     "a": [
       "be",
       "are",
@@ -5466,14 +5466,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 3",
     "difficulty": 2,
-    "tip": "Chủ ngữ số nhiều «They» đi với «are».",
+    "tip": "Chủ ngữ số nhiều \"They\" đi với \"are\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l3_061"
   },
   {
     "type": "single",
-    "q": "«Bác sĩ» trong tiếng Anh là gì?",
+    "q": "\"Bác sĩ\" trong tiếng Anh là gì?",
     "a": [
       "farmer",
       "driver",
@@ -5491,7 +5491,7 @@
   },
   {
     "type": "single",
-    "q": "«Giáo viên» trong tiếng Anh là gì?",
+    "q": "\"Giáo viên\" trong tiếng Anh là gì?",
     "a": [
       "student",
       "nurse",
@@ -5509,7 +5509,7 @@
   },
   {
     "type": "single",
-    "q": "«Đọc sách» trong tiếng Anh là gì?",
+    "q": "\"Đọc sách\" trong tiếng Anh là gì?",
     "a": [
       "read books",
       "listen to music",
@@ -5528,7 +5528,7 @@
   },
   {
     "type": "boolean",
-    "q": "Trong tiếng Anh, «an orange» đúng ngữ pháp hơn «a orange».",
+    "q": "Trong tiếng Anh, \"an orange\" đúng ngữ pháp hơn \"a orange\".",
     "a": [
       "Đúng",
       "Sai"
@@ -5537,7 +5537,7 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 3",
     "difficulty": 2,
-    "tip": "Đúng. «orange» bắt đầu bằng nguyên âm o nên dùng «an orange».",
+    "tip": "Đúng. \"orange\" bắt đầu bằng nguyên âm o nên dùng \"an orange\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "image": "/assets/img/topics/cam.webp",
@@ -5545,7 +5545,7 @@
   },
   {
     "type": "boolean",
-    "q": "Trong tiếng Anh, «Open your book» có nghĩa là «Gấp sách lại».",
+    "q": "Trong tiếng Anh, \"Open your book\" có nghĩa là \"Gấp sách lại\".",
     "a": [
       "Đúng",
       "Sai"
@@ -5561,7 +5561,7 @@
   },
   {
     "type": "boolean",
-    "q": "Trong tiếng Anh, «Friday» là Thứ Sáu.",
+    "q": "Trong tiếng Anh, \"Friday\" là Thứ Sáu.",
     "a": [
       "Đúng",
       "Sai"
@@ -5622,14 +5622,14 @@
   },
   {
     "type": "text",
-    "q": "Điền «a» hoặc «an» vào chỗ trống: «I have ___ umbrella.»",
+    "q": "Điền \"a\" hoặc \"an\" vào chỗ trống: \"I have ___ umbrella.\"",
     "answers": [
       "an"
     ],
     "subject": "Tiếng Anh",
     "level": "Lớp 3",
     "difficulty": 2,
-    "tip": "«umbrella» bắt đầu bằng âm nguyên âm nên dùng «an».",
+    "tip": "\"umbrella\" bắt đầu bằng âm nguyên âm nên dùng \"an\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l3_070"
@@ -6733,7 +6733,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 4",
     "difficulty": 2,
-    "tip": "«long lanh» láy âm đầu «l» và chỉ tiếng gốc tạo nghĩa; các từ kia là từ ghép.",
+    "tip": "\"long lanh\" láy âm đầu \"l\" và chỉ tiếng gốc tạo nghĩa; các từ kia là từ ghép.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l4_031"
@@ -6751,14 +6751,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 4",
     "difficulty": 2,
-    "tip": "«quần» và «áo» đều có nghĩa riêng ghép lại thành từ ghép tổng hợp.",
+    "tip": "\"quần\" và \"áo\" đều có nghĩa riêng ghép lại thành từ ghép tổng hợp.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l4_032"
   },
   {
     "type": "single",
-    "q": "Trong câu «Sáng sớm, những chú chim sẻ hót líu lo trên cành cây.», bộ phận «Sáng sớm» là thành phần nào?",
+    "q": "Trong câu \"Sáng sớm, những chú chim sẻ hót líu lo trên cành cây.\", bộ phận \"Sáng sớm\" là thành phần nào?",
     "a": [
       "Định ngữ",
       "Trạng ngữ chỉ thời gian",
@@ -6769,14 +6769,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 4",
     "difficulty": 2,
-    "tip": "«Sáng sớm» đứng đầu câu nêu thời gian sự việc diễn ra là trạng ngữ.",
+    "tip": "\"Sáng sớm\" đứng đầu câu nêu thời gian sự việc diễn ra là trạng ngữ.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l4_033"
   },
   {
     "type": "single",
-    "q": "Trong câu «Bầu trời mùa thu trong xanh vời vợi.», vị ngữ là cụm từ nào?",
+    "q": "Trong câu \"Bầu trời mùa thu trong xanh vời vợi.\", vị ngữ là cụm từ nào?",
     "a": [
       "Bầu trời mùa thu",
       "mùa thu",
@@ -6787,14 +6787,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 4",
     "difficulty": 2,
-    "tip": "Chủ ngữ là «Bầu trời mùa thu», vị ngữ nêu đặc điểm là «trong xanh vời vợi».",
+    "tip": "Chủ ngữ là \"Bầu trời mùa thu\", vị ngữ nêu đặc điểm là \"trong xanh vời vợi\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l4_034"
   },
   {
     "type": "single",
-    "q": "Từ «kiên nhẫn» thuộc từ loại nào?",
+    "q": "Từ \"kiên nhẫn\" thuộc từ loại nào?",
     "a": [
       "Danh từ",
       "Động từ",
@@ -6805,14 +6805,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 4",
     "difficulty": 2,
-    "tip": "«kiên nhẫn» chỉ tính chất, phẩm chất nên là tính từ.",
+    "tip": "\"kiên nhẫn\" chỉ tính chất, phẩm chất nên là tính từ.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l4_035"
   },
   {
     "type": "single",
-    "q": "Từ «bầu trời» thuộc từ loại nào?",
+    "q": "Từ \"bầu trời\" thuộc từ loại nào?",
     "a": [
       "Danh từ",
       "Động từ",
@@ -6823,14 +6823,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 4",
     "difficulty": 1,
-    "tip": "«bầu trời» gọi tên sự vật tự nhiên nên là danh từ.",
+    "tip": "\"bầu trời\" gọi tên sự vật tự nhiên nên là danh từ.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l4_036"
   },
   {
     "type": "single",
-    "q": "Dấu ngoặc kép (« » hoặc \" \") thường dùng để làm gì?",
+    "q": "Dấu ngoặc kép (\" \" hoặc \" \") thường dùng để làm gì?",
     "a": [
       "Ngắt các vế câu ghép",
       "Dẫn lời nói trực tiếp của nhân vật hoặc đánh dấu từ ngữ dùng với ý nghĩa đặc biệt",
@@ -6884,7 +6884,7 @@
   },
   {
     "type": "single",
-    "q": "Câu tục ngữ «Một miếng khi đói bằng một gói khi no» khuyên chúng ta điều gì?",
+    "q": "Câu tục ngữ \"Một miếng khi đói bằng một gói khi no\" khuyên chúng ta điều gì?",
     "a": [
       "Quý trọng sự giúp đỡ kịp thời lúc hoạn nạn, khó khăn",
       "Chỉ nên ăn ít cơm",
@@ -6902,7 +6902,7 @@
   },
   {
     "type": "single",
-    "q": "Từ nào trái nghĩa với từ «đoàn kết»?",
+    "q": "Từ nào trái nghĩa với từ \"đoàn kết\"?",
     "a": [
       "yêu thương",
       "chia rẽ",
@@ -6913,7 +6913,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 4",
     "difficulty": 1,
-    "tip": "«đoàn kết» trái nghĩa với «chia rẽ».",
+    "tip": "\"đoàn kết\" trái nghĩa với \"chia rẽ\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l4_041"
@@ -6938,7 +6938,7 @@
   },
   {
     "type": "single",
-    "q": "Trong câu «Vì trời mưa to nên đường rất trơn.», cặp từ «Vì ... nên ...» biểu thị quan hệ gì?",
+    "q": "Trong câu \"Vì trời mưa to nên đường rất trơn.\", cặp từ \"Vì ... nên ...\" biểu thị quan hệ gì?",
     "a": [
       "Tương phản",
       "Điều kiện – Kết quả",
@@ -6949,7 +6949,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 4",
     "difficulty": 2,
-    "tip": "«Vì ... nên ...» nối nguyên nhân (trời mưa to) với kết quả (đường trơn).",
+    "tip": "\"Vì ... nên ...\" nối nguyên nhân (trời mưa to) với kết quả (đường trơn).",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "image": "/assets/img/topics/mua.webp",
@@ -6968,14 +6968,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 4",
     "difficulty": 2,
-    "tip": "«rực rỡ» viết bằng âm đầu «r» và thanh ngã ở tiếng «rỡ».",
+    "tip": "\"rực rỡ\" viết bằng âm đầu \"r\" và thanh ngã ở tiếng \"rỡ\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l4_044"
   },
   {
     "type": "boolean",
-    "q": "Mỗi tiếng trong tiếng Việt nhất thiết phải có vần và thanh (có thể khuyết âm đầu như tiếng «ăn», «áo»).",
+    "q": "Mỗi tiếng trong tiếng Việt nhất thiết phải có vần và thanh (có thể khuyết âm đầu như tiếng \"ăn\", \"áo\").",
     "a": [
       "Đúng",
       "Sai"
@@ -6984,14 +6984,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 4",
     "difficulty": 2,
-    "tip": "Đúng. Tiếng «ăn» không có âm đầu nhưng vẫn có vần «ăn» và thanh ngang.",
+    "tip": "Đúng. Tiếng \"ăn\" không có âm đầu nhưng vẫn có vần \"ăn\" và thanh ngang.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l4_045"
   },
   {
     "type": "boolean",
-    "q": "Từ «chạy bộ» là một danh từ chỉ sự vật.",
+    "q": "Từ \"chạy bộ\" là một danh từ chỉ sự vật.",
     "a": [
       "Đúng",
       "Sai"
@@ -7000,7 +7000,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 4",
     "difficulty": 1,
-    "tip": "Sai. «chạy bộ» là động từ chỉ hoạt động.",
+    "tip": "Sai. \"chạy bộ\" là động từ chỉ hoạt động.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l4_046"
@@ -7067,21 +7067,21 @@
   },
   {
     "type": "text",
-    "q": "Điền từ còn thiếu trong câu tục ngữ: «Thương người như thể thương ...»",
+    "q": "Điền từ còn thiếu trong câu tục ngữ: \"Thương người như thể thương ...\"",
     "answers": [
       "thân"
     ],
     "subject": "Tiếng Việt",
     "level": "Lớp 4",
     "difficulty": 1,
-    "tip": "«Thương người như thể thương thân» khuyên yêu thương mọi người như chính bản thân mình.",
+    "tip": "\"Thương người như thể thương thân\" khuyên yêu thương mọi người như chính bản thân mình.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l4_050"
   },
   {
     "type": "single",
-    "q": "Chọn từ đúng: «Where are you from?» — «I'm from ___.»",
+    "q": "Chọn từ đúng: \"Where are you from?\" — \"I'm from ___.\"",
     "a": [
       "Vietnamese",
       "English",
@@ -7092,14 +7092,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 4",
     "difficulty": 1,
-    "tip": "«Where are you from?» hỏi quốc gia nên trả lời «Vietnam».",
+    "tip": "\"Where are you from?\" hỏi quốc gia nên trả lời \"Vietnam\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l4_051"
   },
   {
     "type": "single",
-    "q": "Chọn từ đúng hỏi giờ: «___ time is it?» — «It's seven o'clock.»",
+    "q": "Chọn từ đúng hỏi giờ: \"___ time is it?\" — \"It's seven o'clock.\"",
     "a": [
       "What",
       "Who",
@@ -7110,7 +7110,7 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 4",
     "difficulty": 1,
-    "tip": "Hỏi giờ dùng mẫu câu «What time is it?».",
+    "tip": "Hỏi giờ dùng mẫu câu \"What time is it?\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "image": "/assets/img/topics/clock-60m.svg",
@@ -7118,7 +7118,7 @@
   },
   {
     "type": "single",
-    "q": "«Tôi thích bơi lội» trong tiếng Anh viết đúng là:",
+    "q": "\"Tôi thích bơi lội\" trong tiếng Anh viết đúng là:",
     "a": [
       "I am swim.",
       "I like swimming.",
@@ -7129,14 +7129,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 4",
     "difficulty": 2,
-    "tip": "Sau «like» dùng V-ing; «swim» gấp đôi phụ âm m → swimming.",
+    "tip": "Sau \"like\" dùng V-ing; \"swim\" gấp đôi phụ âm m → swimming.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l4_053"
   },
   {
     "type": "single",
-    "q": "Chọn dạng đúng động từ ở thì hiện tại đơn: «He ___ to school at 7 a.m.»",
+    "q": "Chọn dạng đúng động từ ở thì hiện tại đơn: \"He ___ to school at 7 a.m.\"",
     "a": [
       "going",
       "to go",
@@ -7147,14 +7147,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 4",
     "difficulty": 2,
-    "tip": "Chủ ngữ ngôi thứ ba số ít «He» thêm «es» sau «go» → goes.",
+    "tip": "Chủ ngữ ngôi thứ ba số ít \"He\" thêm \"es\" sau \"go\" → goes.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l4_054"
   },
   {
     "type": "single",
-    "q": "«Bạn ấy có thể đi xe đạp» trong tiếng Anh là:",
+    "q": "\"Bạn ấy có thể đi xe đạp\" trong tiếng Anh là:",
     "a": [
       "She can rides a bike.",
       "She cans ride a bike.",
@@ -7165,7 +7165,7 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 4",
     "difficulty": 2,
-    "tip": "Sau động từ khuyết thiếu «can» luôn dùng động từ nguyên thể không «to».",
+    "tip": "Sau động từ khuyết thiếu \"can\" luôn dùng động từ nguyên thể không \"to\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "image": "/assets/img/topics/xe-dap.webp",
@@ -7173,7 +7173,7 @@
   },
   {
     "type": "single",
-    "q": "«Môn Toán» trong tiếng Anh là gì?",
+    "q": "\"Môn Toán\" trong tiếng Anh là gì?",
     "a": [
       "Maths",
       "Music",
@@ -7191,7 +7191,7 @@
   },
   {
     "type": "single",
-    "q": "«Môn Khoa học» trong tiếng Anh là gì?",
+    "q": "\"Môn Khoa học\" trong tiếng Anh là gì?",
     "a": [
       "Geography",
       "Science",
@@ -7209,7 +7209,7 @@
   },
   {
     "type": "single",
-    "q": "Chọn giới từ đúng: «My birthday is ___ May.»",
+    "q": "Chọn giới từ đúng: \"My birthday is ___ May.\"",
     "a": [
       "at",
       "under",
@@ -7220,14 +7220,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 4",
     "difficulty": 2,
-    "tip": "Trước tên tháng đứng một mình dùng giới từ «in» (in May).",
+    "tip": "Trước tên tháng đứng một mình dùng giới từ \"in\" (in May).",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l4_058"
   },
   {
     "type": "single",
-    "q": "Chọn giới từ đúng: «I go to school ___ Monday.»",
+    "q": "Chọn giới từ đúng: \"I go to school ___ Monday.\"",
     "a": [
       "in",
       "at",
@@ -7238,14 +7238,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 4",
     "difficulty": 2,
-    "tip": "Trước các thứ trong tuần luôn dùng «on» (on Monday).",
+    "tip": "Trước các thứ trong tuần luôn dùng \"on\" (on Monday).",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l4_059"
   },
   {
     "type": "single",
-    "q": "Chọn từ đúng cho câu hỏi: «___ is your favorite food?» — «It's chicken.»",
+    "q": "Chọn từ đúng cho câu hỏi: \"___ is your favorite food?\" — \"It's chicken.\"",
     "a": [
       "What",
       "How",
@@ -7256,14 +7256,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 4",
     "difficulty": 1,
-    "tip": "Hỏi món ăn yêu thích dùng «What is your favorite food?».",
+    "tip": "Hỏi món ăn yêu thích dùng \"What is your favorite food?\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l4_060"
   },
   {
     "type": "single",
-    "q": "«Con mèo đang ở trên bàn» trong tiếng Anh là:",
+    "q": "\"Con mèo đang ở trên bàn\" trong tiếng Anh là:",
     "a": [
       "The cat are on the table.",
       "The cat is on the table.",
@@ -7274,7 +7274,7 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 4",
     "difficulty": 2,
-    "tip": "«on» = ở trên bề mặt; «The cat» số ít dùng «is».",
+    "tip": "\"on\" = ở trên bề mặt; \"The cat\" số ít dùng \"is\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "image": "/assets/img/topics/meo.webp",
@@ -7282,7 +7282,7 @@
   },
   {
     "type": "single",
-    "q": "«Hôm nay thời tiết thế nào?» trong tiếng Anh hỏi là:",
+    "q": "\"Hôm nay thời tiết thế nào?\" trong tiếng Anh hỏi là:",
     "a": [
       "Where do you live?",
       "How many books do you have?",
@@ -7293,14 +7293,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 4",
     "difficulty": 2,
-    "tip": "Hỏi thời tiết dùng «What's the weather like today?».",
+    "tip": "Hỏi thời tiết dùng \"What's the weather like today?\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l4_062"
   },
   {
     "type": "single",
-    "q": "«Quả nho» số nhiều trong tiếng Anh viết là:",
+    "q": "\"Quả nho\" số nhiều trong tiếng Anh viết là:",
     "a": [
       "grapies",
       "graps",
@@ -7319,7 +7319,7 @@
   },
   {
     "type": "single",
-    "q": "«Tháng Mười Hai» trong tiếng Anh là gì?",
+    "q": "\"Tháng Mười Hai\" trong tiếng Anh là gì?",
     "a": [
       "December",
       "October",
@@ -7337,7 +7337,7 @@
   },
   {
     "type": "boolean",
-    "q": "Trong tiếng Anh, «She have a dog.» là câu đúng ngữ pháp.",
+    "q": "Trong tiếng Anh, \"She have a dog.\" là câu đúng ngữ pháp.",
     "a": [
       "Đúng",
       "Sai"
@@ -7346,14 +7346,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 4",
     "difficulty": 2,
-    "tip": "Sai. Ngôi thứ ba số ít «She» phải dùng «has»: «She has a dog.».",
+    "tip": "Sai. Ngôi thứ ba số ít \"She\" phải dùng \"has\": \"She has a dog.\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l4_065"
   },
   {
     "type": "boolean",
-    "q": "Trong tiếng Anh, «at 7 o'clock» dùng đúng giới từ chỉ giờ.",
+    "q": "Trong tiếng Anh, \"at 7 o'clock\" dùng đúng giới từ chỉ giờ.",
     "a": [
       "Đúng",
       "Sai"
@@ -7362,14 +7362,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 4",
     "difficulty": 2,
-    "tip": "Đúng. Trước giờ cụ thể luôn dùng giới từ «at».",
+    "tip": "Đúng. Trước giờ cụ thể luôn dùng giới từ \"at\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l4_066"
   },
   {
     "type": "boolean",
-    "q": "Trong tiếng Anh, «Vietnamese» vừa có nghĩa là tiếng Việt vừa có nghĩa là người Việt Nam.",
+    "q": "Trong tiếng Anh, \"Vietnamese\" vừa có nghĩa là tiếng Việt vừa có nghĩa là người Việt Nam.",
     "a": [
       "Đúng",
       "Sai"
@@ -7407,7 +7407,7 @@
   },
   {
     "type": "multiple",
-    "q": "Những câu nào chia đúng động từ «to be» / «have»?",
+    "q": "Những câu nào chia đúng động từ \"to be\" / \"have\"?",
     "a": [
       "He are my brother.",
       "They have a big house.",
@@ -7422,21 +7422,21 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 4",
     "difficulty": 2,
-    "tip": "He phải đi với «is», không dùng «are».",
+    "tip": "He phải đi với \"is\", không dùng \"are\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l4_069"
   },
   {
     "type": "text",
-    "q": "Điền «has» hoặc «have» vào chỗ trống: «Lan ___ a cute cat.»",
+    "q": "Điền \"has\" hoặc \"have\" vào chỗ trống: \"Lan ___ a cute cat.\"",
     "answers": [
       "has"
     ],
     "subject": "Tiếng Anh",
     "level": "Lớp 4",
     "difficulty": 2,
-    "tip": "Lan là ngôi thứ ba số ít nên dùng «has».",
+    "tip": "Lan là ngôi thứ ba số ít nên dùng \"has\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "image": "/assets/img/topics/meo.webp",
@@ -7725,7 +7725,7 @@
     "subject": "Kiến thức đời sống",
     "level": "Lớp 4",
     "difficulty": 1,
-    "tip": "«Dù ai đi ngược về xuôi / Nhớ ngày giỗ Tổ mùng mười tháng ba».",
+    "tip": "\"Dù ai đi ngược về xuôi / Nhớ ngày giỗ Tổ mùng mười tháng ba\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l4_086"
@@ -8530,7 +8530,7 @@
   },
   {
     "type": "single",
-    "q": "Trong hai câu «Mùa xuân đã về. Hoa đào nở rộ khắp sườn đồi.», hai câu liên kết bằng cách nào?",
+    "q": "Trong hai câu \"Mùa xuân đã về. Hoa đào nở rộ khắp sườn đồi.\", hai câu liên kết bằng cách nào?",
     "a": [
       "Lặp nguyên câu cũ",
       "Không có sự liên kết",
@@ -8541,14 +8541,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "«Mùa xuân» và «hoa đào» gắn kết chặt chẽ theo cùng chủ đề.",
+    "tip": "\"Mùa xuân\" và \"hoa đào\" gắn kết chặt chẽ theo cùng chủ đề.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l5_031"
   },
   {
     "type": "single",
-    "q": "Cặp từ «đồng (cánh đồng)» và «đồng (tượng đồng)» là hiện tượng từ vựng nào?",
+    "q": "Cặp từ \"đồng (cánh đồng)\" và \"đồng (tượng đồng)\" là hiện tượng từ vựng nào?",
     "a": [
       "Từ đồng âm",
       "Từ đồng nghĩa",
@@ -8566,7 +8566,7 @@
   },
   {
     "type": "single",
-    "q": "Trong hai cụm từ «mũi người» và «mũi thuyền», từ «mũi» là ví dụ của hiện tượng nào?",
+    "q": "Trong hai cụm từ \"mũi người\" và \"mũi thuyền\", từ \"mũi\" là ví dụ của hiện tượng nào?",
     "a": [
       "Từ mượn",
       "Từ nhiều nghĩa (từ đa nghĩa)",
@@ -8577,14 +8577,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 5",
     "difficulty": 3,
-    "tip": "«mũi thuyền» là nghĩa chuyển từ «mũi người» dựa trên vị trí nhọn phía trước.",
+    "tip": "\"mũi thuyền\" là nghĩa chuyển từ \"mũi người\" dựa trên vị trí nhọn phía trước.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l5_033"
   },
   {
     "type": "single",
-    "q": "Câu ghép «Tuy nhà xa nhưng bạn Minh luôn đi học đúng giờ.» biểu thị quan hệ gì?",
+    "q": "Câu ghép \"Tuy nhà xa nhưng bạn Minh luôn đi học đúng giờ.\" biểu thị quan hệ gì?",
     "a": [
       "Giả thiết – Kết quả",
       "Tăng tiến",
@@ -8595,14 +8595,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "Cặp quan hệ từ «Tuy ... nhưng ...» biểu thị quan hệ tương phản.",
+    "tip": "Cặp quan hệ từ \"Tuy ... nhưng ...\" biểu thị quan hệ tương phản.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l5_034"
   },
   {
     "type": "single",
-    "q": "Câu ghép «Nếu trời nắng đẹp thì lớp em sẽ đi tham quan công viên.» biểu thị quan hệ gì?",
+    "q": "Câu ghép \"Nếu trời nắng đẹp thì lớp em sẽ đi tham quan công viên.\" biểu thị quan hệ gì?",
     "a": [
       "Tương phản",
       "Nguyên nhân – Kết quả",
@@ -8613,14 +8613,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "Cặp «Nếu ... thì ...» nêu giả thiết và kết quả tương ứng.",
+    "tip": "Cặp \"Nếu ... thì ...\" nêu giả thiết và kết quả tương ứng.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l5_035"
   },
   {
     "type": "single",
-    "q": "Trong câu «Chúng em rất yêu quý thầy cô giáo.», từ «Chúng em» thuộc từ loại nào?",
+    "q": "Trong câu \"Chúng em rất yêu quý thầy cô giáo.\", từ \"Chúng em\" thuộc từ loại nào?",
     "a": [
       "Đại từ (xưng hô)",
       "Tính từ",
@@ -8631,14 +8631,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "«Chúng em» là đại từ dùng để xưng hô.",
+    "tip": "\"Chúng em\" là đại từ dùng để xưng hô.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l5_036"
   },
   {
     "type": "single",
-    "q": "Từ nào dưới đây là TỪ ĐỒNG NGHĨA hoàn toàn với «xe lửa»?",
+    "q": "Từ nào dưới đây là TỪ ĐỒNG NGHĨA hoàn toàn với \"xe lửa\"?",
     "a": [
       "ô tô",
       "tàu hỏa",
@@ -8649,7 +8649,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 5",
     "difficulty": 1,
-    "tip": "«xe lửa» và «tàu hỏa» cùng chỉ một phương tiện giao thông.",
+    "tip": "\"xe lửa\" và \"tàu hỏa\" cùng chỉ một phương tiện giao thông.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "image": "/assets/img/topics/tau-hoa.webp",
@@ -8657,7 +8657,7 @@
   },
   {
     "type": "single",
-    "q": "Trong câu ghép «Gió thổi mạnh, mây đen kéo tới, trời bắt đầu đổ mưa.», các vế câu được nối bằng cách nào?",
+    "q": "Trong câu ghép \"Gió thổi mạnh, mây đen kéo tới, trời bắt đầu đổ mưa.\", các vế câu được nối bằng cách nào?",
     "a": [
       "Dùng dấu chấm hỏi",
       "Dùng dấu ngoặc kép",
@@ -8675,7 +8675,7 @@
   },
   {
     "type": "single",
-    "q": "Cặp quan hệ từ «Không những ... mà còn ...» dùng để biểu thị quan hệ nào trong câu ghép?",
+    "q": "Cặp quan hệ từ \"Không những ... mà còn ...\" dùng để biểu thị quan hệ nào trong câu ghép?",
     "a": [
       "Quan hệ tương phản",
       "Quan hệ giả thiết",
@@ -8686,14 +8686,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "«Không những ... mà còn ...» nhấn mạnh mức độ tăng thêm ở vế sau.",
+    "tip": "\"Không những ... mà còn ...\" nhấn mạnh mức độ tăng thêm ở vế sau.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l5_039"
   },
   {
     "type": "single",
-    "q": "Từ nào sau đây mang NGHĨA CHUYỂN của từ «chân»?",
+    "q": "Từ nào sau đây mang NGHĨA CHUYỂN của từ \"chân\"?",
     "a": [
       "chân bàn",
       "đôi chân bé chạy nhanh",
@@ -8704,14 +8704,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "«chân người» là nghĩa gốc; «chân bàn», «chân núi» là nghĩa chuyển.",
+    "tip": "\"chân người\" là nghĩa gốc; \"chân bàn\", \"chân núi\" là nghĩa chuyển.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l5_040"
   },
   {
     "type": "single",
-    "q": "Trong câu «Nước Việt Nam có quyền hưởng tự do và độc lập...», từ «và» thuộc từ loại nào?",
+    "q": "Trong câu \"Nước Việt Nam có quyền hưởng tự do và độc lập...\", từ \"và\" thuộc từ loại nào?",
     "a": [
       "Đại từ",
       "Quan hệ từ (kết từ)",
@@ -8722,7 +8722,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "«và» là kết từ nối hai yếu tố đẳng lập «tự do» và «độc lập».",
+    "tip": "\"và\" là kết từ nối hai yếu tố đẳng lập \"tự do\" và \"độc lập\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l5_041"
@@ -8740,14 +8740,14 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 5",
     "difficulty": 3,
-    "tip": "Gồm 2 vế câu độc lập: «Mặt Trời / mọc» và «sương sớm / tan dần».",
+    "tip": "Gồm 2 vế câu độc lập: \"Mặt Trời / mọc\" và \"sương sớm / tan dần\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l5_042"
   },
   {
     "type": "single",
-    "q": "Điền tiếp câu tục ngữ: «Cây ngay không sợ ...»",
+    "q": "Điền tiếp câu tục ngữ: \"Cây ngay không sợ ...\"",
     "a": [
       "gió to",
       "mưa rào",
@@ -8758,7 +8758,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "«Cây ngay không sợ chết đứng» — người ngay thẳng không sợ bị vu oan hay đe dọa.",
+    "tip": "\"Cây ngay không sợ chết đứng\" — người ngay thẳng không sợ bị vu oan hay đe dọa.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l5_043"
@@ -8799,7 +8799,7 @@
   },
   {
     "type": "boolean",
-    "q": "Từ «ăn» trong «ăn cơm» và «ăn ảnh» là hai từ đồng âm hoàn toàn không liên quan đến nhau.",
+    "q": "Từ \"ăn\" trong \"ăn cơm\" và \"ăn ảnh\" là hai từ đồng âm hoàn toàn không liên quan đến nhau.",
     "a": [
       "Đúng",
       "Sai"
@@ -8815,7 +8815,7 @@
   },
   {
     "type": "boolean",
-    "q": "Thay thế từ ngữ (như dùng đại từ «nó», «ấy», «họ») là một cách liên kết câu trong đoạn văn để tránh lặp từ.",
+    "q": "Thay thế từ ngữ (như dùng đại từ \"nó\", \"ấy\", \"họ\") là một cách liên kết câu trong đoạn văn để tránh lặp từ.",
     "a": [
       "Đúng",
       "Sai"
@@ -8831,7 +8831,7 @@
   },
   {
     "type": "multiple",
-    "q": "Những cụm từ nào dùng từ «tay» theo NGHĨA CHUYỂN?",
+    "q": "Những cụm từ nào dùng từ \"tay\" theo NGHĨA CHUYỂN?",
     "a": [
       "tay lái xe đạp",
       "tay ghế",
@@ -8846,7 +8846,7 @@
     "subject": "Tiếng Việt",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "«bàn tay phải» là nghĩa gốc chỉ bộ phận cơ thể; tay ghế, tay áo, tay lái là nghĩa chuyển.",
+    "tip": "\"bàn tay phải\" là nghĩa gốc chỉ bộ phận cơ thể; tay ghế, tay áo, tay lái là nghĩa chuyển.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "vi-VN",
     "id": "thth_l5_048"
@@ -8875,7 +8875,7 @@
   },
   {
     "type": "text",
-    "q": "Điền từ còn thiếu vào câu ca dao: «Bầu ơi thương lấy bí cùng / Tuy rằng khác giống nhưng chung một ...»",
+    "q": "Điền từ còn thiếu vào câu ca dao: \"Bầu ơi thương lấy bí cùng / Tuy rằng khác giống nhưng chung một ...\"",
     "answers": [
       "giàn"
     ],
@@ -8889,7 +8889,7 @@
   },
   {
     "type": "single",
-    "q": "Chọn dạng quá khứ đơn đúng: «Yesterday, I ___ to the zoo with my family.»",
+    "q": "Chọn dạng quá khứ đơn đúng: \"Yesterday, I ___ to the zoo with my family.\"",
     "a": [
       "go",
       "going",
@@ -8900,14 +8900,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "«Yesterday» dùng thì quá khứ đơn; quá khứ bất quy tắc của «go» là «went».",
+    "tip": "\"Yesterday\" dùng thì quá khứ đơn; quá khứ bất quy tắc của \"go\" là \"went\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l5_051"
   },
   {
     "type": "single",
-    "q": "Chọn từ đúng cho thì tương lai đơn: «Tomorrow, we ___ visit Ha Long Bay.»",
+    "q": "Chọn từ đúng cho thì tương lai đơn: \"Tomorrow, we ___ visit Ha Long Bay.\"",
     "a": [
       "will",
       "did",
@@ -8918,14 +8918,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "«Tomorrow» dùng thì tương lai đơn: will + V nguyên mẫu.",
+    "tip": "\"Tomorrow\" dùng thì tương lai đơn: will + V nguyên mẫu.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l5_052"
   },
   {
     "type": "single",
-    "q": "Chọn dạng đúng của thì hiện tại tiếp diễn: «Look! The birds ___ in the sky.»",
+    "q": "Chọn dạng đúng của thì hiện tại tiếp diễn: \"Look! The birds ___ in the sky.\"",
     "a": [
       "flew",
       "are flying",
@@ -8936,14 +8936,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "«Look!» dấu hiệu hiện tại tiếp diễn; «The birds» số nhiều dùng «are flying».",
+    "tip": "\"Look!\" dấu hiệu hiện tại tiếp diễn; \"The birds\" số nhiều dùng \"are flying\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l5_053"
   },
   {
     "type": "single",
-    "q": "«Bạn đến trường bằng phương tiện gì?» trong tiếng Anh hỏi là:",
+    "q": "\"Bạn đến trường bằng phương tiện gì?\" trong tiếng Anh hỏi là:",
     "a": [
       "Who do you go to school?",
       "When is your school?",
@@ -8954,7 +8954,7 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "Hỏi phương tiện đi lại dùng «How do you go to ...?».",
+    "tip": "Hỏi phương tiện đi lại dùng \"How do you go to ...?\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "image": "/assets/img/topics/xe-buyt.webp",
@@ -8962,7 +8962,7 @@
   },
   {
     "type": "single",
-    "q": "Chọn câu trả lời đúng: «What would you like to be in the future?»",
+    "q": "Chọn câu trả lời đúng: \"What would you like to be in the future?\"",
     "a": [
       "I went to the park.",
       "It's sunny today.",
@@ -8973,14 +8973,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "Câu hỏi nghề nghiệp mơ ước → «I'd like to be a/an ...».",
+    "tip": "Câu hỏi nghề nghiệp mơ ước → \"I'd like to be a/an ...\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l5_055"
   },
   {
     "type": "single",
-    "q": "Chọn từ đúng: «You shouldn't ___ too many sweets because you have a toothache.»",
+    "q": "Chọn từ đúng: \"You shouldn't ___ too many sweets because you have a toothache.\"",
     "a": [
       "eat",
       "eating",
@@ -8991,14 +8991,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "Sau «should / shouldn't» dùng động từ nguyên mẫu không «to».",
+    "tip": "Sau \"should / shouldn't\" dùng động từ nguyên mẫu không \"to\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l5_056"
   },
   {
     "type": "single",
-    "q": "Chọn từ đúng so sánh hơn: «An elephant is ___ than a cat.»",
+    "q": "Chọn từ đúng so sánh hơn: \"An elephant is ___ than a cat.\"",
     "a": [
       "more big",
       "bigger",
@@ -9009,14 +9009,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "Tính từ ngắn «big» so sánh hơn gấp đôi g thêm er → bigger.",
+    "tip": "Tính từ ngắn \"big\" so sánh hơn gấp đôi g thêm er → bigger.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l5_057"
   },
   {
     "type": "single",
-    "q": "Chọn từ để hỏi đúng: «___ do you learn English?» — «Because I want to read English books.»",
+    "q": "Chọn từ để hỏi đúng: \"___ do you learn English?\" — \"Because I want to read English books.\"",
     "a": [
       "What",
       "Who",
@@ -9027,14 +9027,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "Câu trả lời bắt đầu bằng «Because» nên câu hỏi dùng «Why».",
+    "tip": "Câu trả lời bắt đầu bằng \"Because\" nên câu hỏi dùng \"Why\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l5_058"
   },
   {
     "type": "single",
-    "q": "«Bao xa từ đây đến bưu điện?» trong tiếng Anh là:",
+    "q": "\"Bao xa từ đây đến bưu điện?\" trong tiếng Anh là:",
     "a": [
       "How many is the post office?",
       "How old is the post office?",
@@ -9045,14 +9045,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 5",
     "difficulty": 3,
-    "tip": "Hỏi khoảng cách dùng «How far is it from A to B?».",
+    "tip": "Hỏi khoảng cách dùng \"How far is it from A to B?\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l5_059"
   },
   {
     "type": "single",
-    "q": "Chọn giới từ đúng: «I go to school ___ foot.»",
+    "q": "Chọn giới từ đúng: \"I go to school ___ foot.\"",
     "a": [
       "on",
       "by",
@@ -9063,14 +9063,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "Đi bằng phương tiện dùng «by bus / by bike», riêng đi bộ dùng «on foot».",
+    "tip": "Đi bằng phương tiện dùng \"by bus / by bike\", riêng đi bộ dùng \"on foot\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l5_060"
   },
   {
     "type": "single",
-    "q": "Dạng quá khứ đơn của động từ «see» là gì?",
+    "q": "Dạng quá khứ đơn của động từ \"see\" là gì?",
     "a": [
       "seeing",
       "saw",
@@ -9088,7 +9088,7 @@
   },
   {
     "type": "single",
-    "q": "«Đau đầu» trong tiếng Anh là gì?",
+    "q": "\"Đau đầu\" trong tiếng Anh là gì?",
     "a": [
       "stomachache",
       "earache",
@@ -9106,7 +9106,7 @@
   },
   {
     "type": "single",
-    "q": "Chọn từ đúng: «How ___ water do you drink every day?»",
+    "q": "Chọn từ đúng: \"How ___ water do you drink every day?\"",
     "a": [
       "many",
       "long",
@@ -9117,14 +9117,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 5",
     "difficulty": 3,
-    "tip": "«water» là danh từ không đếm được nên dùng «How much».",
+    "tip": "\"water\" là danh từ không đếm được nên dùng \"How much\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l5_063"
   },
   {
     "type": "single",
-    "q": "«Cẩn thận! Đừng nghịch dao nhé!» trong tiếng Anh nói là:",
+    "q": "\"Cẩn thận! Đừng nghịch dao nhé!\" trong tiếng Anh nói là:",
     "a": [
       "Don't play with the knife!",
       "Let's play with the knife!",
@@ -9135,14 +9135,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "Câu cấm/khuyên ngăn bắt đầu bằng «Don't + V».",
+    "tip": "Câu cấm/khuyên ngăn bắt đầu bằng \"Don't + V\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l5_064"
   },
   {
     "type": "boolean",
-    "q": "Trong tiếng Anh, «I go to school by bike» dùng đúng giới từ «by» trước phương tiện.",
+    "q": "Trong tiếng Anh, \"I go to school by bike\" dùng đúng giới từ \"by\" trước phương tiện.",
     "a": [
       "Đúng",
       "Sai"
@@ -9159,7 +9159,7 @@
   },
   {
     "type": "boolean",
-    "q": "Quá khứ đơn của động từ «eat» là «eated».",
+    "q": "Quá khứ đơn của động từ \"eat\" là \"eated\".",
     "a": [
       "Đúng",
       "Sai"
@@ -9168,14 +9168,14 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "Sai. «eat» là động từ bất quy tắc, quá khứ đơn là «ate».",
+    "tip": "Sai. \"eat\" là động từ bất quy tắc, quá khứ đơn là \"ate\".",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l5_066"
   },
   {
     "type": "boolean",
-    "q": "Câu «We will have a picnic next Sunday.» diễn tả kế hoạch ở tương lai.",
+    "q": "Câu \"We will have a picnic next Sunday.\" diễn tả kế hoạch ở tương lai.",
     "a": [
       "Đúng",
       "Sai"
@@ -9184,7 +9184,7 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "Đúng. «will + V» và «next Sunday» chỉ thời điểm tương lai.",
+    "tip": "Đúng. \"will + V\" và \"next Sunday\" chỉ thời điểm tương lai.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l5_067"
@@ -9206,7 +9206,7 @@
     "subject": "Tiếng Anh",
     "level": "Lớp 5",
     "difficulty": 2,
-    "tip": "went (go), played (play), ate (eat) là đúng; «goed» sai.",
+    "tip": "went (go), played (play), ate (eat) là đúng; \"goed\" sai.",
     "bank": "Tong_hop_tieu_hoc",
     "language": "en-US",
     "id": "thth_l5_068"
@@ -9235,7 +9235,7 @@
   },
   {
     "type": "text",
-    "q": "Viết dạng quá khứ đơn của động từ «go»:",
+    "q": "Viết dạng quá khứ đơn của động từ \"go\":",
     "answers": [
       "went"
     ],
@@ -9537,7 +9537,7 @@
   },
   {
     "type": "single",
-    "q": "Chiến thắng lịch sử Điện Biên Phủ «lừng lẫy năm châu, chấn động địa cầu» diễn ra vào ngày tháng năm nào?",
+    "q": "Chiến thắng lịch sử Điện Biên Phủ \"lừng lẫy năm châu, chấn động địa cầu\" diễn ra vào ngày tháng năm nào?",
     "a": [
       "Ngày 2 tháng 9 năm 1945",
       "Ngày 30 tháng 4 năm 1975",
@@ -9663,7 +9663,7 @@
   },
   {
     "type": "single",
-    "q": "Nguyên tắc «3R» trong bảo vệ môi trường gồm 3 hành động nào?",
+    "q": "Nguyên tắc \"3R\" trong bảo vệ môi trường gồm 3 hành động nào?",
     "a": [
       "Đốt rác, chôn rác, xả sông",
       "Chỉ dùng túi ni-lông mới",

@@ -2,20 +2,170 @@
   "name": "Ca dao & Tục ngữ Việt Nam",
   "version": 1,
   "items": [
-    {"q": "Điền tiếp: «Công cha như núi Thái Sơn, nghĩa mẹ như nước ...»", "a": ["trong nguồn chảy ra", "dòng sông êm ả", "mùa xuân trong vắt", "trời cao biển rộng"], "k": 0, "tip": "Ca dao nhắc nhở công lao sinh thành dưỡng dục của cha mẹ."},
-    {"q": "Điền tiếp: «Một cây làm chẳng nên non, ba cây chụm lại ...»", "a": ["nên hòn núi cao", "nên khu rừng lớn", "nên mùa hoa nở", "nên hàng cây xanh"], "k": 0, "tip": "Đề cao tinh thần đoàn kết."},
-    {"q": "Điền tiếp: «Bầu ơi thương lấy bí cùng, tuy rằng khác giống ...»", "a": ["nhưng chung một giàn", "nhưng cùng một vườn", "nhưng chung nắng gió", "nhưng cùng một nhà"], "k": 0, "tip": "Khuyên mọi người yêu thương, đùm bọc lẫn nhau."},
-    {"q": "Điền tiếp: «Có công mài sắt, ...»", "a": ["có ngày nên kim", "có ngày thành dao", "có ngày sáng bóng", "có ngày thành công"], "k": 0, "tip": "Kiên trì rèn luyện ắt sẽ thành công."},
-    {"q": "Điền tiếp: «Uống nước ...»", "a": ["nhớ nguồn", "nhớ sông", "nhớ biển", "nhớ mưa"], "k": 0, "tip": "Biết ơn cội nguồn và những người đi trước."},
-    {"q": "Điền tiếp: «Ăn quả nhớ kẻ ...»", "a": ["trồng cây", "hái quả", "tưới hoa", "chăm vườn"], "k": 0, "tip": "Hưởng thành quả phải nhớ công ơn người tạo dựng."},
-    {"q": "Điền tiếp: «Đi một ngày đàng, ...»", "a": ["học một sàng khôn", "thấy nhiều cảnh đẹp", "kết thêm nhiều bạn", "biết nhiều con đường"], "k": 0, "tip": "Đi nhiều, quan sát nhiều sẽ mở mang kiến thức."},
-    {"q": "Điền tiếp: «Lá lành đùm ...»", "a": ["lá rách", "lá xanh", "lá non", "lá vàng"], "k": 0, "tip": "Tương thân tương ái, giúp đỡ người khó khăn."},
-    {"q": "Điền tiếp: «Thương người như thể ...»", "a": ["thương thân", "thương mình", "thương nhà", "thương bạn"], "k": 0, "tip": "Biết cảm thông và yêu thương người khác như chính bản thân."},
-    {"q": "Điền tiếp: «Đói cho sạch, rách cho ...»", "a": ["thơm", "ấm", "đẹp", "lành"], "k": 0, "tip": "Dù hoàn cảnh khó khăn vẫn giữ gìn nhân phẩm trong sạch."},
-    {"q": "Điền tiếp: «Gần mực thì đen, gần đèn thì ...»", "a": ["rạng", "nóng", "đỏ", "rõ"], "k": 0, "tip": "Môi trường và bạn bè tốt giúp ta tiến bộ hơn."},
-    {"q": "Điền tiếp: «Tốt gỗ hơn tốt ...»", "a": ["nước sơn", "màu sắc", "hình dáng", "vẻ ngoài"], "k": 0, "tip": "Phẩm chất bên trong quan trọng hơn hình thức bên ngoài."},
-    {"q": "Điền tiếp: «Học thầy không tày ...»", "a": ["học bạn", "học sách", "học nhà", "học thêm"], "k": 0, "tip": "Học hỏi từ bạn bè xung quanh cũng vô cùng quý giá."},
-    {"q": "Điền tiếp: «Kiến tha lâu cũng ...»", "a": ["đầy tổ", "đầy hang", "no bụng", "thành núi"], "k": 0, "tip": "Tích tiểu thành đại, kiên trì mỗi ngày một ít sẽ đạt kết quả lớn."},
-    {"q": "Điền tiếp: «Trong đầm gì đẹp bằng sen, lá xanh bông trắng ...»", "a": ["lại chen nhị vàng", "tỏa hương dịu dàng", "nở bung giữa đầm", "lung linh nắng mai"], "k": 0, "tip": "Ca dao ca ngợi vẻ đẹp thanh cao của hoa sen."}
+    {
+      "q": "Điền tiếp: \"Công cha như núi Thái Sơn, nghĩa mẹ như nước ...\"",
+      "a": [
+        "trong nguồn chảy ra",
+        "dòng sông êm ả",
+        "mùa xuân trong vắt",
+        "trời cao biển rộng"
+      ],
+      "k": 0,
+      "tip": "Ca dao nhắc nhở công lao sinh thành dưỡng dục của cha mẹ."
+    },
+    {
+      "q": "Điền tiếp: \"Một cây làm chẳng nên non, ba cây chụm lại ...\"",
+      "a": [
+        "nên hòn núi cao",
+        "nên khu rừng lớn",
+        "nên mùa hoa nở",
+        "nên hàng cây xanh"
+      ],
+      "k": 0,
+      "tip": "Đề cao tinh thần đoàn kết."
+    },
+    {
+      "q": "Điền tiếp: \"Bầu ơi thương lấy bí cùng, tuy rằng khác giống ...\"",
+      "a": [
+        "nhưng chung một giàn",
+        "nhưng cùng một vườn",
+        "nhưng chung nắng gió",
+        "nhưng cùng một nhà"
+      ],
+      "k": 0,
+      "tip": "Khuyên mọi người yêu thương, đùm bọc lẫn nhau."
+    },
+    {
+      "q": "Điền tiếp: \"Có công mài sắt, ...\"",
+      "a": [
+        "có ngày nên kim",
+        "có ngày thành dao",
+        "có ngày sáng bóng",
+        "có ngày thành công"
+      ],
+      "k": 0,
+      "tip": "Kiên trì rèn luyện ắt sẽ thành công."
+    },
+    {
+      "q": "Điền tiếp: \"Uống nước ...\"",
+      "a": [
+        "nhớ nguồn",
+        "nhớ sông",
+        "nhớ biển",
+        "nhớ mưa"
+      ],
+      "k": 0,
+      "tip": "Biết ơn cội nguồn và những người đi trước."
+    },
+    {
+      "q": "Điền tiếp: \"Ăn quả nhớ kẻ ...\"",
+      "a": [
+        "trồng cây",
+        "hái quả",
+        "tưới hoa",
+        "chăm vườn"
+      ],
+      "k": 0,
+      "tip": "Hưởng thành quả phải nhớ công ơn người tạo dựng."
+    },
+    {
+      "q": "Điền tiếp: \"Đi một ngày đàng, ...\"",
+      "a": [
+        "học một sàng khôn",
+        "thấy nhiều cảnh đẹp",
+        "kết thêm nhiều bạn",
+        "biết nhiều con đường"
+      ],
+      "k": 0,
+      "tip": "Đi nhiều, quan sát nhiều sẽ mở mang kiến thức."
+    },
+    {
+      "q": "Điền tiếp: \"Lá lành đùm ...\"",
+      "a": [
+        "lá rách",
+        "lá xanh",
+        "lá non",
+        "lá vàng"
+      ],
+      "k": 0,
+      "tip": "Tương thân tương ái, giúp đỡ người khó khăn."
+    },
+    {
+      "q": "Điền tiếp: \"Thương người như thể ...\"",
+      "a": [
+        "thương thân",
+        "thương mình",
+        "thương nhà",
+        "thương bạn"
+      ],
+      "k": 0,
+      "tip": "Biết cảm thông và yêu thương người khác như chính bản thân."
+    },
+    {
+      "q": "Điền tiếp: \"Đói cho sạch, rách cho ...\"",
+      "a": [
+        "thơm",
+        "ấm",
+        "đẹp",
+        "lành"
+      ],
+      "k": 0,
+      "tip": "Dù hoàn cảnh khó khăn vẫn giữ gìn nhân phẩm trong sạch."
+    },
+    {
+      "q": "Điền tiếp: \"Gần mực thì đen, gần đèn thì ...\"",
+      "a": [
+        "rạng",
+        "nóng",
+        "đỏ",
+        "rõ"
+      ],
+      "k": 0,
+      "tip": "Môi trường và bạn bè tốt giúp ta tiến bộ hơn."
+    },
+    {
+      "q": "Điền tiếp: \"Tốt gỗ hơn tốt ...\"",
+      "a": [
+        "nước sơn",
+        "màu sắc",
+        "hình dáng",
+        "vẻ ngoài"
+      ],
+      "k": 0,
+      "tip": "Phẩm chất bên trong quan trọng hơn hình thức bên ngoài."
+    },
+    {
+      "q": "Điền tiếp: \"Học thầy không tày ...\"",
+      "a": [
+        "học bạn",
+        "học sách",
+        "học nhà",
+        "học thêm"
+      ],
+      "k": 0,
+      "tip": "Học hỏi từ bạn bè xung quanh cũng vô cùng quý giá."
+    },
+    {
+      "q": "Điền tiếp: \"Kiến tha lâu cũng ...\"",
+      "a": [
+        "đầy tổ",
+        "đầy hang",
+        "no bụng",
+        "thành núi"
+      ],
+      "k": 0,
+      "tip": "Tích tiểu thành đại, kiên trì mỗi ngày một ít sẽ đạt kết quả lớn."
+    },
+    {
+      "q": "Điền tiếp: \"Trong đầm gì đẹp bằng sen, lá xanh bông trắng ...\"",
+      "a": [
+        "lại chen nhị vàng",
+        "tỏa hương dịu dàng",
+        "nở bung giữa đầm",
+        "lung linh nắng mai"
+      ],
+      "k": 0,
+      "tip": "Ca dao ca ngợi vẻ đẹp thanh cao của hoa sen."
+    }
   ]
 }

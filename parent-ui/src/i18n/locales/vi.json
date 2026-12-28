@@ -1288,7 +1288,7 @@
   "reminder.sentOverlay": "Đã gửi lời nhắc lên màn hình",
   "reminder.sentToast": "Đã gửi (chưa bật quyền nổi, hiển thị dạng thông báo ngắn)",
   "reminder.speakLabel": "Đọc thành tiếng luôn",
-  "remote.creditSavedSchedule": "Đã cộng {p1} phút. Đang ngoài khung giờ cho phép — dùng «Mở khóa tạm» để xem ngay.",
+  "remote.creditSavedSchedule": "Đã cộng {p1} phút. Đang ngoài khung giờ cho phép — dùng \"Mở khóa tạm\" để xem ngay.",
   "remote.hoursOnly": "{p1} giờ",
   "remote.t001": "Điều chỉnh thời gian còn lại",
   "remote.t002": "Khóa ngay",

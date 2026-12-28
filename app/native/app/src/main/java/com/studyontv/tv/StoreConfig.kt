@@ -68,7 +68,7 @@ internal fun LocalStore.configImpl(child: String): JSONObject {
         .put("typeMixWeights", JSONObject().put("single", 5).put("multiple", 2).put("boolean", 1).put("text", 1).put("subjective", 1))
         .put("ext", JSONObject())
         .put("restEnabled", false).put("restWatchMinutes", 40).put("restMinutes", 10)
-        .put("wrongReviewSeconds", 0).put("wrongAnswerNext", false).put("fontScale", 100).put("childSelectLevel", false)
+        .put("wrongReviewSeconds", 0).put("wrongAnswerNext", false).put("fontScale", 100).put("childSelectLevel", true)
         .put("trafficAssistEnabled", false).put("backgroundAnchorEnabled", true)
         .put("forceFullscreenGate", false).put("lockScreenAudioEnabled", false)
         .put("watchWhitelist", JSONArray()).put("allowQuizUnlock", false)
