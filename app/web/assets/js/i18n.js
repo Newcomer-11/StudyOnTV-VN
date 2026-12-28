@@ -2,8 +2,8 @@
 (function (root) {
   var SUPPORTED = ['zh-CN', 'zh-TW', 'en', 'vi', 'ja', 'ko', 'es', 'fr', 'de', 'ru', 'th', 'id'];
   var cache = {};
-  var currentCode = 'en';
-  var currentSetting = 'system';
+  var currentCode = 'vi';
+  var currentSetting = 'vi';
   var loaded = false;
 
   function indexOf(arr, value) {
@@ -55,7 +55,7 @@
       var hit = matchSupported(langs[k]);
       if (hit) return hit;
     }
-    return 'en';
+    return 'vi';
   }
 
   function resolveLocale(setting) {
@@ -89,9 +89,13 @@
   }
 
   function t(key, params) {
-    if (!loaded) init('system');
+    if (!loaded) init('vi');
     var pack = cache[currentCode] || {};
     var text = pack[key];
+    if (text === undefined || text === '') {
+      var viPack = loadPackSync('vi');
+      text = viPack[key];
+    }
     if (text === undefined || text === '') {
       var enPack = loadPackSync('en');
       text = enPack[key];
@@ -130,7 +134,7 @@
   }
 
   function init(setting) {
-    var nextSetting = setting || 'system';
+    var nextSetting = setting || 'vi';
     var nextCode = resolveLocale(nextSetting);
     var changed = !loaded || nextCode !== currentCode || nextSetting !== currentSetting;
     currentSetting = nextSetting;
@@ -150,7 +154,7 @@
     init: init,
     applyDom: applyDom,
     t: t,
-    code: function () { if (!loaded) init('system'); return currentCode; },
+    code: function () { if (!loaded) init('vi'); return currentCode; },
     setting: function () { return currentSetting; }
   };
 })(window);

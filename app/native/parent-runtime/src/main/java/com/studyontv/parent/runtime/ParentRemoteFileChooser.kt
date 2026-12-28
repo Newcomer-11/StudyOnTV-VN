@@ -207,7 +207,7 @@ internal class ParentRemoteFilePickerSession(
     }
 
     private fun showPickerUnavailableToast() {
-        Toast.makeText(activity, "打不开文件选择器，请改用局域网或浏览器导入", Toast.LENGTH_LONG).show()
+        Toast.makeText(activity, "Không mở được trình chọn tệp, hãy dùng mạng LAN hoặc trình duyệt để nhập", Toast.LENGTH_LONG).show()
     }
 }
 

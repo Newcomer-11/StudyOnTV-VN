@@ -36,7 +36,7 @@ import java.net.URL
  * （避免 Service 上下文弹 Dialog 引发 BadTokenException）。
  */
 internal object DebugCaptureSheet {
-    private val QUICK_TAGS = listOf("布局/间距", "配色/对比度", "文字/文案", "按钮/热区", "功能异常", "卡顿/闪屏")
+    private val QUICK_TAGS = listOf("Bố cục / Khoảng cách", "Màu sắc / Độ tương phản", "Chữ / Nội dung", "Nút bấm / Vùng chạm", "Lỗi tính năng", "Giật / Nhấp nháy")
     private val COLOR_OPTIONS = listOf(
         Color.parseColor("#EF4444"),
         Color.parseColor("#F59E0B"),
@@ -139,7 +139,7 @@ internal object DebugCaptureSheet {
             isFocusable = true
             setOnClickListener { onClick() }
         }
-        val cancelBtn = toolBtn("取消") { onClose() }
+        val cancelBtn = toolBtn("Hủy") { onClose() }
         lateinit var boxBtn: TextView
         lateinit var penBtn: TextView
         fun refreshToolButtons() {
@@ -148,10 +148,10 @@ internal object DebugCaptureSheet {
             boxBtn.background = pillBg(context, if (annotateView.tool == DebugAnnotateView.Tool.BOX) activeBg else idleBg)
             penBtn.background = pillBg(context, if (annotateView.tool == DebugAnnotateView.Tool.PEN) activeBg else idleBg)
         }
-        boxBtn = toolBtn("框选") { annotateView.tool = DebugAnnotateView.Tool.BOX; refreshToolButtons() }
-        penBtn = toolBtn("画笔") { annotateView.tool = DebugAnnotateView.Tool.PEN; refreshToolButtons() }
-        val undoBtn = toolBtn("撤销") { annotateView.undo() }
-        val clearBtn = toolBtn("清空") { annotateView.clear() }
+        boxBtn = toolBtn("Khung chọn") { annotateView.tool = DebugAnnotateView.Tool.BOX; refreshToolButtons() }
+        penBtn = toolBtn("Bút vẽ") { annotateView.tool = DebugAnnotateView.Tool.PEN; refreshToolButtons() }
+        val undoBtn = toolBtn("Hoàn tác") { annotateView.undo() }
+        val clearBtn = toolBtn("Xóa hết") { annotateView.clear() }
         refreshToolButtons()
 
         topBar.addView(cancelBtn)
@@ -229,7 +229,7 @@ internal object DebugCaptureSheet {
             gravity = Gravity.CENTER_VERTICAL
         }
         val noteInput = EditText(context).apply {
-            hint = "写下需要修改的地方…"
+            hint = "Ghi chú chỗ cần chỉnh sửa…"
             setHintTextColor(Color.parseColor("#64748B"))
             setTextColor(Color.parseColor("#F8FAFC"))
             textSize = 14f
@@ -240,7 +240,7 @@ internal object DebugCaptureSheet {
         }
         lateinit var sendBtn: TextView
         sendBtn = TextView(context).apply {
-            text = "发送"
+            text = "Gửi"
             textSize = 14f
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(Color.WHITE)
@@ -252,7 +252,7 @@ internal object DebugCaptureSheet {
             isFocusable = true
             setOnClickListener {
                 sendBtn.isEnabled = false
-                sendBtn.text = "发送中…"
+                sendBtn.text = "Đang gửi…"
                 val note = noteInput.text?.toString().orEmpty().trim()
                 val checks = selectedTags.toList()
                 val marksCount = annotateView.annotationCount()
@@ -263,12 +263,12 @@ internal object DebugCaptureSheet {
                     rendered.recycle()
                     mainHandler.post {
                         if (err == null) {
-                            Toast.makeText(context.applicationContext, "已发送到本地 Debug 接收端", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context.applicationContext, "Đã gửi tới máy nhận Debug cục bộ", Toast.LENGTH_SHORT).show()
                             onClose()
                         } else {
                             sendBtn.isEnabled = true
-                            sendBtn.text = "发送"
-                            Toast.makeText(context.applicationContext, "发送失败：$err", Toast.LENGTH_LONG).show()
+                            sendBtn.text = "Gửi"
+                            Toast.makeText(context.applicationContext, "Gửi thất bại: $err", Toast.LENGTH_LONG).show()
                         }
                     }
                 }.apply { isDaemon = true; name = "app-debug-upload" }.start()
@@ -289,7 +289,7 @@ internal object DebugCaptureSheet {
         host: String,
         annotationsCount: Int
     ): String? {
-        if (LocalOnlyGuard.enabled || BuildConfig.LOCAL_ONLY) return "仅本地隐私版已禁用外联"
+        if (LocalOnlyGuard.enabled || BuildConfig.LOCAL_ONLY) return "Bản riêng tư Local-Only đã tắt kết nối ngoài"
         val baos = ByteArrayOutputStream()
         bitmap.compress(Bitmap.CompressFormat.PNG, 95, baos)
         val b64 = Base64.encodeToString(baos.toByteArray(), Base64.NO_WRAP)
@@ -309,7 +309,7 @@ internal object DebugCaptureSheet {
             if (configured.isNotEmpty()) add("$configured/api/feedback")
             add("http://127.0.0.1:18765/api/feedback")
         }
-        var lastError = "未配置接收端"
+        var lastError = "Chưa cấu hình máy nhận"
         for (target in candidates) {
             try {
                 val conn = (URL(target).openConnection(Proxy.NO_PROXY) as HttpURLConnection).apply {

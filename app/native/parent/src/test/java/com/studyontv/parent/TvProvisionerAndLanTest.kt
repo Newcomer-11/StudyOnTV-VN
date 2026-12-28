@@ -238,15 +238,15 @@ class TvProvisionerAndLanTest {
 
         val cert = TvProvisioner.parseInstallOutput("Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: signatures do not match]")
         assertFalse(cert.success)
-        assertTrue(cert.message.contains("签名不一致"))
+        assertTrue(cert.message.contains("Chữ ký không khớp"))
 
         val storage = TvProvisioner.parseInstallOutput("Failure [INSTALL_FAILED_INSUFFICIENT_STORAGE]")
         assertFalse(storage.success)
-        assertTrue(storage.message.contains("存储空间不足"))
+        assertTrue(storage.message.contains("Bộ nhớ không đủ"))
 
         val restricted = TvProvisioner.parseInstallOutput("Failure [INSTALL_FAILED_USER_RESTRICTED: Install canceled by user]")
         assertFalse(restricted.success)
-        assertTrue(restricted.message.contains("拦截"))
+        assertTrue(restricted.message.contains("chặn"))
     }
 
     @Test

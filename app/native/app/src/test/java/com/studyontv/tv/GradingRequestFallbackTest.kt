@@ -88,7 +88,7 @@ class GradingRequestFallbackTest {
     fun extractsErrorDetailAcrossOpenAiOllamaAndPlainTextShapes() {
         val ollamaDetail = GradingService.extractErrorDetail("""{"error":"model_not_found"}""")
         assertEquals("model_not_found", ollamaDetail)
-        assertTrue(GradingService.localizeApiError(400, ollamaDetail).contains("模型名称不存在"))
+        assertTrue(GradingService.localizeApiError(400, ollamaDetail).contains("không tồn tại"))
 
         assertEquals("bad key", GradingService.extractErrorDetail("""{"message":"bad key"}"""))
 
@@ -107,7 +107,7 @@ class GradingRequestFallbackTest {
         assertEquals("", GradingService.extractErrorDetail("   "))
         assertTrue(
             GradingService.localizeApiError(400, "messages.content.type 参数非法，取值范围 ['text']")
-                .contains("不支持识图")
+                .contains("không hỗ trợ nhận diện ảnh")
         )
     }
 
@@ -157,7 +157,7 @@ class GradingRequestFallbackTest {
         try {
             GradingService.checkEndpoint("https://api.deepseek.com/v1", localOnly = true)
         } catch (e: IllegalArgumentException) {
-            blocked = e.message.orEmpty().contains("仅本地隐私版")
+            blocked = e.message.orEmpty().contains("Local-Only")
         }
         assertTrue(blocked)
 
@@ -226,7 +226,7 @@ class GradingRequestFallbackTest {
         } catch (e: Exception) {
             emptyErr = e.message.orEmpty()
         }
-        assertTrue(emptyErr.contains("思考内容过长"))
+        assertTrue(emptyErr.contains("suy luận quá dài"))
 
         val truncatedJson = JSONObject().put(
             "choices",
@@ -242,7 +242,7 @@ class GradingRequestFallbackTest {
         } catch (e: Exception) {
             truncatedErr = e.message.orEmpty()
         }
-        assertTrue(truncatedErr.contains("长度上限截断"))
+        assertTrue(truncatedErr.contains("bị cắt do giới hạn độ dài"))
 
         // Complete JSON even if finish_reason == length (trailing prose cut off) still succeeds.
         val completeWithLength = JSONObject().put(

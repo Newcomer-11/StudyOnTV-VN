@@ -31,9 +31,15 @@ object BankAutomation {
      */
     internal fun isPermanentAutoAiFailure(e: Throwable): Boolean {
         val msg = e.message.orEmpty()
-        return msg.contains("API Key 无效") ||
-            msg.contains("余额不足") ||
+        return msg.contains("API Key không hợp lệ") ||
+            msg.contains("Số dư tài khoản") ||
             msg.contains("HTTP 404") ||
+            msg.contains("Chưa cấu hình") ||
+            msg.contains("Vui lòng cấu hình") ||
+            msg.contains("Vui lòng nhập") ||
+            msg.contains("Local-Only") ||
+            msg.contains("API Key 无效") ||
+            msg.contains("余额不足") ||
             msg.contains("未配置") ||
             msg.contains("请先填写") ||
             msg.contains("仅本地隐私版")
@@ -84,14 +90,14 @@ object BankAutomation {
             val last = lastDailyRefillDate.trim()
             if (!isValidRefillDateKey(today)) {
                 if (enabledCount < minimum) return RefillDecision(true, "threshold")
-                return RefillDecision(false, "skip", "系统时间尚未校准，暂不触发每日补题")
+                return RefillDecision(false, "skip", "Thời gian hệ thống chưa đồng bộ, tạm chưa chạy bổ sung đề hằng ngày")
             }
             if (!isValidRefillDateKey(last) || today > last) return RefillDecision(true, "daily")
             if (enabledCount < minimum) return RefillDecision(true, "threshold")
-            return RefillDecision(false, "skip", "今日已完成自动补题")
+            return RefillDecision(false, "skip", "Hôm nay đã hoàn tất tự động bổ sung câu hỏi")
         }
         if (enabledCount < minimum) return RefillDecision(true, "threshold")
-        return RefillDecision(false, "skip", "当前启用题 $enabledCount 道，未低于阈值 $minimum")
+        return RefillDecision(false, "skip", "Hiện có $enabledCount câu đang bật, chưa thấp hơn ngưỡng $minimum")
     }
 
     internal fun resetAutoAiCircuit() {
@@ -123,14 +129,14 @@ object BankAutomation {
     /** 与 BankMarket / GradingService 一致：公网远程题库必须走 HTTPS 防篡改，明文 HTTP 只允许局域网或本机地址。 */
     internal fun validateUrl(raw: String): URL {
         val url = try { URL(raw.trim()) } catch (_: Exception) {
-            throw IllegalArgumentException("请使用不含用户名密码的 HTTP/HTTPS 地址")
+            throw IllegalArgumentException("Vui lòng dùng địa chỉ HTTP/HTTPS không chứa tên đăng nhập/mật khẩu")
         }
         require(url.protocol in listOf("http", "https") && url.userInfo == null && url.ref == null && url.host.isNotEmpty() && url.toString().length <= 2048) {
-            "请使用不含用户名密码的 HTTP/HTTPS 地址"
+            "Vui lòng dùng địa chỉ HTTP/HTTPS không chứa tên đăng nhập/mật khẩu"
         }
-        LocalOnlyGuard.requireLocalUrl(url.toString(), "远程题库")
+        LocalOnlyGuard.requireLocalUrl(url.toString(), "Ngân hàng đề từ xa")
         val ok = url.protocol == "https" || (url.protocol == "http" && isPrivateHost(url.host))
-        require(ok) { "公网远程题库必须使用 HTTPS；HTTP 只允许局域网或本机地址" }
+        require(ok) { "Ngân hàng đề công khai phải dùng HTTPS; HTTP chỉ cho phép mạng LAN hoặc cục bộ" }
         return url
     }
 
@@ -156,29 +162,29 @@ object BankAutomation {
 
     fun save(store: LocalStore, input: JSONObject): JSONObject {
         val sources = input.optJSONArray("sources") ?: JSONArray()
-        require(sources.length() <= 20) { "最多配置 20 个远程题库" }
+        require(sources.length() <= 20) { "Tối đa cấu hình 20 nguồn đề từ xa" }
         val names = mutableSetOf<String>()
         val urls = mutableSetOf<String>()
         val clean = JSONArray()
         for (i in 0 until sources.length()) {
             val source = sources.getJSONObject(i)
             val name = source.getString("name").trim()
-            require(name.length in 1..40 && names.add(name)) { "远程题库名称需唯一，1–40 个字" }
+            require(name.length in 1..40 && names.add(name)) { "Tên nguồn đề từ xa không được trùng, dài 1–40 ký tự" }
             val url = validateUrl(source.getString("url"))
-            require(urls.add(url.toString())) { "同一远程地址只能配置一次" }
+            require(urls.add(url.toString())) { "Mỗi địa chỉ từ xa chỉ được cấu hình một lần" }
             clean.put(JSONObject().put("name", name).put("url", url.toString()).put("enabled", source.optBoolean("enabled", true)))
         }
         val minimum = input.optInt("minimum", 30)
         val batch = input.optInt("batch", 10)
         val attempts = input.optInt("masteryAttempts", 5)
         val accuracy = input.optInt("masteryAccuracy", 90)
-        require(minimum in 1..500 && batch in 1..20 && attempts in 1..100 && accuracy in 50..100) { "自动题库参数超出范围" }
+        require(minimum in 1..500 && batch in 1..20 && attempts in 1..100 && accuracy in 50..100) { "Tham số tự động bổ sung đề vượt giới hạn" }
         val topic = input.optString("topic").trim()
-        require(topic.length <= 2000) { "出题范围不能超过 2000 个字" }
+        require(topic.length <= 2000) { "Phạm vi tạo đề không vượt quá 2000 ký tự" }
         val types = input.optJSONArray("types")?.let { array ->
             (0 until array.length()).map { array.optString(it) }.filter { it in QUESTION_TYPES }.distinct()
         }
-        if (input.has("types")) require(!types.isNullOrEmpty()) { "请选择至少一种自动补题的题型" }
+        if (input.has("types")) require(!types.isNullOrEmpty()) { "Vui lòng chọn ít nhất một dạng câu hỏi để tự động bổ sung" }
         synchronized(configLock) {
             val existing = try { JSONObject(store.get("bank_automation", "{}")) } catch (_: Exception) { JSONObject() }
             val saved = if (types?.isNotEmpty() == true) types
@@ -218,7 +224,7 @@ object BankAutomation {
                     try { entry.put("imported", syncSource(store, source)).put("ok", true) }
                     catch (e: Exception) {
                         Diag.warn("BankAuto", "syncSource failed name=${source.optString("name")}: ${e.javaClass.simpleName}: ${e.message}")
-                        entry.put("ok", false).put("message", formatFailureMessage("同步失败", "本地题库已保留", e))
+                        entry.put("ok", false).put("message", formatFailureMessage("Đồng bộ thất bại", "Ngân hàng đề cục bộ đã được giữ nguyên", e))
                     }
                     results.put(entry)
                 }
@@ -231,13 +237,13 @@ object BankAutomation {
                     if (pausedByConfig) {
                         val prevMsg = try { JSONObject(store.get("bank_automation_status", "{}")).optString("message") } catch (_: Exception) { "" }
                         report.put("ok", false).put("paused", true)
-                            .put("skipReason", "自动补题因上次配置错误已暂停")
-                            .put("message", prevMsg.ifEmpty { "自动补题已暂停，请修正模型 API 配置后点击「立即同步 / 补题」" })
+                            .put("skipReason", "Tự động bổ sung đề đã tạm dừng do lỗi cấu hình lần trước")
+                            .put("message", prevMsg.ifEmpty { "Tự động bổ sung đề đang tạm dừng, hãy sửa cấu hình Model API rồi bấm «Đồng bộ / Bổ sung ngay»" })
                         return@execute
                     }
                     if (inBackoff) {
                         val waitMin = ((autoAiNextRetryAt - now + 59_999L) / 60_000L).coerceAtLeast(1L)
-                        report.put("generated", 0).put("skipReason", "上次补题失败，约 $waitMin 分钟后自动重试")
+                        report.put("generated", 0).put("skipReason", "Lần bổ sung đề trước thất bại, sẽ tự thử lại sau khoảng $waitMin phút")
                     } else {
                         val all = store.questions(limit = 50000)
                         val mastered = mutableListOf<String>()
@@ -264,10 +270,10 @@ object BankAutomation {
                                 .put("types", latestConfig.optJSONArray("types")?.takeIf { it.length() > 0 } ?: JSONArray(LEGACY_TYPES))
                                 .put("difficulty", "mixed").put("withTip", true).put("skipDuplicates", true))
                             val items = result.getJSONArray("items")
-                            for (i in 0 until items.length()) items.getJSONObject(i).put("bank", "AI补题")
+                            for (i in 0 until items.length()) items.getJSONObject(i).put("bank", "AI bổ sung đề")
                             val added = if (items.length() > 0) store.importQuestions(items).optInt("added", items.length()) else 0
                             report.put("generated", added)
-                            if (added == 0) report.put("skipReason", "本批生成题目与题库重复，未新增")
+                            if (added == 0) report.put("skipReason", "Các câu hỏi mới tạo đều trùng với ngân hàng đề, chưa thêm câu mới")
                             if (isValidRefillDateKey(todayDate)) {
                                 synchronized(configLock) {
                                     val latest = try { JSONObject(store.get("bank_automation", "{}")) } catch (_: Exception) { JSONObject() }
@@ -295,7 +301,7 @@ object BankAutomation {
                     autoAiFailureCount++
                     autoAiNextRetryAt = android.os.SystemClock.elapsedRealtime() + computeAutoAiBackoffMs(autoAiFailureCount)
                 }
-                report.put("ok", false).put("message", formatFailureMessage("自动补题失败", "已有题目保留", e))
+                report.put("ok", false).put("message", formatFailureMessage("Tự động bổ sung đề thất bại", "Các câu hỏi hiện có được giữ nguyên", e))
             }
             finally { store.set("bank_automation_status", report.toString()); running.set(false) }
         }
@@ -313,7 +319,7 @@ object BankAutomation {
                 connection.instanceFollowRedirects = false
                 code = connection.responseCode
                 if (code !in listOf(301, 302, 303, 307, 308)) break
-                require(redirects++ < 5) { "重定向次数过多" }
+                require(redirects++ < 5) { "Quá nhiều lần chuyển hướng" }
                 val loc = connection.getHeaderField("Location") ?: break
                 val next = validateUrl(URL(current, loc).toString())
                 connection.disconnect()
@@ -328,7 +334,7 @@ object BankAutomation {
             }
         } finally { connection.disconnect() }
         val items = if (text.startsWith("[")) JSONArray(text) else JSONObject(text).getJSONArray("items")
-        require(items.length() in 1..50000) { "远程题库需要 1–50000 题" }
+        require(items.length() in 1..50000) { "Ngân hàng đề từ xa phải có từ 1–50000 câu" }
         val sourceId = hash(source.getString("url"))
         val db = store.writableDatabase
         var committed = false
@@ -347,8 +353,8 @@ object BankAutomation {
             for (i in 0 until items.length()) {
                 val q = items.getJSONObject(i)
                 val id = "remote_${sourceId}_" + hash(q.optString("id").ifBlank { q.getString("q") })
-                require(keep.add(id)) { "远程题库存在重复 ID 或题干" }
-                q.put("id", id).put("bank", "远程·" + source.getString("name")).put("remoteSource", sourceId)
+                require(keep.add(id)) { "Ngân hàng đề từ xa có trùng ID hoặc nội dung câu hỏi" }
+                q.put("id", id).put("bank", "Từ xa · " + source.getString("name")).put("remoteSource", sourceId)
                 store.upsertQuestion(q)
             }
             val removed = old.filter { it !in keep }

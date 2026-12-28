@@ -47,7 +47,7 @@ object AppAccessPolicy {
             val pkg = rawKey.trim()
             val validPkg = pkg.isNotEmpty() && pkg.length <= 200 && PACKAGE_RE.matches(pkg)
             if (!validPkg) {
-                if (strict) throw IllegalArgumentException("应用包名格式不正确：${pkg.take(60)}")
+                if (strict) throw IllegalArgumentException("Định dạng tên gói ứng dụng không hợp lệ: ${pkg.take(60)}")
                 continue
             }
             val rawVal = raw.opt(rawKey)
@@ -59,13 +59,13 @@ object AppAccessPolicy {
             val minutes = num.toInt()
             val validMin = num.isFinite() && num == minutes.toDouble() && minutes in 1..480
             if (!validMin) {
-                if (strict) throw IllegalArgumentException("应用每日时长需要为 1–480 分钟的整数")
+                if (strict) throw IllegalArgumentException("Giới hạn mỗi ngày của ứng dụng phải là số nguyên từ 1–480 phút")
                 continue
             }
             if (!out.has(pkg)) {
                 count++
                 if (count > WatchWhitelist.MAX) {
-                    if (strict) throw IllegalArgumentException("应用每日限时最多设置 ${WatchWhitelist.MAX} 个应用")
+                    if (strict) throw IllegalArgumentException("Giới hạn thời gian ứng dụng tối đa ${WatchWhitelist.MAX} ứng dụng")
                     break
                 }
             }

@@ -58,7 +58,7 @@ class UpdateInstallReceiver : BroadcastReceiver() {
                 val targetComp = confirm?.component?.flattenToShortString() ?: confirm?.action.orEmpty()
                 Diag.info("Install", "user confirm dispatched via=$dispatched target=$targetComp")
             } else {
-                val err = ApkInstaller.lastError.ifEmpty { "无法打开安装确认页" }
+                val err = ApkInstaller.lastError.ifEmpty { "Không thể mở trang xác nhận cài đặt" }
                 Prefs.setUpdateInstallError(context, err)
                 Prefs.setUpdateInProgress(context, false)
                 Updater.onInstallResult(success = false, message = err)
@@ -70,7 +70,7 @@ class UpdateInstallReceiver : BroadcastReceiver() {
             Diag.info("Install", "install succeeded")
             Prefs.setUpdateInstallError(context, "")
             Prefs.setUpdateInProgress(context, false)
-            Updater.onInstallResult(success = true, message = "安装成功")
+            Updater.onInstallResult(success = true, message = "Cài đặt thành công")
             return
         }
         val sawConfirm = (sessionId > 0 && sessionId == lastPendingUserActionSessionId) ||
@@ -90,7 +90,7 @@ class UpdateInstallReceiver : BroadcastReceiver() {
                 UpdateDownload.updateInstallState(
                     state = "installing",
                     progress = 100,
-                    message = "系统安装会话受限，已改用系统安装器，请在设备屏幕上确认安装",
+                    message = "Phiên cài đặt bị giới hạn, đã chuyển sang trình cài đặt hệ thống; hãy xác nhận trên thiết bị",
                     version = targetVer,
                     waitingUser = true
                 )
@@ -170,9 +170,9 @@ class UpdateInstallReceiver : BroadcastReceiver() {
         }
 
         internal fun noPopupErrorMessage(hasPublicUri: Boolean): String = if (hasPublicUri) {
-            "系统未弹出安装确认页。安装包已保存到「下载」，可用文件管理找到手动安装，或用家长端无线安装。"
+            "Hệ thống không hiện hộp thoại cài đặt. Gói APK đã lưu trong «Tải xuống», bạn có thể cài thủ công hoặc cài không dây bằng ứng dụng Phụ huynh."
         } else {
-            "系统未弹出安装确认页。请点「重试安装」再试一次，或改用「手动下载」/ 家长端无线安装。"
+            "Hệ thống không hiện hộp thoại cài đặt. Hãy bấm «Thử cài lại» hoặc dùng «Tải thủ công» / ứng dụng Phụ huynh."
         }
 
         /** 会话提交后仍停留在更新页时的看门狗：避免系统静默失败或拦截确认页后按钮永久锁死在「正在安装…」。 */
@@ -246,7 +246,7 @@ class UpdateInstallReceiver : BroadcastReceiver() {
                         return
                     }
                     if (sessionActive) InstallStateStore.abandonTrackedSession(activity)
-                    val msg = "系统安装器未完成安装（可能被安全审核拦截或已取消）。如弹出安全提示请按右键选「继续更新」；仍失败请用家长端或电脑 ADB 远程更新。"
+                    val msg = "Trình cài đặt hệ thống chưa hoàn tất (có thể bị chặn hoặc hủy). Nếu có cảnh báo bảo mật hãy chọn «Tiếp tục cài», hoặc cập nhật qua ứng dụng Phụ huynh / ADB."
                     Diag.warn("Install", "session install returned without callback (activeSession=$sessionActive)")
                     onError(msg, false, true)
                 }
@@ -350,20 +350,20 @@ class UpdateInstallReceiver : BroadcastReceiver() {
             val upper = clean.uppercase(java.util.Locale.US)
             val text = when {
                 upper.contains("INSTALL_CANCELED_BY_USER") || upper.contains("USER REJECTED") ->
-                    "安装已取消或未授予安装权限"
+                    "Đã hủy cài đặt hoặc chưa cấp quyền cài ứng dụng"
                 upper.contains("INSTALL_FAILED_USER_RESTRICTED") ->
-                    "系统限制了应用安装，请在系统设置中允许安装未知来源应用"
+                    "Hệ thống chặn cài đặt, vui lòng bật cho phép cài ứng dụng không rõ nguồn gốc"
                 upper.contains("PERMISSION DENIED") ->
-                    "没有安装权限，请先在系统设置中允许安装未知来源应用"
+                    "Chưa có quyền cài đặt, vui lòng cho phép cài ứng dụng không rõ nguồn gốc trong Cài đặt"
                 else -> when (status) {
-                    PackageInstaller.STATUS_PENDING_USER_ACTION -> "等待用户确认安装"
-                    PackageInstaller.STATUS_FAILURE_ABORTED -> "安装被取消"
-                    PackageInstaller.STATUS_FAILURE_BLOCKED -> "系统禁止安装这个应用"
-                    PackageInstaller.STATUS_FAILURE_CONFLICT -> "安装包与已安装版本冲突"
-                    PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> "安装包与当前设备系统不兼容"
-                    PackageInstaller.STATUS_FAILURE_INVALID -> "安装包无效或已损坏"
-                    PackageInstaller.STATUS_FAILURE_STORAGE -> "设备存储空间不足"
-                    else -> "安装失败（状态 $status）"
+                    PackageInstaller.STATUS_PENDING_USER_ACTION -> "Đang chờ người dùng xác nhận cài đặt"
+                    PackageInstaller.STATUS_FAILURE_ABORTED -> "Đã hủy cài đặt"
+                    PackageInstaller.STATUS_FAILURE_BLOCKED -> "Hệ thống không cho phép cài ứng dụng này"
+                    PackageInstaller.STATUS_FAILURE_CONFLICT -> "Gói cài đặt xung đột với phiên bản đã cài"
+                    PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> "Gói cài đặt không tương thích với thiết bị này"
+                    PackageInstaller.STATUS_FAILURE_INVALID -> "Gói cài đặt không hợp lệ hoặc bị hỏng"
+                    PackageInstaller.STATUS_FAILURE_STORAGE -> "Bộ nhớ thiết bị không đủ"
+                    else -> "Cài đặt thất bại (trạng thái $status)"
                 }
             }
             return if (clean.isEmpty()) text else "$text：$clean"

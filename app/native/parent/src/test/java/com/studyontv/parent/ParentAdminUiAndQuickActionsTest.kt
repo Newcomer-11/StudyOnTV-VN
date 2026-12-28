@@ -171,7 +171,7 @@ class ParentAdminUiAndQuickActionsTest {
         assertTrue(okLan.ok)
         assertEquals("Bearer tok_abc123", capturedAuth)
         assertTrue(capturedBody.contains("\"credit\""))
-        assertTrue(okLan.message.contains("可看时段"))
+        assertTrue(okLan.message.contains("khung giờ được xem"))
 
         // 3. 局域网 401 令牌失效 -> needsLogin=true
         lanStatus = 401
@@ -275,7 +275,7 @@ class ParentAdminUiAndQuickActionsTest {
         assertTrue("expected ok but got: ${remRes.message}", remRes.ok)
         assertEquals(ParentRemoteTunnel.PARENT_PROTOCOL_VERSION, receivedProtoVersion)
         assertEquals("/api/reminder", receivedPath)
-        assertEquals("提醒已发送", remRes.message)
+        assertEquals("Đã gửi nhắc nhở", remRes.message)
         ParentRelayEndpoint.resetForTest()
     }
 

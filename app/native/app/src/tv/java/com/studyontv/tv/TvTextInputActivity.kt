@@ -48,7 +48,7 @@ class TvTextInputActivity : Activity() {
             setPadding((64 * dp).toInt(), (36 * dp).toInt(), (64 * dp).toInt(), (24 * dp).toInt())
         }
         root.addView(TextView(this).apply {
-            text = if (passwordMode) "家长验证" else "填写答案"
+            text = if (passwordMode) "Xác minh phụ huynh" else "Nhập đáp án"
             textSize = 26f; setTextColor(TvUi.foreground(this@TvTextInputActivity))
         })
         val prompt = intent.getStringExtra("prompt").orEmpty()
@@ -57,7 +57,7 @@ class TvTextInputActivity : Activity() {
             setPadding(0, (8 * dp).toInt(), 0, (12 * dp).toInt())
         }, LinearLayout.LayoutParams(-1, -2))
         edit = EditText(this).apply {
-            hint = if (passwordMode) "输入家长管理密码" else "用遥控器或语音输入，完成后选择“确定”"
+            hint = if (passwordMode) "Nhập mật khẩu quản trị phụ huynh" else "Dùng điều khiển hoặc giọng nói nhập đáp án, xong chọn «Xác nhận»"
             inputType = if (passwordMode) InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
                 else InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
             imeOptions = EditorInfo.IME_ACTION_DONE or EditorInfo.IME_FLAG_NO_EXTRACT_UI
@@ -89,10 +89,10 @@ class TvTextInputActivity : Activity() {
             TvUi.button(this, label, primary, action).also { button ->
                 row.addView(button, LinearLayout.LayoutParams(-2, -2).apply { leftMargin = (8 * dp).toInt(); rightMargin = (8 * dp).toInt() })
             }
-        add("确定", true) { finishWith(true) }
-        if (!passwordMode) voiceButton = add("语音输入 / 重录") { voice() }
-        add("清空") { edit.setText("") }
-        add("取消") { finishWith(false) }
+        add("Xác nhận", true) { finishWith(true) }
+        if (!passwordMode) voiceButton = add("Nhập giọng nói") { voice() }
+        add("Xóa hết") { edit.setText("") }
+        add("Hủy") { finishWith(false) }
         root.addView(row, LinearLayout.LayoutParams(-1, -2).apply { topMargin = (20 * dp).toInt() })
         setContentView(root)
         edit.requestFocus()
@@ -151,11 +151,11 @@ class TvTextInputActivity : Activity() {
         if (passwordMode) return
         pendingAutoKeyboard = false
         capture?.let { session ->
-            if (session.active) { session.stop(); voiceButton.text = "正在识别…"; return }
+            if (session.active) { session.stop(); voiceButton.text = "Đang nhận diện…"; return }
         }
         recognizer?.let { sr ->
             try { sr.stopListening() } catch (_: Exception) { }
-            voiceButton.text = "正在识别…"
+            voiceButton.text = "Đang nhận diện…"
             return
         }
         if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
@@ -164,13 +164,13 @@ class TvTextInputActivity : Activity() {
         val key = try { SpeechReader.recognizeKey(DeviceRuntime.store) } catch (_: Exception) { "" }
         if (key.isNotEmpty()) {
             val session = VoiceCapture.Session(key,
-                onState = { state -> voiceButton.text = if (state == "recording") "停止并识别" else "正在识别…" },
+                onState = { state -> voiceButton.text = if (state == "recording") "Dừng & nhận diện" else "Đang nhận diện…" },
                 onResult = { text ->
-                    capture = null; voiceButton.text = "语音输入 / 重录"
+                    capture = null; voiceButton.text = "Nhập giọng nói"
                     edit.setText(text); edit.setSelection(edit.text.length)
                 },
                 onError = { message ->
-                    capture = null; voiceButton.text = "语音输入 / 重录"
+                    capture = null; voiceButton.text = "Nhập giọng nói"
                     android.widget.Toast.makeText(this, message, android.widget.Toast.LENGTH_LONG).show()
                     showKeyboard()
                 })
@@ -178,7 +178,7 @@ class TvTextInputActivity : Activity() {
                 capture = session
                 return
             }
-            voiceButton.text = "语音输入 / 重录"
+            voiceButton.text = "Nhập giọng nói"
         }
         systemVoice()
     }
@@ -186,32 +186,32 @@ class TvTextInputActivity : Activity() {
     private fun systemVoice() {
         val appCtx = applicationContext
         if (!SpeechRecognizer.isRecognitionAvailable(appCtx)) {
-            android.widget.Toast.makeText(this, "当前设备无内置语音转文字，请用遥控器或输入法输入；也可在家长后台配 DeepSeek 识别", android.widget.Toast.LENGTH_LONG).show()
+            android.widget.Toast.makeText(this, "Thiết bị không có nhận diện giọng nói tích hợp, hãy dùng điều khiển hoặc bàn phím", android.widget.Toast.LENGTH_LONG).show()
             showKeyboard()
             return
         }
         releaseRecognizer()
         val sr = try { SpeechRecognizer.createSpeechRecognizer(appCtx) } catch (_: Exception) { null }
         if (sr == null) {
-            android.widget.Toast.makeText(this, "系统语音识别不可用，请用遥控器或输入法输入", android.widget.Toast.LENGTH_LONG).show()
+            android.widget.Toast.makeText(this, "Nhận diện giọng nói hệ thống không khả dụng, hãy dùng điều khiển hoặc bàn phím", android.widget.Toast.LENGTH_LONG).show()
             showKeyboard()
             return
         }
         recognizer = sr
         sr.setRecognitionListener(object : RecognitionListener {
-            override fun onReadyForSpeech(params: Bundle?) { voiceButton.text = "停止并识别" }
+            override fun onReadyForSpeech(params: Bundle?) { voiceButton.text = "Dừng & nhận diện" }
             override fun onBeginningOfSpeech() {}
             override fun onRmsChanged(rmsdB: Float) {}
             override fun onBufferReceived(buffer: ByteArray?) {}
-            override fun onEndOfSpeech() { voiceButton.text = "正在识别…" }
+            override fun onEndOfSpeech() { voiceButton.text = "Đang nhận diện…" }
             override fun onError(error: Int) {
                 releaseRecognizer()
-                voiceButton.text = "语音输入 / 重录"
+                voiceButton.text = "Nhập giọng nói"
                 val msg = when (error) {
-                    SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "没有听清，请再说一次"
-                    SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "没有麦克风权限，请用输入法输入"
-                    SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> "语音识别网络异常，请重试"
-                    else -> "当前设备语音识别不可用，请用遥控器或输入法输入"
+                    SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "Chưa nghe rõ, vui lòng nói lại"
+                    SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "Chưa có quyền micro, hãy dùng bàn phím"
+                    SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> "Lỗi mạng nhận diện giọng nói, vui lòng thử lại"
+                    else -> "Thiết bị chưa hỗ trợ nhận diện giọng nói, hãy dùng điều khiển hoặc bàn phím"
                 }
                 android.widget.Toast.makeText(this@TvTextInputActivity, msg, android.widget.Toast.LENGTH_LONG).show()
                 showKeyboard()
@@ -219,9 +219,9 @@ class TvTextInputActivity : Activity() {
             override fun onResults(results: Bundle?) {
                 val spoken = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull().orEmpty()
                 releaseRecognizer()
-                voiceButton.text = "语音输入 / 重录"
+                voiceButton.text = "Nhập giọng nói"
                 if (spoken.isBlank()) {
-                    android.widget.Toast.makeText(this@TvTextInputActivity, "没有听清，请再说一次", android.widget.Toast.LENGTH_SHORT).show()
+                    android.widget.Toast.makeText(this@TvTextInputActivity, "Chưa nghe rõ, vui lòng nói lại", android.widget.Toast.LENGTH_SHORT).show()
                 } else {
                     edit.setText(spoken)
                     edit.setSelection(edit.text.length)
@@ -238,17 +238,17 @@ class TvTextInputActivity : Activity() {
         })
         val recIntent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, this@TvTextInputActivity.intent.getStringExtra("language") ?: "zh-CN")
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, this@TvTextInputActivity.intent.getStringExtra("language") ?: "vi-VN")
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
         }
         try {
-            voiceButton.text = "停止并识别"
+            voiceButton.text = "Dừng & nhận diện"
             sr.startListening(recIntent)
         } catch (_: Exception) {
             releaseRecognizer()
-            voiceButton.text = "语音输入 / 重录"
-            android.widget.Toast.makeText(this, "无法启动系统语音识别，请用遥控器或输入法输入", android.widget.Toast.LENGTH_LONG).show()
+            voiceButton.text = "Nhập giọng nói"
+            android.widget.Toast.makeText(this, "Không thể bật nhận diện giọng nói, hãy dùng điều khiển hoặc bàn phím", android.widget.Toast.LENGTH_LONG).show()
             showKeyboard()
         }
     }
@@ -265,7 +265,7 @@ class TvTextInputActivity : Activity() {
         if (requestCode != 9) return
         if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) voice()
         else {
-            android.widget.Toast.makeText(this, "未授予麦克风权限，请用遥控器或输入法输入", android.widget.Toast.LENGTH_LONG).show()
+            android.widget.Toast.makeText(this, "Chưa được cấp quyền micro, hãy dùng điều khiển hoặc bàn phím", android.widget.Toast.LENGTH_LONG).show()
             showKeyboard()
         }
     }

@@ -295,7 +295,7 @@ internal object ParentRuntimeManager {
         } else null
 
         var ghRel: ParentRuntimeVerify.RuntimeRelease? = null
-        for ((label, url) in listOf("jsDelivr 清单" to MANIFEST_JSDELIVR, "GitHub 清单" to MANIFEST_RAW)) {
+        for ((label, url) in listOf("Danh sách jsDelivr" to MANIFEST_JSDELIVR, "Danh sách GitHub" to MANIFEST_RAW)) {
             try {
                 val parsed = ParentRuntimeVerify.parseManifestJson(ParentRuntimeVerify.httpGet(url), label)
                 if (parsed != null) {
@@ -371,16 +371,16 @@ internal object ParentRuntimeManager {
         applyMode: String = "auto"
     ): JSONObject {
         val appCtx = ctx.applicationContext ?: ctx
-        if (BuildConfig.LOCAL_ONLY) return JSONObject().put("ok", false).put("error", "纯本地版本不支持在线热更新")
-        if (!apkFile.isFile || apkFile.length() <= 0L) return JSONObject().put("ok", false).put("error", "热更安装包不存在")
+        if (BuildConfig.LOCAL_ONLY) return JSONObject().put("ok", false).put("error", "Bản chỉ cục bộ không hỗ trợ cập nhật nóng trực tuyến")
+        if (!apkFile.isFile || apkFile.length() <= 0L) return JSONObject().put("ok", false).put("error", "Gói cập nhật nóng không tồn tại")
         val cleanSha = expectedSha256.trim().lowercase(java.util.Locale.US)
         if (cleanSha.isNotEmpty() && !ParentRuntimeVerify.sha256File(apkFile).equals(cleanSha, ignoreCase = true)) {
-            return JSONObject().put("ok", false).put("error", "热更包校验和不一致")
+            return JSONObject().put("ok", false).put("error", "Mã kiểm tra gói cập nhật nóng không khớp")
         }
         val verified = ParentRuntimeVerify.verifySignedRuntimeApk(apkFile, allowedCerts(appCtx), ParentHostContract.HOST_API_VERSION)
-            ?: return JSONObject().put("ok", false).put("error", "热更包签名或兼容性校验未通过")
+            ?: return JSONObject().put("ok", false).put("error", "Gói cập nhật nóng không qua bước kiểm tra chữ ký hoặc tương thích")
         if (verified.runtimeCode in blacklist(appCtx)) {
-            return JSONObject().put("ok", false).put("error", "该内核版本已隔离")
+            return JSONObject().put("ok", false).put("error", "Phiên bản lõi này đã bị cách ly")
         }
         val targetDir = File(rootDir(appCtx), "r${verified.runtimeCode}").apply { mkdirs() }
         val targetApk = File(targetDir, "runtime.apk")
@@ -401,7 +401,7 @@ internal object ParentRuntimeManager {
             if (!appliedLive) activeAssetsRoot = prevAssets
             if (applyMode.equals("live", ignoreCase = true) && !appliedLive) {
                 targetApk.setWritable(true); targetApk.delete()
-                return JSONObject().put("ok", false).put("error", "热更模块启动失败")
+                return JSONObject().put("ok", false).put("error", "Khởi chạy mô-đun cập nhật nóng thất bại")
             }
         }
         pointerFile(appCtx).writeText(

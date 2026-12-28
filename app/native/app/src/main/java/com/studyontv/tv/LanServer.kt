@@ -139,8 +139,8 @@ class LanServer(
 
                 val contentLengthRaw = headers["content-length"]
                 val contentLength = if (contentLengthRaw == null) 0L else contentLengthRaw.toLongOrNull() ?: -1L
-                if (contentLength < 0L) return json(out, 400, err("bad_request").put("message", "Content-Length 格式错误"), origin)
-                if (contentLength > MAX_PARENT_BODY) return json(out, 413, err("payload_too_large").put("message", "请求内容过大"), origin)
+                if (contentLength < 0L) return json(out, 400, err("bad_request").put("message", "Định dạng Content-Length không hợp lệ"), origin)
+                if (contentLength > MAX_PARENT_BODY) return json(out, 413, err("payload_too_large").put("message", "Nội dung yêu cầu quá lớn"), origin)
 
                 val local = c.inetAddress?.isLoopbackAddress ?: false
                 val deviceAccess = local && headers["x-device-token"] == AdminAuth.deviceToken
@@ -159,7 +159,7 @@ class LanServer(
                     val integrationToken = token?.takeIf { it.startsWith("sotv_") }
                     integration = IntegrationAuth.verify(context, integrationToken)
                     if (integration != null && !deviceAccess && !parent && !IntegrationAuth.takeBudget()) {
-                        return json(out, 429, err("too_many_requests").put("message", "请求太频繁，请稍后再试"), origin)
+                        return json(out, 429, err("too_many_requests").put("message", "Gửi yêu cầu quá nhanh, vui lòng thử lại sau"), origin)
                     }
                     if (!deviceAccess && !parent && integration == null) {
                         return json(out, 401, err("unauthorized"), origin)
@@ -170,7 +170,7 @@ class LanServer(
                 val maxBody = LanAccessPolicy.maxRequestBodyBytes(path, isPublicApi, parent, deviceAccess)
                     .coerceIn(MAX_UNAUTH_BODY, MAX_PARENT_BODY)
                 if (contentLength > maxBody) {
-                    return json(out, 413, err("payload_too_large").put("message", "请求内容过大"), origin)
+                    return json(out, 413, err("payload_too_large").put("message", "Nội dung yêu cầu quá lớn"), origin)
                 }
 
                 val body = if (contentLength > 0L) readBody(input, contentLength.toInt()) else ""
@@ -200,7 +200,7 @@ class LanServer(
                 URLDecoder.decode(kv[0], "UTF-8") to URLDecoder.decode(kv.getOrElse(1) { "" }, "UTF-8")
             }
         } catch (_: IllegalArgumentException) {
-            return json(out, 400, err("bad_request").put("message", "请求参数格式错误"), origin)
+            return json(out, 400, err("bad_request").put("message", "Tham số yêu cầu không hợp lệ"), origin)
         }
 
         val isRescue = isRescueRollbackRoute(method, path)
@@ -254,7 +254,7 @@ class LanServer(
                 val remember = input.optBoolean("remember")
                 val session = AdminAuth.login(context, input.optString("passphrase"), remember)
                 val expiresSec = AdminAuth.sessionTtlMs(remember) / 1000L
-                return if (session == null) json(out, 401, err("管理密码错误，连续错误 5 次后需等待一分钟"), origin)
+                return if (session == null) json(out, 401, err("Sai mật khẩu quản trị; nhập sai 5 lần liên tiếp phải đợi 1 phút"), origin)
                 else json(out, 200, JSONObject().put("token", session).put("expiresIn", expiresSec), origin)
             }
             if (router.dispatch(ctx)) return
@@ -283,7 +283,7 @@ class LanServer(
             } else {
                 Diag.error("HTTP", "$method $path failed", e)
             }
-            val clientMsg = if (e is org.json.JSONException) "请求内容格式错误" else (e.message ?: "请求格式错误")
+            val clientMsg = if (e is org.json.JSONException) "Định dạng nội dung yêu cầu không hợp lệ" else (e.message ?: "Định dạng yêu cầu không hợp lệ")
             return json(out, 400, JSONObject().put("error", "bad_request").put("message", clientMsg), origin)
         }
 

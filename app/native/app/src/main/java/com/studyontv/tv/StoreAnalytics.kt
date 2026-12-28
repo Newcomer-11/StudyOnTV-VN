@@ -133,8 +133,8 @@ internal class AnalyticsQuestionAccumulator(
         intervalDays: Long,
         dueAt: Long
     ) {
-        val subjectKey = rawSubject.trim().ifEmpty { "未分类" }
-        val bankKey = rawBank.trim().ifEmpty { "默认题库" }
+        val subjectKey = rawSubject.trim().ifEmpty { "Chưa phân loại" }
+        val bankKey = rawBank.trim().ifEmpty { "Bộ đề mặc định" }
         totalAnswered += answered
         totalCorrect += correct
         if (enabled || answered > 0) {
@@ -215,8 +215,8 @@ internal fun LocalStore.learningAnalyticsImpl(days: Int, child: String): JSONObj
         }
         val start = dayStart.timeInMillis
         val label = when (offset) {
-            0 -> "今天"
-            1 -> "明天"
+            0 -> "Hôm nay"
+            1 -> "Ngày mai"
             else -> "${dayStart.get(Calendar.MONTH) + 1}/${dayStart.get(Calendar.DAY_OF_MONTH)}"
         }
         dayStart.add(Calendar.DAY_OF_YEAR, 1)
@@ -273,8 +273,8 @@ internal fun LocalStore.learningAnalyticsImpl(days: Int, child: String): JSONObj
         if (ago == querySpan - 1) earliestStart = dCal.timeInMillis
         val dateStr = dayFmt.format(Date(dCal.timeInMillis))
         val label = when (ago) {
-            0 -> "今天"
-            1 -> "昨天"
+            0 -> "Hôm nay"
+            1 -> "Hôm qua"
             else -> "${dCal.get(Calendar.MONTH) + 1}/${dCal.get(Calendar.DAY_OF_MONTH)}"
         }
         dayMap[dateStr] = DayBucket(dateStr, label, ago)

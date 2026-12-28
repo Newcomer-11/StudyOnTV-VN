@@ -73,7 +73,7 @@ object TtsProbe {
             return ProbeOutcome(
                 STATUS_INIT_FAILED,
                 false,
-                "系统语音引擎没启动起来（status=$initStatus）。到电视的 设置 → 无障碍 → 文字转语音 里检查一下引擎，或改用 DeepSeek 语音"
+                "Bộ máy giọng đọc hệ thống chưa khởi chạy (status=$initStatus). Hãy kiểm tra mục Cài đặt → Trợ năng → Chuyển văn bản thành giọng nói trên TV, hoặc dùng giọng đọc Edge"
             )
         }
         val langStatus = try { checkLanguage() } catch (_: Exception) { STATUS_INIT_FAILED }
@@ -81,22 +81,22 @@ object TtsProbe {
             langStatus >= TextToSpeech.LANG_AVAILABLE -> ProbeOutcome(
                 langStatus,
                 true,
-                if (engine.isEmpty()) "本地语音可用" else "本地语音可用（$engine）"
+                if (engine.isEmpty()) "Giọng đọc cục bộ sẵn sàng" else "Giọng đọc cục bộ sẵn sàng ($engine)"
             )
             langStatus == TextToSpeech.LANG_MISSING_DATA -> ProbeOutcome(
                 langStatus,
                 false,
-                "引擎已安装（$engine），但缺少 $tag 语言包。可以点「去安装语言包」，或改用 DeepSeek 语音"
+                "Đã cài bộ máy ($engine), nhưng thiếu gói ngôn ngữ $tag. Hãy bấm «Cài gói giọng nói» hoặc chọn giọng đọc trực tuyến Edge"
             )
             langStatus == TextToSpeech.LANG_NOT_SUPPORTED -> ProbeOutcome(
                 langStatus,
                 false,
-                "引擎（$engine）不支持 $tag。可以换一个语音引擎，或改用 DeepSeek 语音"
+                "Bộ máy ($engine) không hỗ trợ $tag. Hãy đổi bộ máy giọng đọc khác hoặc dùng giọng đọc trực tuyến Edge"
             )
             else -> ProbeOutcome(
                 langStatus,
                 false,
-                "本地语音不可用（langStatus=$langStatus），可以改用 DeepSeek 语音"
+                "Giọng đọc cục bộ không khả dụng (langStatus=$langStatus), có thể chuyển sang giọng đọc trực tuyến Edge"
             )
         }
     }
@@ -203,7 +203,7 @@ object TtsProbe {
         }
 
         fun onCreateFailed() {
-            complete(STATUS_INIT_FAILED, false, "这台设备没有可用的系统语音引擎，可以改用 DeepSeek 语音")
+            complete(STATUS_INIT_FAILED, false, "Thiết bị này không có bộ máy giọng đọc hệ thống khả dụng, hãy dùng giọng đọc trực tuyến Edge")
             shutdownIfPresent()
         }
 
@@ -215,7 +215,7 @@ object TtsProbe {
                 false
             }
             val timedOut = if (!finished) {
-                val wonTimeout = complete(STATUS_INIT_FAILED, false, "检测超时：语音引擎没有响应，可以改用 DeepSeek 语音")
+                val wonTimeout = complete(STATUS_INIT_FAILED, false, "Kiểm tra quá thời gian: bộ máy giọng đọc không phản hồi, hãy dùng giọng đọc trực tuyến Edge")
                 if (wonTimeout) {
                     postCleanup { shutdownIfPresent() }
                 }

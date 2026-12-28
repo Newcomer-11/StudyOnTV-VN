@@ -81,7 +81,7 @@ class ParentRuntimeInfoDelegate(
             setPadding(dp(20), dp(24), dp(20), dp(24))
         }
         col.addView(TextView(activity).apply {
-            text = "家长端软件内核信息"
+            text = "Thông tin lõi ứng dụng Phụ huynh"
             setTextColor(Color.WHITE)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
             paint.isFakeBoldText = true
@@ -93,7 +93,7 @@ class ParentRuntimeInfoDelegate(
             setPadding(0, dp(12), 0, dp(16))
         })
         col.addView(Button(activity).apply {
-            text = "关闭"
+            text = "Đóng"
             setOnClickListener { activity.finish() }
         }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
             gravity = Gravity.END

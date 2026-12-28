@@ -208,7 +208,7 @@ class PeerSyncTest {
             LocalStore.buildScopedSyncPayload(fullBackup, setOf("invalid"))
             fail("Expected IllegalArgumentException for empty valid scopes")
         } catch (e: IllegalArgumentException) {
-            assertTrue(e.message!!.contains("同步"))
+            assertTrue(e.message!!.contains("đồng bộ"))
         }
     }
 
@@ -251,7 +251,7 @@ class PeerSyncTest {
             syncedQuestions = 12,
             totalQuestions = 50
         )
-        assertEquals("已同步学习计划、题库（合并 12 题）、朗读设置、AI 模型配置", mergeMsg)
+        assertEquals("Đã đồng bộ Kế hoạch học tập, Ngân hàng đề (Gộp 12 câu), Cài đặt giọng đọc, Cấu hình mô hình AI", mergeMsg)
 
         val replaceMsg = LanServer.formatSyncSuccessMessage(
             scopes = setOf("questions"),
@@ -259,7 +259,7 @@ class PeerSyncTest {
             syncedQuestions = 50,
             totalQuestions = 50
         )
-        assertEquals("已同步题库（覆盖 50 题）", replaceMsg)
+        assertEquals("Đã đồng bộ Ngân hàng đề (Ghi đè 50 câu)", replaceMsg)
     }
 
     @Test

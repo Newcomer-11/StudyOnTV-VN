@@ -2,7 +2,7 @@ export const DICTATION_MAX_ITEMS = 100;
 export const DICTATION_MAX_ITEM_LENGTH = 120;
 
 export type DictationStateName = 'idle' | 'playing' | 'paused' | 'answers';
-export type DictationLanguage = 'auto' | 'zh-CN' | 'en-US';
+export type DictationLanguage = 'auto' | 'vi-VN' | 'zh-CN' | 'en-US';
 
 export type DictationStatus = {
   sessionId: number;
@@ -73,7 +73,7 @@ let previewDictation: DictationStatus = {
   waitingManual: false,
   updatedAt: 0,
   items: [],
-  lastItems: ['apple', 'banana', '床前明月光，疑是地上霜。'],
+  lastItems: ['apple', 'banana', 'Học ăn, học nói, học gói, học mở.'],
   lastRepeatCount: 2,
   lastIntervalSeconds: 8,
   lastLanguage: 'auto',
@@ -85,10 +85,10 @@ export function handlePreviewDictation(route: string, method: string, body: any)
     const list: string[] = Array.isArray(body?.items)
       ? body.items.map((x: any) => String(x || '').trim()).filter(Boolean).slice(0, DICTATION_MAX_ITEMS)
       : [];
-    if (!list.length) throw new Error('请先输入要听写的词句');
+    if (!list.length) throw new Error('Vui lòng nhập từ hoặc câu cần đọc chính tả');
     const rc = Math.min(3, Math.max(1, Number(body?.repeatCount) || 2));
     const iv = Number(body?.intervalSeconds) <= 0 ? 0 : Math.min(60, Math.max(3, Number(body?.intervalSeconds) || 8));
-    const lang: DictationLanguage = body?.language === 'zh-CN' || body?.language === 'en-US' ? body.language : 'auto';
+    const lang: DictationLanguage = body?.language === 'vi-VN' || body?.language === 'zh-CN' || body?.language === 'en-US' ? body.language : 'auto';
     previewDictation = {
       ...previewDictation,
       sessionId: previewDictation.sessionId + 1,

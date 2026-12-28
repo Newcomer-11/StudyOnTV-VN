@@ -36,7 +36,7 @@ object ParentLocale {
     val SUPPORTED = OPTIONS.map { it.code }
 
     fun getSetting(context: Context): String {
-        val raw = context.getSharedPreferences(PREF_FILE, Context.MODE_PRIVATE).getString(KEY_LANGUAGE, SYSTEM)
+        val raw = context.getSharedPreferences(PREF_FILE, Context.MODE_PRIVATE).getString(KEY_LANGUAGE, "vi")
         return normalizeSetting(raw)
     }
 
@@ -73,7 +73,7 @@ object ParentLocale {
         if (setting != SYSTEM) return setting
         val sys = systemLocale()
         val tag = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) sys.toLanguageTag() else "${sys.language}-${sys.country}"
-        return matchSupported(tag) ?: matchSupported(sys.language) ?: "en"
+        return matchSupported(tag) ?: matchSupported(sys.language) ?: "vi"
     }
 
     private fun systemLocale(): Locale {

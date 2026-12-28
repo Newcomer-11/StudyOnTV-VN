@@ -123,7 +123,7 @@ internal class RuntimeAccessibilityPolicy(
         if (!mentionsSelf) return false
         return className.contains("Uninstall", ignoreCase = true) ||
             className.contains("Delete", ignoreCase = true) ||
-            texts.any { it.contains("卸载") || it.contains("uninstall", ignoreCase = true) }
+            texts.any { it.contains("卸载") || it.contains("gỡ cài đặt", ignoreCase = true) || it.contains("uninstall", ignoreCase = true) }
     }
 
     override fun isHisenseVendor(manufacturer: String, brand: String, model: String): Boolean {

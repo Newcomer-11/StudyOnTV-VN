@@ -16,7 +16,7 @@ class ApkInstallerTest {
         assertNotNull(ApkInstaller.validateDownloadedSize(done = 0L, contentLength = 1000L))
         val truncated = ApkInstaller.validateDownloadedSize(done = 500L, contentLength = 1000L)
         assertNotNull(truncated)
-        assertTrue(truncated!!.contains("下载不完整"))
+        assertTrue(truncated!!.contains("Tải về chưa đầy đủ"))
 
         assertNull(ApkInstaller.validateDownloadedSize(done = 1000L, contentLength = 1000L))
         assertNull(ApkInstaller.validateDownloadedSize(done = 2048L, contentLength = -1L))
@@ -26,7 +26,7 @@ class ApkInstallerTest {
     fun checkLocalOnlyBlockedGuardsInstallAndDownload() {
         val blocked = ApkInstaller.checkLocalOnlyBlocked(localOnly = true)
         assertNotNull(blocked)
-        assertTrue(blocked!!.contains("EU Local-Only"))
+        assertTrue(blocked!!.contains("Local-Only"))
         assertNull(ApkInstaller.checkLocalOnlyBlocked(localOnly = false))
     }
 
@@ -38,7 +38,7 @@ class ApkInstallerTest {
 
         val rejected = ApkInstaller.signatureVerdict(setOf("aa"), setOf("bb"))
         assertNotNull(rejected)
-        assertTrue(rejected!!.contains("签名"))
+        assertTrue(rejected!!.contains("Chữ ký"))
     }
 
     @Test
@@ -85,8 +85,8 @@ class ApkInstallerTest {
         assertNull(ApkInstaller.packageMismatchError("com.studyontv.mobile", "com.studyontv.mobile"))
         val debugToRelease = ApkInstaller.packageMismatchError("com.studyontv.mobile.debug", "com.studyontv.mobile")
         assertNotNull(debugToRelease)
-        assertTrue(debugToRelease!!.contains("开发调试版"))
-        assertTrue(debugToRelease.contains("正式版"))
+        assertTrue(debugToRelease!!.contains("Debug"))
+        assertTrue(debugToRelease.contains("Release"))
 
         val crossFlavor = ApkInstaller.packageMismatchError("com.studyontv.mobile", "com.studyontv.tv")
         assertNotNull(crossFlavor)

@@ -87,7 +87,7 @@
       if (state.screen !== 'quiz' || !state.round || state.round.id !== round.id || state.round.nonce !== round.nonce) return;
       if (error) {
         state.busy = false;
-        if (String(error).indexOf('题目已更新') >= 0 || String(error).indexOf('round_missing') >= 0) {
+        if (String(error).indexOf('题目已更新') >= 0 || String(error).indexOf('Câu hỏi đã được cập nhật') >= 0 || String(error).indexOf('round_missing') >= 0) {
           app.clearRound();
           state.round = null;
           hideFeedback();
@@ -161,11 +161,11 @@
       if (app.readScope() === 'questionOptionsAnswer') {
         var spokenAnswer = written ? app.speakable(result.answerText || '')
           : (result.correctIndices || []).map(function (i) { return app.formatSpokenOption(item, i); }).join('，');
-        if (spokenAnswer) fbParts.push('正确答案：' + spokenAnswer);
+        if (spokenAnswer) fbParts.push(T('feedback.answerPrefix') + spokenAnswer);
       }
       var spokenTip = result.tip ? app.speakable(result.tip) : '';
-      if (spokenTip) fbParts.push('解析：' + spokenTip);
-      if (fbParts.length) app.nativeCall('readInLanguage', [fbParts.join('。'), item.language || '']);
+      if (spokenTip) fbParts.push(T('feedback.tipPrefix') + spokenTip);
+      if (fbParts.length) app.nativeCall('readInLanguage', [fbParts.join('. '), item.language || '']);
     }
     var fbRead = $('fbReadAloud');
     if (fbRead) fbRead.style.display = app.canRead() ? '' : 'none';
@@ -330,18 +330,18 @@
         var listenCorrect = (feedback.correctIndices || []).map(function (i) {
           return app.formatSpokenOption(readItem, i);
         }).join('，') || app.speakable(feedback.answerText || '');
-        if (listenCorrect) listenParts.push('正确答案：' + listenCorrect);
+        if (listenCorrect) listenParts.push(T('feedback.answerPrefix') + listenCorrect);
       }
       if (feedback.tip) {
         var listenTip = app.speakable(feedback.tip);
-        if (listenTip) listenParts.push('解析：' + listenTip);
+        if (listenTip) listenParts.push(T('feedback.tipPrefix') + listenTip);
       }
       if (listenParts.length) {
         rt.lastListenAttempt = null;
-        app.nativeCall('readInLanguage', [listenParts.join('。'), readItem.language || '']);
+        app.nativeCall('readInLanguage', [listenParts.join('. '), readItem.language || '']);
         return;
       }
-      if (!app.playListen(readItem)) app.toast('这道题的听力已经播放完 ' + app.listenCap(readItem) + ' 次');
+      if (!app.playListen(readItem)) app.toast(T('quiz.listenExhausted', { cap: app.listenCap(readItem) }));
       return;
     }
     // 作答后这一下就是「再读一遍」：题干 + 选项（按家长设置的朗读范围）+ 正确答案 + 解析
@@ -350,12 +350,12 @@
       if (app.readScope() === 'questionOptionsAnswer') {
         var correct = (feedback.correctIndices || []).map(function (i) {
           return app.formatSpokenOption(readItem, i);
-        }).join('，') || app.speakable(feedback.answerText || '');
-        if (correct) spoken = app.joinSpokenParts([spoken, '正确答案：' + correct], readItem);
+        }).join(', ') || app.speakable(feedback.answerText || '');
+        if (correct) spoken = app.joinSpokenParts([spoken, T('feedback.answerPrefix') + correct], readItem);
       }
       if (feedback.tip) {
         var fbManualTip = app.speakable(feedback.tip);
-        if (fbManualTip) spoken = app.joinSpokenParts([spoken, '解析：' + fbManualTip], readItem);
+        if (fbManualTip) spoken = app.joinSpokenParts([spoken, T('feedback.tipPrefix') + fbManualTip], readItem);
       }
     }
     rt.lastListenAttempt = null;

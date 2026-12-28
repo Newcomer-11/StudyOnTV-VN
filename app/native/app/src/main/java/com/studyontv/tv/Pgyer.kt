@@ -55,10 +55,10 @@ object Pgyer {
             connection.outputStream.use { it.write(form.toByteArray(Charsets.UTF_8)) }
             val code = connection.responseCode
             val text = (if (code in 200..299) connection.inputStream else connection.errorStream)?.use { it.readBytes().toString(Charsets.UTF_8) }.orEmpty()
-            require(code in 200..299) { "蒲公英返回 HTTP $code" }
-            require(text.length < 1_000_000) { "蒲公英响应过大" }
+            require(code in 200..299) { "Pgyer trả về HTTP $code" }
+            require(text.length < 1_000_000) { "Phản hồi Pgyer quá lớn" }
             val root = JSONObject(text)
-            require(root.optInt("code", 0) == 0) { root.optString("message").ifEmpty { "蒲公英检查更新失败" } }
+            require(root.optInt("code", 0) == 0) { root.optString("message").ifEmpty { "Kiểm tra cập nhật Pgyer thất bại" } }
             val data = root.optJSONObject("data") ?: return null
             if (!data.optBoolean("haveNewVersion", false)) return null
             val version = data.optString("version").trim().removePrefix("v")
@@ -67,12 +67,12 @@ object Pgyer {
                 .replaceFirst("http://", "https://")
             val validPgyerUrl = url.startsWith("https://$PRIMARY_HOST/app/installUpdate/") ||
                 url.startsWith("https://$FALLBACK_HOST/app/installUpdate/")
-            require(validPgyerUrl) { "蒲公英没有返回可用的安装地址" }
+            require(validPgyerUrl) { "Pgyer không trả về liên kết cài đặt khả dụng" }
             if (host == FALLBACK_HOST && url.startsWith("https://$PRIMARY_HOST/")) {
                 url = url.replaceFirst("https://$PRIMARY_HOST/", "https://$FALLBACK_HOST/")
             }
             val notes = data.optString("releaseNote").ifEmpty { "Update" }
-            val sourceLabel = if (host == PRIMARY_HOST) "蒲公英" else "蒲公英备用"
+            val sourceLabel = if (host == PRIMARY_HOST) "Pgyer" else "Pgyer dự phòng"
             Diag.info("Update", "Pgyer($host) found v$version build=${data.optString("build")} force=${data.optBoolean("needForceUpdate")}")
             return Updater.Info(version, current, data.optBoolean("needForceUpdate", false),
                 notes, url, data.optString("sha256", ""), source = sourceLabel)
@@ -112,9 +112,9 @@ object Pgyer {
             val code = connection.responseCode
             val text = (if (code in 200..299) connection.inputStream else connection.errorStream)
                 ?.use { it.readBytes().toString(Charsets.UTF_8) }.orEmpty()
-            require(code in 200..299) { "蒲公英返回 HTTP $code" }
+            require(code in 200..299) { "Pgyer trả về HTTP $code" }
             val root = JSONObject(text)
-            require(root.optInt("code", 0) == 0) { root.optString("message").ifEmpty { "蒲公英内核检查失败" } }
+            require(root.optInt("code", 0) == 0) { root.optString("message").ifEmpty { "Kiểm tra lõi Pgyer thất bại" } }
             val data = root.optJSONObject("data") ?: return null
             if (!data.optBoolean("haveNewVersion", false)) return null
             val version = data.optString("version").trim().removePrefix("v").removePrefix("V")
@@ -126,12 +126,12 @@ object Pgyer {
             var url = data.optString("downloadURL").trim().replaceFirst("http://", "https://")
             val valid = url.startsWith("https://$PRIMARY_HOST/app/installUpdate/") ||
                 url.startsWith("https://$FALLBACK_HOST/app/installUpdate/")
-            require(valid) { "蒲公英未返回有效热更包地址" }
+            require(valid) { "Pgyer không trả về liên kết gói cập nhật nóng hợp lệ" }
             if (host == FALLBACK_HOST && url.startsWith("https://$PRIMARY_HOST/")) {
                 url = url.replaceFirst("https://$PRIMARY_HOST/", "https://$FALLBACK_HOST/")
             }
             val (minApi, maxApi) = RuntimeVerify.parseHostApiRange(notes) ?: (1 to 1)
-            val sourceLabel = if (host == PRIMARY_HOST) "蒲公英" else "蒲公英备用"
+            val sourceLabel = if (host == PRIMARY_HOST) "Pgyer" else "Pgyer dự phòng"
             return RuntimeVerify.RuntimeRelease(
                 version = version,
                 code = buildCode,

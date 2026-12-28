@@ -15,7 +15,7 @@ for(let i=0;i<bank.items.length;i++){
  assert.equal(after.type,before.type);
  assert.equal(after.difficulty,before.difficulty??2);
  // 判断题的选项固定为「正确 / 错误」，题库里可以省略
- assert.deepEqual(after.a,before.a??(before.type==='boolean'?['正确','错误']:undefined));
+ assert.deepEqual(after.a,before.a??(before.type==='boolean'?['Đúng','Sai']:undefined));
  assert.equal(after.k,before.k);
  assert.deepEqual(after.correctIndices,before.correctIndices);
  assert.deepEqual(after.answers,before.answers);
@@ -66,8 +66,8 @@ const mixed=normalizeBank([
 ]);
 assert.equal(mixed.items.length,2);
 assert.deepEqual(mixed.issues.map(i=>i.index),[2,3]);
-assert.match(mixed.issues[0].reason,/题干/);
-assert.match(mixed.issues[1].reason,/选项和答案/);
+assert.match(mixed.issues[0].reason,/nội dung câu hỏi/i);
+assert.match(mixed.issues[1].reason,/lựa chọn và đáp án/i);
 
 // 11. 常见外层包装
 assert.equal(normalizeBank({version:2,items:[{question:'a',options:['x','y'],answer:'A'}]}).items.length,1);
@@ -159,12 +159,12 @@ const listenOnly=normalizeBank([
  {listen:'   ',options:['x','y'],answer:'A'}
 ]);
 assert.equal(listenOnly.items.length,2);
-assert.equal(listenOnly.items[0].q,'听录音作答');
+assert.equal(listenOnly.items[0].q,'Nghe âm thanh và trả lời');
 assert.equal(listenOnly.items[0].listen,'How are you?');
-assert.equal(listenOnly.items[1].q,'听录音作答');
+assert.equal(listenOnly.items[1].q,'Nghe âm thanh và trả lời');
 assert.equal(listenOnly.items[1].listen,'apple');
 assert.equal(listenOnly.issues.length,1);
 assert.equal(listenOnly.issues[0].index,3);
-assert.match(listenOnly.issues[0].reason,/题干/);
+assert.match(listenOnly.issues[0].reason,/nội dung câu hỏi/i);
 
 console.log('question-import tests passed');

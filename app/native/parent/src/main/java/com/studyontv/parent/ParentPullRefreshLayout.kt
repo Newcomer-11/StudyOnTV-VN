@@ -33,7 +33,7 @@ internal class ParentPullRefreshLayout(
         orientation = VERTICAL
         setBackgroundColor(p.bg)
         headerView = TextView(context).apply {
-            text = "下拉刷新"
+            text = "Kéo xuống để làm mới"
             textSize = 12.5f
             gravity = Gravity.CENTER
             setTextColor(p.textMuted)
@@ -49,11 +49,11 @@ internal class ParentPullRefreshLayout(
     fun setRefreshing(active: Boolean) {
         refreshing = active
         if (active) {
-            headerView.text = "正在扫描设备…"
+            headerView.text = "Đang quét thiết bị…"
             setHeaderHeight(ParentUi.dp(context, 40))
         } else {
             pulling = false
-            headerView.text = "下拉刷新"
+            headerView.text = "Kéo xuống để làm mới"
             setHeaderHeight(0)
         }
     }
@@ -90,7 +90,7 @@ internal class ParentPullRefreshLayout(
             MotionEvent.ACTION_MOVE -> {
                 val dy = ((ev.y - downY) * 0.5f).toInt().coerceIn(0, maxPullPx)
                 setHeaderHeight(dy)
-                headerView.text = if (dy >= triggerPx) "松开扫描设备" else "下拉刷新"
+                headerView.text = if (dy >= triggerPx) "Thả ra để quét thiết bị" else "Kéo xuống để làm mới"
                 return true
             }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {

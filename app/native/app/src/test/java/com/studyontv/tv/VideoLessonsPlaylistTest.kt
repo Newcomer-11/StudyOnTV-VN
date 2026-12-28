@@ -60,6 +60,6 @@ class VideoLessonsPlaylistTest {
         assertEquals("aple", formatChildWrongAnswer(textQ, JSONObject().put("text", "  aple  ")))
 
         val subjQ = JSONObject().put("type", "subjective")
-        assertEquals("[手写/拍照作答]", formatChildWrongAnswer(subjQ, JSONObject().put("drawing", "/api/media/abc.png")))
+        assertEquals("[Bài làm viết tay / chụp ảnh]", formatChildWrongAnswer(subjQ, JSONObject().put("drawing", "/api/media/abc.png")))
     }
 }

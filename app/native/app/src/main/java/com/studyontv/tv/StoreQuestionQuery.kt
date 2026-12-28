@@ -30,7 +30,7 @@ internal fun LocalStore.answeredImpl(id: String, correct: Boolean, child: String
 }
 
 internal fun LocalStore.idsInBankImpl(bank: String): List<String> {
-    require(bank.isNotBlank()) { "请选择题库" }
+    require(bank.isNotBlank()) { "Vui lòng chọn bộ đề" }
     val ids = mutableListOf<String>()
     readableDatabase.rawQuery("SELECT id FROM questions WHERE bank=?", arrayOf(bank)).use { cursor ->
         while (cursor.moveToNext()) ids.add(cursor.getString(0))
@@ -278,7 +278,7 @@ internal fun LocalStore.readQuestions(sql: String, args: Array<String>): JSONArr
                 .put("tip", c.getString(c.getColumnIndexOrThrow("tip")) ?: "")
                 .put("subject", c.getString(c.getColumnIndexOrThrow("subject")) ?: "")
                 .put("level", c.getString(c.getColumnIndexOrThrow("level")) ?: "")
-                .put("bank", (c.getString(c.getColumnIndexOrThrow("bank")) ?: "").ifBlank { item.optString("bank").ifBlank { "默认题库" } })
+                .put("bank", (c.getString(c.getColumnIndexOrThrow("bank")) ?: "").ifBlank { item.optString("bank").ifBlank { "Bộ đề mặc định" } })
                 .put("enabled", c.getInt(c.getColumnIndexOrThrow("enabled")) != 0)
                 .put("stats", JSONObject().put("presented", c.getInt(c.getColumnIndexOrThrow("presented")))
                     .put("answered", c.getInt(c.getColumnIndexOrThrow("answered_count")))
@@ -381,7 +381,7 @@ internal class QuestionMetaAccumulator {
 
     fun add(rawBank: String?, rawSubject: String?, rawLevel: String?, isEnabled: Boolean, isWrong: Boolean) {
         total++
-        val bank = (rawBank ?: "").ifBlank { "默认题库" }
+        val bank = (rawBank ?: "").ifBlank { "Bộ đề mặc định" }
         banks.add(bank)
         (rawSubject ?: "").takeIf { it.isNotBlank() }?.let { subjects.add(it) }
         (rawLevel ?: "").takeIf { it.isNotBlank() }?.let { levels.add(it) }

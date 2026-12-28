@@ -31,7 +31,7 @@ import org.json.JSONObject
  * 无需启动完整 WebView 面板，单次远程指令仅约 300 字节。
  */
 object ParentQuickActions {
-    private val REMINDER_PRESETS = listOf("该休息了", "准备吃饭", "做完题再看")
+    private val REMINDER_PRESETS = listOf("Đến giờ nghỉ rồi", "Chuẩn bị ăn cơm", "Làm xong bài rồi xem tiếp nhé")
 
     sealed class QuickTarget {
         data class Lan(val dev: ParentHomeRuntimeView.SavedDev) : QuickTarget()
@@ -67,7 +67,7 @@ object ParentQuickActions {
         action: String,
         minutes: Int = 0,
         untilShutdown: Boolean = false,
-        successLabel: String = "已执行",
+        successLabel: String = "Đã thực hiện",
         context: Context? = null
     ): QuickResult {
         val body = buildRemotePayload(action, minutes, untilShutdown)
@@ -78,7 +78,7 @@ object ParentQuickActions {
                 JSONObject(raw.message).optJSONObject("learning")?.optString("reason").orEmpty()
             } catch (_: Exception) { "" }
             if (reason == "schedule") {
-                return QuickResult(true, "已存入 ${minutes} 分钟，当前不在可看时段")
+                return QuickResult(true, "Đã cộng ${minutes} phút (hiện ngoài khung giờ được xem)")
             }
         }
         return QuickResult(true, successLabel)
@@ -93,9 +93,9 @@ object ParentQuickActions {
         context: Context? = null
     ): QuickResult {
         val body = buildReminderPayload(rawMessage, durationSeconds, speak)
-            ?: return QuickResult(false, "请输入提醒内容")
+            ?: return QuickResult(false, "Vui lòng nhập nội dung nhắc nhở")
         val raw = sendPost(bridge, target, "/api/reminder", body, context)
-        return if (raw.ok) QuickResult(true, "提醒已发送") else raw
+        return if (raw.ok) QuickResult(true, "Đã gửi nhắc nhở") else raw
     }
 
     private fun sendPost(
@@ -107,7 +107,7 @@ object ParentQuickActions {
     ): QuickResult = when (target) {
         is QuickTarget.Remote -> {
             if (bridge.env.localOnly) {
-                QuickResult(false, "仅本地隐私版不支持远程连接")
+                QuickResult(false, "Bản riêng tư Local-Only không hỗ trợ kết nối từ xa")
             } else {
                 val res = ParentRemoteTunnel.invokeSingleApi(
                     bridge = bridge,
@@ -122,7 +122,7 @@ object ParentQuickActions {
                 if (res.ok) {
                     QuickResult(true, res.body)
                 } else {
-                    val errText = extractErrorMessage(res.body).ifBlank { res.error.ifBlank { "操作失败" } }
+                    val errText = extractErrorMessage(res.body).ifBlank { res.error.ifBlank { "Thao tác thất bại" } }
                     QuickResult(false, errText)
                 }
             }
@@ -130,7 +130,7 @@ object ParentQuickActions {
         is QuickTarget.Lan -> {
             val token = bridge.getSessionToken(target.dev.id).trim()
             if (token.isEmpty()) {
-                QuickResult(false, "请先登录设备后台", needsLogin = true)
+                QuickResult(false, "Vui lòng đăng nhập bảng quản trị thiết bị trước", needsLogin = true)
             } else {
                 val req = JSONObject()
                     .put("method", "POST")
@@ -145,18 +145,18 @@ object ParentQuickActions {
                     .put("body", bodyJson)
                     .toString()
                 val rawResp = try { bridge.httpRequest(req) } catch (e: Exception) {
-                    return QuickResult(false, (e.message ?: "连接失败").take(80))
+                    return QuickResult(false, (e.message ?: "Kết nối thất bại").take(80))
                 }
                 val obj = try { JSONObject(rawResp) } catch (_: Exception) {
-                    return QuickResult(false, "设备返回异常")
+                    return QuickResult(false, "Thiết bị phản hồi bất thường")
                 }
                 val status = obj.optInt("status", 0)
                 val respBody = obj.optString("body")
                 when {
                     status in 200..299 -> QuickResult(true, respBody)
-                    status == 401 || status == 403 -> QuickResult(false, "请先登录设备后台", needsLogin = true)
+                    status == 401 || status == 403 -> QuickResult(false, "Vui lòng đăng nhập bảng quản trị thiết bị trước", needsLogin = true)
                     else -> {
-                        val err = extractErrorMessage(respBody).ifBlank { obj.optString("error").ifBlank { "操作失败" } }
+                        val err = extractErrorMessage(respBody).ifBlank { obj.optString("error").ifBlank { "Thao tác thất bại" } }
                         QuickResult(false, err)
                     }
                 }
@@ -215,7 +215,7 @@ object ParentQuickActions {
             btn.setTextColor(p.textMuted)
             Thread({
                 val res = try { work() } catch (e: Exception) {
-                    QuickResult(false, (e.message ?: "操作失败").take(60))
+                    QuickResult(false, (e.message ?: "Thao tác thất bại").take(60))
                 }
                 activity.runOnUiThread {
                     if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread
@@ -230,22 +230,22 @@ object ParentQuickActions {
             }, "sotv-quick-action").apply { isDaemon = true }.start()
         }
 
-        row.addView(makePill("+15分", 0) { btn ->
-            runAsync(btn, "+15分") {
-                executeRemoteAction(bridge, target, "credit", minutes = 15, successLabel = "已加 15 分钟", context = activity)
+        row.addView(makePill("+15 phút", 0) { btn ->
+            runAsync(btn, "+15 phút") {
+                executeRemoteAction(bridge, target, "credit", minutes = 15, successLabel = "Đã thêm 15 phút", context = activity)
             }
         })
-        row.addView(makePill("解锁30分", 6) { btn ->
-            runAsync(btn, "解锁30分") {
-                executeRemoteAction(bridge, target, "unlock", minutes = 30, successLabel = "已解锁 30 分钟", context = activity)
+        row.addView(makePill("Mở 30 phút", 6) { btn ->
+            runAsync(btn, "Mở 30 phút") {
+                executeRemoteAction(bridge, target, "unlock", minutes = 30, successLabel = "Đã mở khóa 30 phút", context = activity)
             }
         })
-        row.addView(makePill("锁屏", 6) { btn ->
-            runAsync(btn, "锁屏") {
-                executeRemoteAction(bridge, target, "lock", minutes = 0, successLabel = "已立即锁屏", context = activity)
+        row.addView(makePill("Khóa màn hình", 6) { btn ->
+            runAsync(btn, "Khóa màn hình") {
+                executeRemoteAction(bridge, target, "lock", minutes = 0, successLabel = "Đã khóa màn hình ngay", context = activity)
             }
         })
-        row.addView(makePill("提醒", 6) {
+        row.addView(makePill("Nhắc nhở", 6) {
             showReminderSheet(activity, bridge, p, target)
         })
         return row
@@ -254,9 +254,9 @@ object ParentQuickActions {
     fun runCancelOverride(activity: Activity, bridge: ParentHostBridge, target: QuickTarget) {
         Thread({
             val res = try {
-                executeRemoteAction(bridge, target, "cancel", minutes = 0, successLabel = "已恢复按规则管控", context = activity)
+                executeRemoteAction(bridge, target, "cancel", minutes = 0, successLabel = "Đã khôi phục quản lý theo quy tắc", context = activity)
             } catch (e: Exception) {
-                QuickResult(false, (e.message ?: "操作失败").take(60))
+                QuickResult(false, (e.message ?: "Thao tác thất bại").take(60))
             }
             activity.runOnUiThread {
                 if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread
@@ -312,7 +312,7 @@ object ParentQuickActions {
             }
         })
         card.addView(TextView(activity).apply {
-            text = "发送屏幕提醒"
+            text = "Gửi nhắc nhở lên màn hình"
             textSize = 16f
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(p.textPrimary)
@@ -368,7 +368,7 @@ object ParentQuickActions {
             gravity = Gravity.CENTER_VERTICAL
         }
         val input = EditText(activity).apply {
-            hint = "自定义提醒文字"
+            hint = "Nhập nội dung nhắc nhở tùy chỉnh"
             setHintTextColor(p.textMuted)
             setTextColor(p.textPrimary)
             textSize = 14.5f
@@ -391,7 +391,7 @@ object ParentQuickActions {
             } else false
         }
         val sendBtn = TextView(activity).apply {
-            text = "发送"
+            text = "Gửi"
             textSize = 14f
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(p.primaryFg)

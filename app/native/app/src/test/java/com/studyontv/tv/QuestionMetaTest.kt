@@ -137,7 +137,7 @@ class QuestionMetaTest {
         assertEquals(0, c1Meta.getInt("activeScopeCount"))
 
         val c1BankStats = c1Meta.getJSONObject("bankStats")
-        val defaultStat = c1BankStats.getJSONObject("默认题库")
+        val defaultStat = c1BankStats.getJSONObject("Bộ đề mặc định")
         assertEquals(1, defaultStat.getInt("total"))
         assertEquals(1, defaultStat.getInt("enabled"))
         assertEquals(1, defaultStat.getInt("wrong"))
@@ -160,7 +160,7 @@ class QuestionMetaTest {
 
         // 按年级选学科 + 默认题库（空串归一化）：忽略遗留 quizSubjects，命中空串题库的启用数学题
         val c3Config = JSONObject()
-            .put("quizBanks", JSONArray(listOf("默认题库")))
+            .put("quizBanks", JSONArray(listOf("Bộ đề mặc định")))
             .put("quizSubjects", JSONArray(listOf("英语")))
             .put("gradeSubjects", JSONObject().put("二年级", JSONArray(listOf("数学"))))
         val c3Meta = computeMeta(rows, "c1", c3Config)
@@ -169,7 +169,7 @@ class QuestionMetaTest {
         // 已删除的旧题库回退为全库（与 pickDeck / effectiveBanks 口径一致）
         val staleFilter = buildQuestionMetaScopeFilter(
             JSONObject().put("quizBanks", JSONArray(listOf("已删题库"))),
-            setOf("默认题库", "二年级数学", "英语词汇")
+            setOf("Bộ đề mặc định", "二年级数学", "英语词汇")
         )
         assertTrue(staleFilter.clause.isEmpty())
         assertEquals(4, computeMeta(rows, "c1", JSONObject().put("quizBanks", JSONArray(listOf("已删题库")))).getInt("activeScopeCount"))

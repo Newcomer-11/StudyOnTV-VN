@@ -63,7 +63,7 @@ export default function AiGenerateDialog({open,onOpenChange,sessionId,onOpenImpo
   topic:'',
   subject:'',
   level:'',
-  bank:'默认题库',
+  bank:'Bộ đề mặc định',
   types:{single:true,multiple:true,boolean:true,text:true,subjective:false} as Record<string,boolean>,
   count:10,
   difficulty:'mixed',
@@ -78,7 +78,7 @@ export default function AiGenerateDialog({open,onOpenChange,sessionId,onOpenImpo
  const grading=useQuery({queryKey:['grading',sessionId],queryFn:()=>api('/api/grading'),enabled:open});
  const metaQuery=useQuery({queryKey:['bank-meta',sessionId],queryFn:()=>api('/api/questions/meta'),enabled:open,staleTime:30000});
  const meta=metaQuery.data||{banks:[],subjects:[],levels:[],wrong:0};
- const bankOptions=Array.from(new Set([...(meta.banks||[]),aiForm.bank||'默认题库'].filter(Boolean))) as string[];
+ const bankOptions=Array.from(new Set([...(meta.banks||[]),aiForm.bank||'Bộ đề mặc định'].filter(Boolean))) as string[];
  const subjectOptions=(meta.subjects||[]).filter(Boolean) as string[];
  const levelOptions=(meta.levels||[]).filter(Boolean) as string[];
  const configured=!!(grading.data?.endpoint&&grading.data?.model&&(grading.data?.hasKey||grading.data?.provider==='ollama'||grading.data?.provider==='custom'));
@@ -107,7 +107,7 @@ export default function AiGenerateDialog({open,onOpenChange,sessionId,onOpenImpo
   mutationFn:(items:any[])=>api('/api/questions','POST',{items}),
   onSuccess:(r:any,items:any[])=>{
    const prevBanks=Array.isArray(meta.banks)?meta.banks:[];
-   const savedBanks=Array.from(new Set(items.map((q:any)=>String(q?.bank||'').trim()||'默认题库')));
+   const savedBanks=Array.from(new Set(items.map((q:any)=>String(q?.bank||'').trim()||'Bộ đề mặc định')));
    const message=t('bank.t024', { p1: r.added });
    client.invalidateQueries({queryKey:['bank']});
    client.invalidateQueries({queryKey:['bank-meta']});
@@ -127,7 +127,7 @@ export default function AiGenerateDialog({open,onOpenChange,sessionId,onOpenImpo
   try{
    const fallbackSubject=aiForm.subject.trim();
    const fallbackLevel=aiForm.level.trim();
-   const fallbackBank=aiForm.bank.trim()||'默认题库';
+   const fallbackBank=aiForm.bank.trim()||'Bộ đề mặc định';
    const result=await api('/api/questions/generate','POST',{
     fromWrongBook:aiForm.fromWrongBook,
     topic:aiForm.topic.trim(),
@@ -163,7 +163,7 @@ export default function AiGenerateDialog({open,onOpenChange,sessionId,onOpenImpo
 
  const base=resolveAgentBaseUrl();
  const scopeDesc=[aiForm.level.trim(),aiForm.subject.trim(),aiForm.topic.trim()].filter(Boolean).join(' · ')||t('bank.t032');
- const agentPrompt=`请给「题了个题」出 ${aiForm.count} 道题，范围：${scopeDesc}${aiForm.fromWrongBook?t('bank.t033'):''}。\n只返回 JSON：{"items":[{"type":"single","q":"题干","a":["选项A","选项B"],"k":1,"difficulty":2,"subject":"${aiForm.subject.trim()||t('bank.t002')}","level":"${aiForm.level.trim()||t('bank.t034')}","bank":"${aiForm.bank.trim()||'默认题库'}","tip":"解析"}]}\ntype 可用 single / multiple（correctIndices）/ boolean（a 固定 ["正确","错误"]，k 0 或 1）/ text（answers）/ subjective（modelAnswer、rubric）。\n难度 1-5，题干不要 HTML。完整字段和示例：https://github.com/chadyi/StudyOnTV/blob/main/docs/question-format.md`;
+ const agentPrompt=`Hãy tạo ${aiForm.count} câu hỏi bằng tiếng Việt cho StudyOnTV, phạm vi: ${scopeDesc}${aiForm.fromWrongBook?t('bank.t033'):''}.\nChỉ trả về JSON: {"items":[{"type":"single","q":"Nội dung câu hỏi","a":["Đáp án A","Đáp án B"],"k":1,"difficulty":2,"subject":"${aiForm.subject.trim()||t('bank.t002')}","level":"${aiForm.level.trim()||t('bank.t034')}","bank":"${aiForm.bank.trim()||'Bộ đề mặc định'}","tip":"Giải thích ngắn gọn"}]}\ntype hỗ trợ: single / multiple (correctIndices) / boolean (a cố định ["Đúng","Sai"], k là 0 hoặc 1) / text (answers) / subjective (modelAnswer, rubric).\nĐộ khó 1-5, không dùng thẻ HTML trong đề bài. Định dạng chi tiết: https://github.com/chadyi/StudyOnTV/blob/main/docs/question-format.md`;
  const jsonPrompt=agentPrompt+t('bank.t035', { p1: base });
  const aiSelected=aiItems.filter((q:any)=>q.include).length;
 
@@ -195,7 +195,7 @@ export default function AiGenerateDialog({open,onOpenChange,sessionId,onOpenImpo
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
        <button
         type="button"
-        onClick={()=>setAiForm(f=>({...f,fromWrongBook:true,bank:f.bank==='默认题库'?t('bank.t023'):f.bank}))}
+        onClick={()=>setAiForm(f=>({...f,fromWrongBook:true,bank:f.bank==='Bộ đề mặc định'?t('bank.t023'):f.bank}))}
         className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-3 text-left transition-colors ${aiForm.fromWrongBook?'border-primary bg-primary/5 ring-1 ring-primary/30':'border-border/70 hover:bg-muted/40'}`}
        >
         <span className="flex items-center gap-1.5 text-sm font-semibold">{t('bank.t042')}</span>
@@ -263,10 +263,10 @@ export default function AiGenerateDialog({open,onOpenChange,sessionId,onOpenImpo
         {manualBank?(
          <div className="flex items-center gap-1.5">
           <Input id="ai-bank" autoFocus placeholder={t('bank.t209')} value={aiForm.bank} onChange={e=>setAiForm({...aiForm,bank:e.target.value})}/>
-          <Button type="button" size="sm" variant="ghost" className="shrink-0 px-2" onClick={()=>{setManualBank(false);if(!aiForm.bank.trim())setAiForm(f=>({...f,bank:meta.banks?.[0]||'默认题库'}));}}>{t('bank.t210')}</Button>
+          <Button type="button" size="sm" variant="ghost" className="shrink-0 px-2" onClick={()=>{setManualBank(false);if(!aiForm.bank.trim())setAiForm(f=>({...f,bank:meta.banks?.[0]||'Bộ đề mặc định'}));}}>{t('bank.t210')}</Button>
          </div>
         ):(
-         <Select value={aiForm.bank||'默认题库'} onValueChange={v=>{if(v===NEW_BANK){setManualBank(true);setAiForm(f=>({...f,bank:''}));}else{setAiForm(f=>({...f,bank:v}));}}}>
+         <Select value={aiForm.bank||'Bộ đề mặc định'} onValueChange={v=>{if(v===NEW_BANK){setManualBank(true);setAiForm(f=>({...f,bank:''}));}else{setAiForm(f=>({...f,bank:v}));}}}>
           <SelectTrigger id="ai-bank" aria-label={t('bank.t050')} className="w-full"><SelectValue placeholder={t('bank.t211')}/></SelectTrigger>
           <SelectContent>
            {bankOptions.map(bank=><SelectItem key={bank} value={bank}>{bank}</SelectItem>)}
@@ -294,7 +294,7 @@ export default function AiGenerateDialog({open,onOpenChange,sessionId,onOpenImpo
       </FieldGroup>
       {aiError&&<FieldError>{aiError}</FieldError>}
      </FieldGroup>:<>
-      <Toolbar className="mb-3 flex-wrap gap-2"><ToolbarGroup><span className="text-xs text-muted-foreground">{aiItems.length} {t('bank.t067')}{aiForm.bank.trim()||'默认题库'}」</span></ToolbarGroup><ToolbarGroup className="ms-auto"><Button size="sm" variant="ghost" onClick={()=>setAiItems([])}>{t('bank.t068')}</Button></ToolbarGroup></Toolbar>
+      <Toolbar className="mb-3 flex-wrap gap-2"><ToolbarGroup><span className="text-xs text-muted-foreground">{aiItems.length} {t('bank.t067')}{aiForm.bank.trim()||'Bộ đề mặc định'}」</span></ToolbarGroup><ToolbarGroup className="ms-auto"><Button size="sm" variant="ghost" onClick={()=>setAiItems([])}>{t('bank.t068')}</Button></ToolbarGroup></Toolbar>
       <FieldGroup className="gap-2.5">
        {aiItems.map((q:any,i:number)=>{
         const choiceOpts=['single','multiple'].includes(q.type)&&Array.isArray(q.a)?q.a:[];
@@ -343,7 +343,7 @@ export default function AiGenerateDialog({open,onOpenChange,sessionId,onOpenImpo
    </div>
    <DialogFooter className="border-t px-5 py-3">
     {aiTab==='api'&&aiItems.length===0&&<><Button variant="outline" onClick={()=>onOpenChange(false)} disabled={aiLoading}>{t('common.t001')}</Button><Button onClick={generate} disabled={aiLoading||!configured}>{aiLoading?t('bank.t090'):aiForm.fromWrongBook?t('bank.t091'):t('bank.t092')}</Button></>}
-    {aiTab==='api'&&aiItems.length>0&&<><Button variant="outline" className="me-auto" onClick={()=>setAiItems([])} disabled={saveGenerated.isPending}>{t('bank.t068')}</Button><Button disabled={!aiSelected||saveGenerated.isPending} onClick={()=>{const fbBank=aiForm.bank.trim()||'默认题库',fbSubj=aiForm.subject.trim(),fbLvl=aiForm.level.trim();saveGenerated.mutate(aiItems.filter((q:any)=>q.include).map(({include,...q}:any)=>({...q,bank:q.bank||fbBank,subject:q.subject||fbSubj,level:q.level||fbLvl})));}}>{saveGenerated.isPending?t('common.t002'):t('bank.t093', { p1: aiSelected })}</Button></>}
+    {aiTab==='api'&&aiItems.length>0&&<><Button variant="outline" className="me-auto" onClick={()=>setAiItems([])} disabled={saveGenerated.isPending}>{t('bank.t068')}</Button><Button disabled={!aiSelected||saveGenerated.isPending} onClick={()=>{const fbBank=aiForm.bank.trim()||'Bộ đề mặc định',fbSubj=aiForm.subject.trim(),fbLvl=aiForm.level.trim();saveGenerated.mutate(aiItems.filter((q:any)=>q.include).map(({include,...q}:any)=>({...q,bank:q.bank||fbBank,subject:q.subject||fbSubj,level:q.level||fbLvl})));}}>{saveGenerated.isPending?t('common.t002'):t('bank.t093', { p1: aiSelected })}</Button></>}
     {aiTab==='agent'&&<Button variant="outline" onClick={()=>onOpenChange(false)}>{t('bank.t094')}</Button>}
    </DialogFooter>
   </DialogContent>

@@ -211,7 +211,7 @@ object RuntimeTvTextInput {
                 setPadding(dp(64), dp(36), dp(64), dp(24))
             }
             root.addView(TextView(activity).apply {
-                text = if (passwordMode) "家长验证" else "填写答案"
+                text = if (passwordMode) "Xác minh phụ huynh" else "Nhập đáp án"
                 textSize = 26f
                 setTextColor(fg)
                 typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
@@ -228,7 +228,7 @@ object RuntimeTvTextInput {
             }
 
             val input = EditText(activity).apply {
-                hint = if (passwordMode) "输入家长管理密码" else "用遥控器或输入法填写答案，完成后选择“确定”"
+                hint = if (passwordMode) "Nhập mật khẩu quản trị phụ huynh" else "Dùng điều khiển hoặc bàn phím nhập đáp án, xong chọn «Xác nhận»"
                 inputType = if (passwordMode) InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
                 else InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
                 imeOptions = EditorInfo.IME_ACTION_DONE or EditorInfo.IME_FLAG_NO_EXTRACT_UI
@@ -299,9 +299,9 @@ object RuntimeTvTextInput {
                 }
                 row.addView(btn, LinearLayout.LayoutParams(-2, -2).apply { leftMargin = dp(8); rightMargin = dp(8) })
             }
-            addBtn(if (passwordMode) "验证解锁" else "确定", true) { finishWith(save = true) }
-            addBtn("清空", false) { edit?.setText("") }
-            addBtn("取消", false) { finishWith(save = false) }
+            addBtn(if (passwordMode) "Xác minh mở khóa" else "Xác nhận", true) { finishWith(save = true) }
+            addBtn("Xóa hết", false) { edit?.setText("") }
+            addBtn("Hủy", false) { finishWith(save = false) }
             root.addView(row, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(20) })
 
             scroll.addView(root, LinearLayout.LayoutParams(-1, -2))

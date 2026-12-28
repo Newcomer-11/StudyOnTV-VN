@@ -13,10 +13,10 @@ class SpacedRepetitionTest {
     fun ankiIntervalsProgressAcrossAgainHardGoodAndEasy() {
         val fresh = SpacedRepetition.State()
         val labels0 = SpacedRepetition.previewLabels(fresh)
-        assertEquals("10分钟", labels0.getString("again"))
-        assertEquals("1天", labels0.getString("hard"))
-        assertEquals("1天", labels0.getString("good"))
-        assertEquals("4天", labels0.getString("easy"))
+        assertEquals("10 phút", labels0.getString("again"))
+        assertEquals("1 ngày", labels0.getString("hard"))
+        assertEquals("1 ngày", labels0.getString("good"))
+        assertEquals("4 ngày", labels0.getString("easy"))
 
         val step1 = SpacedRepetition.next(fresh, 4, 1_000_000L)
         assertEquals(1, step1.repetitions)

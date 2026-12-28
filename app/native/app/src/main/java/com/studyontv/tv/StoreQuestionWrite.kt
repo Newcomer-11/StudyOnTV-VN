@@ -8,55 +8,55 @@ import java.util.UUID
 
 internal fun LocalStore.upsertQuestionImpl(item: JSONObject): String {
     val listen = item.optString("listen").trim()
-    val stem = item.optString("q").trim().ifEmpty { if (listen.isNotEmpty()) "听录音作答" else "" }
-    require(stem.isNotEmpty() && stem.length <= 10000) { "请填写题干" }
+    val stem = item.optString("q").trim().ifEmpty { if (listen.isNotEmpty()) "Nghe âm thanh và trả lời" else "" }
+    require(stem.isNotEmpty() && stem.length <= 10000) { "Vui lòng nhập nội dung câu hỏi" }
     val type = item.optString("type", "single")
-    require(type in listOf("single", "multiple", "boolean", "text", "subjective")) { "不支持此题型" }
-    val options = if (type == "boolean") JSONArray(listOf("正确", "错误")) else item.optJSONArray("a") ?: JSONArray()
+    require(type in listOf("single", "multiple", "boolean", "text", "subjective")) { "Không hỗ trợ dạng câu hỏi này" }
+    val options = if (type == "boolean") JSONArray(listOf("Đúng", "Sai")) else item.optJSONArray("a") ?: JSONArray()
     val rawOptionImages = item.optJSONArray("optionImages")
     val normalizedOptionImages: JSONArray? = if (rawOptionImages != null) {
-        require(rawOptionImages.length() <= 8) { "选项配图不能超过 8 张" }
+        require(rawOptionImages.length() <= 8) { "Hình ảnh lựa chọn không quá 8 ảnh" }
         JSONArray().also { arr ->
             for (i in 0 until rawOptionImages.length()) {
                 val img = rawOptionImages.optString(i).trim()
-                arr.put(if (img.isEmpty()) "" else MediaStore.normalizeImageRef(mediaDir, img, label = "选项 ${'A' + i} 配图"))
+                arr.put(if (img.isEmpty()) "" else MediaStore.normalizeImageRef(mediaDir, img, label = "Hình lựa chọn ${'A' + i}"))
             }
         }
     } else null
     if (type != "text" && type != "subjective") {
-        require(options.length() in 2..8) { "需要 2–8 个选项" }
+        require(options.length() in 2..8) { "Cần từ 2–8 lựa chọn" }
         for (i in 0 until options.length()) {
             val optImg = normalizedOptionImages?.optString(i).orEmpty()
-            require(options.getString(i).isNotBlank() || optImg.isNotEmpty()) { "选项不能为空" }
+            require(options.getString(i).isNotBlank() || optImg.isNotEmpty()) { "Lựa chọn không được để trống" }
         }
     }
     val indices = if (type == "multiple") item.optJSONArray("correctIndices") ?: JSONArray()
         else JSONArray().put(item.optInt("k", -1))
     if (type != "text" && type != "subjective") {
-        require(indices.length() > 0) { "请选择正确答案" }
-        for (i in 0 until indices.length()) require(indices.getInt(i) in 0 until options.length()) { "答案序号超出选项范围" }
+        require(indices.length() > 0) { "Vui lòng chọn đáp án đúng" }
+        for (i in 0 until indices.length()) require(indices.getInt(i) in 0 until options.length()) { "Chỉ số đáp án vượt quá số lựa chọn" }
     } else if (type == "text") {
         val answers = item.optJSONArray("answers") ?: JSONArray()
-        require(answers.length() > 0) { "填空题需要至少一个可接受的答案" }
-        for (i in 0 until answers.length()) require(answers.getString(i).isNotBlank()) { "答案不能为空" }
+        require(answers.length() > 0) { "Câu điền khuyết cần ít nhất một đáp án chấp nhận được" }
+        for (i in 0 until answers.length()) require(answers.getString(i).isNotBlank()) { "Đáp án không được để trống" }
     }
     val difficulty = item.optInt("difficulty", 2)
-    require(difficulty in 1..5) { "难度需要为 1–5 星" }
+    require(difficulty in 1..5) { "Độ khó phải từ 1–5 sao" }
     val id = item.optString("id").ifEmpty { "q_" + UUID.randomUUID().toString() }
     val details = JSONObject(item.toString()).put("type", type).put("q", stem)
     details.remove("stats")
     if (normalizedOptionImages != null) details.put("optionImages", normalizedOptionImages) else details.remove("optionImages")
-    val bank = item.optString("bank", "默认题库").trim()
-    require(bank.isNotEmpty() && bank.length <= 64) { "题库名称需要 1–64 个字" }
+    val bank = item.optString("bank", "Bộ đề mặc định").trim()
+    require(bank.isNotEmpty() && bank.length <= 64) { "Tên bộ đề phải dài 1–64 ký tự" }
     details.put("bank", bank)
     val rawImage = item.optString("image").trim()
-    details.put("image", if (rawImage.isEmpty()) "" else MediaStore.normalizeImageRef(mediaDir, rawImage, label = "图片"))
+    details.put("image", if (rawImage.isEmpty()) "" else MediaStore.normalizeImageRef(mediaDir, rawImage, label = "Hình ảnh"))
     val rawAudio = item.optString("audio").trim()
-    require(rawAudio.isEmpty() || ((rawAudio.startsWith("https://") || rawAudio.startsWith("http://")) && rawAudio.length <= 2048)) { "图片或音频地址无效" }
+    require(rawAudio.isEmpty() || ((rawAudio.startsWith("https://") || rawAudio.startsWith("http://")) && rawAudio.length <= 2048)) { "Địa chỉ hình ảnh hoặc âm thanh không hợp lệ" }
     details.put("audio", rawAudio)
     // 听力题：listen 只交给朗读，屏幕上不显示，与音频地址二选一
-    require(listen.isEmpty() || listen.length <= 1000) { "听力文本不能超过 1000 字" }
-    require(listen.isEmpty() || rawAudio.isEmpty()) { "听力文本和音频地址只能二选一" }
+    require(listen.isEmpty() || listen.length <= 1000) { "Văn bản bài nghe không quá 1000 ký tự" }
+    require(listen.isEmpty() || rawAudio.isEmpty()) { "Chỉ được chọn một trong hai: văn bản bài nghe hoặc tệp âm thanh" }
     details.put("listen", listen)
     if (listen.isEmpty()) {
         details.remove("listenTimes"); details.remove("listenRequired"); details.remove("listenRate")
@@ -68,12 +68,12 @@ internal fun LocalStore.upsertQuestionImpl(item: JSONObject): String {
     }
     if (item.has("images")) {
         val rawImages = item.optJSONArray("images") ?: JSONArray()
-        require(rawImages.length() <= 4) { "每道题最多支持 4 张配图" }
+        require(rawImages.length() <= 4) { "Mỗi câu hỏi tối đa 4 hình minh họa" }
         val validImages = JSONArray()
         for (i in 0 until rawImages.length()) {
             val value = rawImages.optString(i).trim()
             if (value.isEmpty()) continue
-            validImages.put(MediaStore.normalizeImageRef(mediaDir, value, label = "第 ${i + 1} 张配图"))
+            validImages.put(MediaStore.normalizeImageRef(mediaDir, value, label = "Hình minh họa thứ ${i + 1}"))
         }
         details.put("images", validImages)
         if (details.optString("image").isEmpty() && validImages.length() > 0) {
@@ -81,12 +81,12 @@ internal fun LocalStore.upsertQuestionImpl(item: JSONObject): String {
         }
     }
     val language = item.optString("language", "zh-CN")
-    require(language in SpeechReader.LANGUAGES) { "朗读/识别语言需要为中文、粤语或英文，留空表示跟随系统" }
+    require(language in SpeechReader.LANGUAGES) { "Ngôn ngữ đọc/nhận diện phải là Tiếng Việt, Tiếng Anh hoặc Tiếng Trung (để trống = theo hệ thống)" }
     details.put("language", language)
     val enabled = if (!item.has("enabled") || item.optBoolean("enabled", true)) 1 else 0
     val createdAt = item.optLong("createdAt", System.currentTimeMillis())
     writableDatabase.insertWithOnConflict("questions", null, ContentValues().apply {
-        put("id", id); put("subject", item.optString("subject", "常识"))
+        put("id", id); put("subject", item.optString("subject", "Kiến thức chung"))
         put("level", item.optString("level", "")); put("difficulty", difficulty)
         put("stem", stem); put("options", options.toString()); put("answer", if (type == "text" || type == "subjective") 0 else indices.getInt(0))
         put("tip", item.optString("tip")); put("enabled", enabled); put("created_at", createdAt)
@@ -104,14 +104,14 @@ private fun stemKey(stem: String): String =
 /** 批量导入去重键：纯听力题结合 `listen` 文本生成复合键，防止多道「听录音作答」互相静默吞掉。 */
 internal fun questionDedupKey(rawStem: String, rawListen: String = ""): String {
     val listen = rawListen.trim()
-    val stem = rawStem.trim().ifEmpty { if (listen.isNotEmpty()) "听录音作答" else "" }
+    val stem = rawStem.trim().ifEmpty { if (listen.isNotEmpty()) "Nghe âm thanh và trả lời" else "" }
     val sk = stemKey(stem)
     val lk = stemKey(listen)
     return if (lk.isNotEmpty()) "$sk|$lk" else sk
 }
 
 internal fun LocalStore.importQuestionsImpl(items: JSONArray, skipDuplicates: Boolean): JSONObject {
-    require(items.length() in 1..50000) { "每次导入 1–50000 道题" }
+    require(items.length() in 1..50000) { "Mỗi lần nhập từ 1–50000 câu hỏi" }
     val db = writableDatabase
     val ids = HashSet<String>()
     val stems = HashSet<String>()
@@ -132,7 +132,7 @@ internal fun LocalStore.importQuestionsImpl(items: JSONArray, skipDuplicates: Bo
     db.beginTransaction()
     try {
         for (i in 0 until items.length()) {
-            val item = items.optJSONObject(i) ?: throw IllegalArgumentException("第 ${i + 1} 题：不是一条题目对象")
+            val item = items.optJSONObject(i) ?: throw IllegalArgumentException("Câu thứ ${i + 1}: không phải đối tượng câu hỏi hợp lệ")
             if (skipDuplicates) {
                 val id = item.optString("id")
                 val key = questionDedupKey(item.optString("q"), item.optString("listen"))
@@ -141,7 +141,7 @@ internal fun LocalStore.importQuestionsImpl(items: JSONArray, skipDuplicates: Bo
                 if (id.isNotEmpty()) ids.add(id)
             }
             try { upsertQuestion(item) } catch (e: IllegalArgumentException) {
-                throw IllegalArgumentException("第 ${i + 1} 题：${e.message}")
+                throw IllegalArgumentException("Câu thứ ${i + 1}: ${e.message}")
             }
             added++
         }

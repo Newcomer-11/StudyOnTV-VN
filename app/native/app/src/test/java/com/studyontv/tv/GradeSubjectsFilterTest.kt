@@ -27,14 +27,14 @@ class GradeSubjectsFilterTest {
             subjects = listOf("数学", "英语"),
             levels = listOf("三年级", "四年级"),
             selectedLevel = "三年级",
-            banks = listOf("默认题库"),
+            banks = listOf("Bộ đề mặc định"),
             gradeSubjects = emptyMap()
         )
         assertTrue(filter.clause.contains("questions.subject IN (?,?)"))
         assertTrue(filter.clause.contains("questions.level IN (?,?)"))
         assertTrue(filter.clause.contains("questions.level=?"))
         assertTrue(filter.clause.contains("questions.bank IN (?) OR questions.bank=''"))
-        assertEquals(listOf("数学", "英语", "三年级", "四年级", "三年级", "默认题库"), filter.args)
+        assertEquals(listOf("数学", "英语", "三年级", "四年级", "三年级", "Bộ đề mặc định"), filter.args)
     }
 
     @Test

@@ -7,7 +7,7 @@ import kotlin.math.ceil
 import kotlin.math.min
 
 internal fun LearningEngine.continueFeedbackImpl(): JSONObject {
-    require(time.left("feedback_deadline") == 0L) { "请先等待解析倒计时结束" }
+    require(time.left("feedback_deadline") == 0L) { "Vui lòng đợi hết thời gian xem giải thích" }
     val reviewId = try {
         JSONObject(store.get("feedback_result").ifEmpty { "{}" })
             .optJSONObject("result")?.optString("reviewId").orEmpty()
@@ -36,7 +36,7 @@ internal fun LearningEngine.skipPendingImpl(): JSONObject {
     val id = round.optString("pendingReview")
     if (id.isEmpty()) return JSONObject().put("pending", false).put("status", status())
     store.review(id)?.let {
-        it.put("state", "skipped").put("feedback", "孩子选择先跳过，等待家长处理").put("skippedAt", store.clockReading().millis)
+        it.put("state", "skipped").put("feedback", "Bé đã chọn bỏ qua, đang chờ phụ huynh xử lý").put("skippedAt", store.clockReading().millis)
         store.saveReview(it)
     }
     round.remove("pendingReview")
@@ -59,18 +59,18 @@ internal fun applyGradedHeldFeedback(
     val heldWrongReview = !result.optBoolean("correct") && hasFeedbackDeadline
     if (!wrongAnswerNext && !heldWrongReview) return false
     result.put("reviewId", reviewId).put("tip", listOf(
-        result.optString("tip"), "批改得分：$score 分", feedback.take(5000)
+        result.optString("tip"), "Điểm chấm: $score điểm", feedback.take(5000)
     ).filter { it.isNotBlank() }.joinToString("\n"))
     return true
 }
 
 internal fun LearningEngine.gradeImpl(reviewId: String, score: Double, feedback: String, source: String): JSONObject {
-    require(score.isFinite() && score in 0.0..100.0) { "分数需要在 0–100 之间" }
-    val review = store.review(reviewId) ?: throw IllegalArgumentException("待批题目不存在")
-    require(review.getString("state") != "skipped") { "这道题已被跳过，不再批改" }
+    require(score.isFinite() && score in 0.0..100.0) { "Điểm số phải từ 0–100" }
+    val review = store.review(reviewId) ?: throw IllegalArgumentException("Bài chờ chấm không tồn tại")
+    require(review.getString("state") != "skipped") { "Câu hỏi này đã bị bỏ qua, không cần chấm nữa" }
     if (review.getString("state") == "graded") return review
     val reviewChild = review.optString("child", LocalStore.DEFAULT_CHILD)
-    require(store.childExists(reviewChild)) { "该题目所属的孩子档案已删除" }
+    require(store.childExists(reviewChild)) { "Hồ sơ bé của câu hỏi này đã bị xóa" }
     val settings = JSONObject(store.get("grading_settings", "{}"))
     val threshold = settings.optDouble("passScore", 60.0)
     if (reviewChild != store.activeChild()) flushUsage()
@@ -82,7 +82,7 @@ internal fun LearningEngine.gradeImpl(reviewId: String, score: Double, feedback:
         store.withChild(reviewChild) {
             val quality = when { score < threshold -> 1; score >= 90 -> 5; score >= 75 -> 4; else -> 3 }
             val result = answer(review.getJSONObject("input"), score >= threshold, quality)
-            require(!result.has("error") && !result.has("blocked")) { "当前任务暂不可结算，请在可用时段重试" }
+            require(!result.has("error") && !result.has("blocked")) { "Nhiệm vụ hiện chưa thể hoàn tất, hãy thử lại trong khung giờ cho phép" }
             if (applyGradedHeldFeedback(result, reviewId, score, feedback, time.left("feedback_deadline") > 0L)) {
                 // 零秒自动切题或错题倒计时均保留批改反馈并带 reviewId，避免倒计时结束后漏清 review_feedback 重弹旧批改。
                 saveHeldFeedback(result, review.getJSONObject("question"))
@@ -103,13 +103,13 @@ internal fun formatChildWrongAnswer(question: JSONObject, input: JSONObject): St
     return when (type) {
         "text" -> input.optString("text").trim()
         "subjective" -> input.optString("text").trim().ifEmpty {
-            if (input.optString("drawing").isNotBlank()) "[手写/拍照作答]" else ""
+            if (input.optString("drawing").isNotBlank()) "[Bài làm viết tay / chụp ảnh]" else ""
         }
         "boolean" -> {
             val opts = question.optJSONArray("a")
             val sel = input.optJSONArray("selections")
             val idx = sel?.optInt(0, -1) ?: -1
-            if (idx >= 0) opts?.optString(idx)?.trim()?.ifEmpty { if (idx == 0) "正确" else "错误" } ?: "" else ""
+            if (idx >= 0) opts?.optString(idx)?.trim()?.ifEmpty { if (idx == 0) "Đúng" else "Sai" } ?: "" else ""
         }
         else -> {
             val opts = question.optJSONArray("a")
@@ -146,10 +146,10 @@ internal fun LearningEngine.answerImpl(input: JSONObject, verdict: Boolean?, qua
         put("quiz_generation", number("quiz_generation") + 1)
         val recovered = JSONObject().put("recovered", true).put("finished", false).put("correct", false)
             .put("correctIndices", JSONArray()).put("status", status())
-        if (!replaced) recovered.put("quizEmpty", true).put("quizEmptyMessage", "题库为空，请由家长添加题目")
+        if (!replaced) recovered.put("quizEmpty", true).put("quizEmptyMessage", "Ngân hàng đề đang trống, vui lòng nhờ phụ huynh thêm câu hỏi")
         return recovered
     }
-    require(input.getString("roundId") == round.getString("id") && input.getString("nonce") == round.getString("nonce")) { "题目已更新，请重新加载" }
+    require(input.getString("roundId") == round.getString("id") && input.getString("nonce") == round.getString("nonce")) { "Câu hỏi đã được cập nhật, vui lòng tải lại" }
     val st = status()
     val supervisionEnabled = store.config().optBoolean("supervisionEnabled", true)
     val voluntary = LearningEngine.isVoluntary(round, supervisionEnabled)
@@ -161,8 +161,8 @@ internal fun LearningEngine.answerImpl(input: JSONObject, verdict: Boolean?, qua
     val type = question.optString("type", "single")
     if (verdict == null && (type == "subjective" || input.optString("drawing").isNotEmpty())) {
         val rawDrawing = input.optString("drawing").trim()
-        require(input.optString("text").isNotBlank() || rawDrawing.isNotEmpty()) { "请先作答" }
-        require(MediaStore.isAllowedDrawingRef(rawDrawing, 2_000_000)) { "手写图片格式不正确或过大" }
+        require(input.optString("text").isNotBlank() || rawDrawing.isNotEmpty()) { "Vui lòng trả lời trước" }
+        require(MediaStore.isAllowedDrawingRef(rawDrawing, 2_000_000)) { "Ảnh viết tay không đúng định dạng hoặc quá lớn" }
         val savedDrawing = when {
             rawDrawing.isEmpty() -> ""
             MediaStore.isRasterMediaPath(rawDrawing) -> rawDrawing
@@ -174,7 +174,7 @@ internal fun LearningEngine.answerImpl(input: JSONObject, verdict: Boolean?, qua
         val id = UUID.randomUUID().toString()
         val review = JSONObject().put("id", id).put("state", "pending").put("ts", store.clockReading().millis)
             .put("child", store.activeChild())
-            .put("question", question).put("input", cleanInput).put("feedback", "等待批改")
+            .put("question", question).put("input", cleanInput).put("feedback", "Đang chờ chấm bài")
         val db = store.writableDatabase
         db.beginTransaction()
         try {
@@ -198,7 +198,7 @@ internal fun LearningEngine.answerImpl(input: JSONObject, verdict: Boolean?, qua
         rawText.isNotBlank() && (0 until accepted.length()).any { LearningEngine.matchesTextAnswer(rawText, accepted.getString(it)) }
     } else {
         val selections = input.getJSONArray("selections")
-        require(selections.length() > 0 && (0 until selections.length()).all { selections.getInt(it) in 0 until question.getJSONArray("a").length() }) { "请选择有效答案" }
+        require(selections.length() > 0 && (0 until selections.length()).all { selections.getInt(it) in 0 until question.getJSONArray("a").length() }) { "Vui lòng chọn đáp án hợp lệ" }
         indices(expected) == indices(selections)
     }
     val db = store.writableDatabase
@@ -283,7 +283,7 @@ internal fun LearningEngine.answerImpl(input: JSONObject, verdict: Boolean?, qua
                     store.logEvent("round_aborted", JSONObject().put("reason", "empty_bank").put("message", e.message ?: ""))
                     store.set("active_round", "")
                     put("quiz_generation", number("quiz_generation") + 1)
-                    result.put("quizEmpty", true).put("quizEmptyMessage", e.message ?: "题库为空，请由家长添加题目")
+                    result.put("quizEmpty", true).put("quizEmptyMessage", e.message ?: "Ngân hàng đề đang trống, vui lòng nhờ phụ huynh thêm câu hỏi")
                 }
             }
             if (!aborted) {

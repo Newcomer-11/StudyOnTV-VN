@@ -31,8 +31,8 @@ object TvProvisioner {
         val pgyerKey: String,
         val manifestKey: String
     ) {
-        TV("电视 / 盒子版", PKG_TV, "5c78c116f305ded2cd7f34edb69a70ec", "tv"),
-        MOBILE("手机 / 平板版", PKG_MOBILE, "9fa3ea546ca7601e842e3ead0be1679c", "mobile")
+        TV("Bản TV / Android Box", PKG_TV, "5c78c116f305ded2cd7f34edb69a70ec", "tv"),
+        MOBILE("Bản Điện thoại / Máy tính bảng", PKG_MOBILE, "9fa3ea546ca7601e842e3ead0be1679c", "mobile")
     }
 
     enum class StepState { RUNNING, OK, WARN, FAIL }
@@ -53,7 +53,7 @@ object TvProvisioner {
         val mobileInstalled: Boolean
     ) {
         val displayName: String
-            get() = listOf(brand, model).filter { it.isNotBlank() }.distinct().joinToString(" ").ifBlank { "安卓设备" }
+            get() = listOf(brand, model).filter { it.isNotBlank() }.distinct().joinToString(" ").ifBlank { "Thiết bị Android" }
     }
 
     data class InstallParseResult(
@@ -88,7 +88,7 @@ object TvProvisioner {
     internal fun mergeAccessibilityServices(existingRaw: String?, targetComponent: String): String {
         val cleanedTarget = targetComponent.trim()
         require(cleanedTarget.isNotEmpty() && cleanedTarget.matches(SAFE_A11Y_REGEX)) {
-            "无效无障碍组件名：$targetComponent"
+            "Tên thành phần Trợ năng không hợp lệ: $targetComponent"
         }
         val targetShort = toShortComponent(cleanedTarget)
         val result = ArrayList<String>()
@@ -191,7 +191,7 @@ object TvProvisioner {
         var okCount = 0
         var warnCount = 0
 
-        emit(listener, "connect", "连接设备（$ip）", StepState.RUNNING)
+        emit(listener, "connect", "Kết nối thiết bị ($ip)", StepState.RUNNING)
         val client = try {
             AdbClient.connect(
                 host = ip,
@@ -199,21 +199,21 @@ object TvProvisioner {
                 crypto = crypto,
                 onWaitingForApproval = {
                     listener.onWaitingForTvApproval(ip)
-                    emit(listener, "connect", "等待设备允许调试…", StepState.RUNNING, "请在设备弹窗点「一律允许」")
+                    emit(listener, "connect", "Đang chờ thiết bị cho phép gỡ lỗi…", StepState.RUNNING, "Hãy bấm «Luôn cho phép» trên hộp thoại của thiết bị")
                 }
             )
         } catch (e: Exception) {
-            val msg = e.message ?: "连接失败"
-            emit(listener, "connect", "连接设备失败", StepState.FAIL, msg)
+            val msg = e.message ?: "Kết nối thất bại"
+            emit(listener, "connect", "Kết nối thiết bị thất bại", StepState.FAIL, msg)
             return ProvisionResult(false, "", null, null, 0, 0, msg)
         }
 
         var uploadedTmpApk = false
         try {
-            emit(listener, "connect", "已连接设备", StepState.OK)
+            emit(listener, "connect", "Đã kết nối thiết bị", StepState.OK)
 
             // 1. 探测设备型号、SDK 与已安装形态
-            emit(listener, "probe", "识别设备", StepState.RUNNING)
+            emit(listener, "probe", "Nhận diện thiết bị", StepState.RUNNING)
             deviceInfo = probeDeviceInfo(client)
             val resolvedPair = if (mode == Mode.INSTALL_AND_CONFIGURE && apkFile == null && apkResolver != null) {
                 apkResolver(deviceInfo)
@@ -224,31 +224,31 @@ object TvProvisioner {
             val effectiveFlavor = resolvedPair.second
             val targetPkg = resolveTargetPackage(mode, effectiveFlavor, deviceInfo)
             if (targetPkg == null) {
-                val msg = "设备未安装「题了个题」，请选「安装并配权限」"
-                emit(listener, "probe", "未找到应用", StepState.FAIL, msg)
+                val msg = "Thiết bị chưa cài StudyOnTV, hãy chọn «Cài đặt & Cấp quyền»"
+                emit(listener, "probe", "Không tìm thấy ứng dụng", StepState.FAIL, msg)
                 return ProvisionResult(false, "", deviceInfo, null, 0, 0, msg)
             }
-            val flavorLabel = if (targetPkg == PKG_TV) "电视版" else "手机/平板版"
-            emit(listener, "probe", "已识别：${deviceInfo.displayName}", StepState.OK, "$flavorLabel · Android API ${deviceInfo.sdk}")
+            val flavorLabel = if (targetPkg == PKG_TV) "Bản TV" else "Bản Điện thoại/Máy tính bảng"
+            emit(listener, "probe", "Đã nhận diện: ${deviceInfo.displayName}", StepState.OK, "$flavorLabel · Android API ${deviceInfo.sdk}")
 
             // 2. 推送并安装 APK（安装/升级模式）
             if (mode == Mode.INSTALL_AND_CONFIGURE) {
-                val localApk = effectiveApk ?: throw IOException("缺少安装包")
+                val localApk = effectiveApk ?: throw IOException("Thiếu gói cài đặt")
                 val sizeMb = String.format(Locale.US, "%.1f MB", localApk.length() / (1024.0 * 1024.0))
-                emit(listener, "push", "传送安装包（$sizeMb）", StepState.RUNNING, "0%")
+                emit(listener, "push", "Đang chuyển gói cài đặt ($sizeMb)", StepState.RUNNING, "0%")
                 client.pushFile(localApk, REMOTE_TMP_APK) { pct ->
-                    emit(listener, "push", "传送安装包（$sizeMb）", StepState.RUNNING, "$pct%")
+                    emit(listener, "push", "Đang chuyển gói cài đặt ($sizeMb)", StepState.RUNNING, "$pct%")
                 }
                 uploadedTmpApk = true
-                emit(listener, "push", "安装包已送达", StepState.OK)
+                emit(listener, "push", "Đã chuyển xong gói cài đặt", StepState.OK)
 
-                emit(listener, "install", "正在安装…", StepState.RUNNING)
+                emit(listener, "install", "Đang cài đặt…", StepState.RUNNING)
                 val parsed = parseInstallOutput(client.shell("pm install -r $REMOTE_TMP_APK", 150_000))
                 if (!parsed.success) {
-                    emit(listener, "install", "安装失败", StepState.FAIL, parsed.message)
+                    emit(listener, "install", "Cài đặt thất bại", StepState.FAIL, parsed.message)
                     return ProvisionResult(false, targetPkg, deviceInfo, null, okCount, warnCount, parsed.message)
                 }
-                emit(listener, "install", "安装完成", StepState.OK)
+                emit(listener, "install", "Cài đặt hoàn tất", StepState.OK)
                 okCount++
             }
 
@@ -265,7 +265,7 @@ object TvProvisioner {
                 }
                 if (isCommandOutputError(out)) {
                     warnCount++
-                    emit(listener, spec.id, spec.title, StepState.WARN, "系统限制，请手动开启")
+                    emit(listener, spec.id, spec.title, StepState.WARN, "Bị hệ thống giới hạn, vui lòng bật thủ công")
                 } else {
                     okCount++
                     emit(listener, spec.id, spec.title, StepState.OK)
@@ -282,7 +282,7 @@ object TvProvisioner {
             }
 
             // 4. 重启并启动应用（确保部分电视重新读取刚授予的 AppOps），再探测 /api/hello
-            emit(listener, "launch", "启动应用", StepState.RUNNING)
+            emit(listener, "launch", "Khởi chạy ứng dụng", StepState.RUNNING)
             try { client.shell("am force-stop $targetPkg", 10_000) } catch (_: Exception) {}
             val startOut = safeShell(client, "am start -n $targetPkg/$MAIN_ACTIVITY_CLASS")
             var discovered: LanNet.DiscoveredDevice? = null
@@ -293,23 +293,23 @@ object TvProvisioner {
             }
             if (discovered != null) {
                 okCount++
-                emit(listener, "launch", "已启动「${discovered.name}」", StepState.OK, "v${discovered.version}")
+                emit(listener, "launch", "Đã khởi chạy «${discovered.name}»", StepState.OK, "v${discovered.version}")
             } else if (isCommandOutputError(startOut)) {
                 warnCount++
-                emit(listener, "launch", "请在设备上手动打开「题了个题」", StepState.WARN)
+                emit(listener, "launch", "Vui lòng mở StudyOnTV thủ công trên thiết bị", StepState.WARN)
             } else {
-                emit(listener, "launch", "已启动，回首页扫描即可管理", StepState.OK)
+                emit(listener, "launch", "Đã khởi chạy, quay về Trang chủ quét để quản lý", StepState.OK)
             }
 
             val summary = if (warnCount == 0) {
-                "全部完成，建议关闭设备调试开关。"
+                "Hoàn tất tất cả, khuyên tắt công tắc gỡ lỗi trên thiết bị."
             } else {
-                "已完成（$warnCount 项需手动开启），建议关闭调试开关。"
+                "Đã hoàn tất ($warnCount mục cần bật thủ công), khuyên tắt công tắc gỡ lỗi."
             }
             return ProvisionResult(true, targetPkg, deviceInfo, discovered, okCount, warnCount, summary)
         } catch (e: Exception) {
-            val msg = e.message ?: "ADB 配置过程中断"
-            emit(listener, "error", "流程中断", StepState.FAIL, msg)
+            val msg = e.message ?: "Quá trình cấu hình ADB bị gián đoạn"
+            emit(listener, "error", "Quy trình bị gián đoạn", StepState.FAIL, msg)
             return ProvisionResult(false, "", deviceInfo, null, okCount, warnCount, msg)
         } finally {
             if (uploadedTmpApk) {

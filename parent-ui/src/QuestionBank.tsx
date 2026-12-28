@@ -188,7 +188,7 @@ export default function QuestionBank({
             rubric: q.rubric || '',
             subject: q.subject || '',
             level: q.level || '',
-            bank: q.bank || '默认题库',
+            bank: q.bank || 'Bộ đề mặc định',
             image: q.image || '',
             images: questionImages(q),
             audio: q.audio || '',
@@ -368,7 +368,7 @@ export default function QuestionBank({
       <BankEntryDialogs
         sessionId={sessionId}
         meta={meta}
-        defaultBank={filter.bank === 'all' ? '默认题库' : filter.bank}
+        defaultBank={filter.bank === 'all' ? 'Bộ đề mặc định' : filter.bank}
         form={form}
         importing={importing}
         marketOpen={marketOpen}

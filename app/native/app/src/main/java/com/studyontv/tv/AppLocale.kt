@@ -53,7 +53,7 @@ object AppLocale {
         } else {
             "${systemLocale.language}-${systemLocale.country}"
         }
-        return matchSupported(tag) ?: matchSupported(systemLocale.language) ?: "en"
+        return matchSupported(tag) ?: matchSupported(systemLocale.language) ?: "vi"
     }
 
     /** 当前设备生效的语言代码（供 WebView 与局域网接口读取）。 */

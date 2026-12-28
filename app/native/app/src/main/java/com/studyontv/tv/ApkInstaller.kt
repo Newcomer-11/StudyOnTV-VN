@@ -100,27 +100,27 @@ object ApkInstaller {
      */
     internal fun signatureVerdict(mine: Set<String>, theirs: Set<String>): String? {
         if (mine.isEmpty() || theirs.isEmpty()) return null
-        return if (mine.intersect(theirs).isEmpty()) "安装包签名与当前版本不一致，已拒绝" else null
+        return if (mine.intersect(theirs).isEmpty()) "Chữ ký gói cài đặt không khớp phiên bản hiện tại, đã từ chối" else null
     }
 
     internal fun validateSignatureSets(mine: Set<String>, theirs: Set<String>): String? =
         signatureVerdict(mine, theirs)
 
     internal fun checkLocalOnlyBlocked(localOnly: Boolean = LocalOnlyGuard.enabled): String? =
-        if (localOnly) "仅本地隐私版（EU Local-Only）已禁用应用内下载与安装" else null
+        if (localOnly) "Bản riêng tư Local-Only đã tắt tải và cài đặt trong ứng dụng" else null
 
     internal fun validateDownloadedSize(done: Long, contentLength: Long): String? = when {
-        done <= 0L -> "下载内容为空，请重试"
-        contentLength > 0L && done != contentLength -> "下载不完整（已接收 $done / $contentLength 字节），请重试"
+        done <= 0L -> "Nội dung tải về trống, vui lòng thử lại"
+        contentLength > 0L && done != contentLength -> "Tải về chưa đầy đủ (đã nhận $done / $contentLength byte), vui lòng thử lại"
         else -> null
     }
 
     internal fun packageMismatchError(currentPkg: String, archivePkg: String): String? {
         if (archivePkg == currentPkg) return null
         if (currentPkg.endsWith(".debug") && archivePkg == currentPkg.removeSuffix(".debug")) {
-            return "当前为开发调试版（$currentPkg），无法直接用正式版（$archivePkg）在线覆盖升级，请直接安装正式版 APK"
+            return "Đang dùng bản Debug ($currentPkg), không thể ghi đè trực tiếp bằng bản Release ($archivePkg); vui lòng cài file APK bản chính thức"
         }
-        return "安装包与本应用不符（当前 $currentPkg，安装包 $archivePkg）"
+        return "Gói cài đặt không khớp ứng dụng này (hiện tại $currentPkg, gói $archivePkg)"
     }
 
     /** 包名一致、版本更高、签名与当前安装的版本一致（无副作用，返回错误文案，null 表示通过） */
@@ -131,11 +131,11 @@ object ApkInstaller {
         } else {
             android.content.pm.PackageManager.GET_SIGNATURES
         }
-        val archive = ctx.packageManager.getPackageArchiveInfo(file.absolutePath, flags) ?: return "安装包损坏或不完整"
+        val archive = ctx.packageManager.getPackageArchiveInfo(file.absolutePath, flags) ?: return "Gói cài đặt bị hỏng hoặc không đầy đủ"
         archive.applicationInfo?.let { it.sourceDir = file.absolutePath; it.publicSourceDir = file.absolutePath }
         val current = ctx.packageManager.getPackageInfo(ctx.packageName, flags)
         packageMismatchError(ctx.packageName, archive.packageName.orEmpty())?.let { return it }
-        if (archive.versionCode <= current.versionCode) return "安装包版本不比当前新"
+        if (archive.versionCode <= current.versionCode) return "Phiên bản gói cài đặt không mới hơn bản hiện tại"
         val mine = signatures(current)
         val theirs = signatures(archive).ifEmpty { jarSignatures(file) }
         if (mine.isEmpty() || theirs.isEmpty()) {
@@ -186,18 +186,18 @@ object ApkInstaller {
             onSource(name)
             val file = downloadFrom(ctx, candidate, sha256, onProgress)
             if (file != null) { Prefs.setUpdateLastSource(ctx, name); return file }
-            if (lastError.contains("签名") || lastError.contains("校验")) android.util.Log.w("StudyOnTV", "Rejected update from $name: $lastError")
+            if (lastError.contains("chữ ký", ignoreCase = true) || lastError.contains("kiểm tra", ignoreCase = true) || lastError.contains("签名") || lastError.contains("校验")) android.util.Log.w("StudyOnTV", "Rejected update from $name: $lastError")
         }
         // #183：蒲公英 downloadURL 带有时效签名（?sig=...），缓存过期后会返回 HTML 网页；自动重新检查一次拿到新直链再试
-        if (url.contains("pgyer.com/", ignoreCase = true) && !lastError.contains("签名与当前版本不一致")) {
+        if (url.contains("pgyer.com/", ignoreCase = true) && !lastError.contains("Chữ ký gói cài đặt không khớp")) {
             val refreshed = try { Updater.checkNow(ctx).first } catch (_: Exception) { null }
             val freshUrl = refreshed?.url.orEmpty()
             if (freshUrl.isNotEmpty() && freshUrl != url) {
                 Diag.info("Update", "Pgyer download url refreshed after failure ($lastError), retrying")
                 lastError = ""
-                onSource("蒲公英（已刷新）")
+                onSource("Pgyer (đã làm mới)")
                 val retryFile = downloadFrom(ctx, freshUrl, refreshed?.sha256.orEmpty().ifEmpty { sha256 }, onProgress)
-                if (retryFile != null) { Prefs.setUpdateLastSource(ctx, "蒲公英"); return retryFile }
+                if (retryFile != null) { Prefs.setUpdateLastSource(ctx, "Pgyer"); return retryFile }
             }
         }
         return null
@@ -472,7 +472,7 @@ object ApkInstaller {
             if (sessionId >= 0) try { installer.abandonSession(sessionId) } catch (_: Exception) { }
             Prefs.setInstallSessionId(ctx, -1)
             Diag.warn("Install", "session install failed, falling back to ACTION_VIEW: ${e.javaClass.simpleName} ${e.message}")
-            lastError = "安装会话失败：" + (e.message ?: e.javaClass.simpleName).take(80)
+            lastError = "Phiên cài đặt thất bại: " + (e.message ?: e.javaClass.simpleName).take(80)
             return false
         }
     }
@@ -482,7 +482,7 @@ object ApkInstaller {
         checkLocalOnlyBlocked()?.let { lastError = it; return false }
         val file = targetFile?.takeIf { it.exists() && it.isFile && it.length() > 0L } ?: apkFile(ctx)
         if (!file.exists() || !file.isFile || file.length() <= 0L) {
-            lastError = "安装包已丢失，请重新下载"
+            lastError = "Gói cài đặt không còn tồn tại, vui lòng tải lại"
             return false
         }
         GateService.allowInstallPage()
@@ -538,7 +538,7 @@ object ApkInstaller {
             Diag.info("Install", "ACTION_VIEW installer started, uri=${if (public != null) "public-downloads" else "private-provider"}")
             true
         } catch (e: Exception) {
-            lastError = "这台电视没有可用的安装器，请用「手动下载」到电视上安装"
+            lastError = "TV này không có trình cài đặt khả dụng, hãy dùng «Tải thủ công» để cài"
             Diag.error("Install", "no installer activity", e)
             false
         }

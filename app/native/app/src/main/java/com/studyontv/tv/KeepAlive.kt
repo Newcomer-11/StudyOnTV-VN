@@ -58,35 +58,34 @@ object KeepAlive {
     fun brandTip(tv: Boolean): String? {
         val name = "${Build.MANUFACTURER} ${Build.BRAND}".lowercase()
         if (tv) return when {
-            name.contains("tcl") -> "TCL 电视：设置 → 应用 → 题了个题 → 自启动，开启「允许自启动」"
-            name.contains("hisense") || name.contains("vidaa") -> "海信电视：设置 → 应用管理 → 题了个题 → 权限 → 允许自启动"
-            name.contains("skyworth") || name.contains("coocaa") -> "创维 / 酷开：设置 → 应用 → 题了个题 → 自启动权限，设为允许"
-            // #141：HyperOS 电视有的版本把「应用管理」整个去掉了，家长找不到入口
-            name.contains("xiaomi") || name.contains("redmi") -> "小米 / Redmi 电视：设置 → 应用 → 应用管理 → 题了个题，允许自启动，省电策略设为「无限制」。新版系统没有「应用管理」入口时不用强求：本页「管控服务」「开机自启」正常即可，需要跳转时点下面的「打开系统设置」"
-            name.contains("changhong") -> "长虹电视：设置 → 应用管理 → 题了个题 → 允许后台运行"
-            name.contains("huawei") || name.contains("honor") -> "华为 / 荣耀智慧屏：设置 → 应用 → 应用启动管理 → 题了个题 → 手动管理，全部允许"
-            name.contains("sony") -> "索尼电视：设置 → 应用 → 题了个题 → 电池 → 不受限制"
-            name.contains("samsung") -> "三星电视：设置 → 应用 → 题了个题 → 电池 → 不受限制"
-            name.contains("lg") -> "LG 电视：设置 → 常规 → 应用 → 题了个题 → 电池 → 不限制"
-            name.contains("philips") -> "飞利浦电视：设置 → 应用 → 题了个题 → 自启动 / 后台运行，设为允许"
-            name.contains("sharp") -> "夏普电视：设置 → 应用管理 → 题了个题 → 自启动，设为允许"
-            name.contains("konka") -> "康佳电视：设置 → 应用 → 题了个题 → 自启动，设为允许"
-            name.contains("letv") -> "乐视电视：设置 → 应用管理 → 题了个题 → 自启动，设为允许"
+            name.contains("tcl") -> "TV TCL: Cài đặt → Ứng dụng → StudyOnTV → Tự khởi chạy, bật «Cho phép tự khởi chạy»"
+            name.contains("hisense") || name.contains("vidaa") -> "TV Hisense: Cài đặt → Quản lý ứng dụng → StudyOnTV → Quyền → Cho phép tự khởi chạy"
+            name.contains("skyworth") || name.contains("coocaa") -> "TV Skyworth / Coocaa: Cài đặt → Ứng dụng → StudyOnTV → Quyền tự khởi chạy → Cho phép"
+            name.contains("xiaomi") || name.contains("redmi") -> "TV Xiaomi / Redmi: Cài đặt → Ứng dụng → Quản lý ứng dụng → StudyOnTV, bật Tự khởi chạy và đặt tiết kiệm pin thành «Không giới hạn». Nếu phiên bản mới không có mục này, chỉ cần đảm bảo «Dịch vụ quản lý» và «Tự khởi chạy» đều ổn."
+            name.contains("changhong") -> "TV Changhong: Cài đặt → Quản lý ứng dụng → StudyOnTV → Cho phép chạy nền"
+            name.contains("huawei") || name.contains("honor") -> "TV Huawei / Honor: Cài đặt → Ứng dụng → Quản lý khởi chạy → StudyOnTV → Quản lý thủ công, bật tất cả"
+            name.contains("sony") -> "TV Sony: Cài đặt → Ứng dụng → StudyOnTV → Pin → Không hạn chế"
+            name.contains("samsung") -> "TV Samsung: Cài đặt → Ứng dụng → StudyOnTV → Pin → Không hạn chế"
+            name.contains("lg") -> "TV LG: Cài đặt → Chung → Ứng dụng → StudyOnTV → Pin → Không giới hạn"
+            name.contains("philips") -> "TV Philips: Cài đặt → Ứng dụng → StudyOnTV → Cho phép tự khởi chạy / chạy nền"
+            name.contains("sharp") -> "TV Sharp: Cài đặt → Quản lý ứng dụng → StudyOnTV → Cho phép tự khởi chạy"
+            name.contains("konka") -> "TV Konka: Cài đặt → Ứng dụng → StudyOnTV → Cho phép tự khởi chạy"
+            name.contains("letv") -> "TV LeTV: Cài đặt → Quản lý ứng dụng → StudyOnTV → Cho phép tự khởi chạy"
             else -> null
         }
         return when {
             name.contains("xiaomi") || name.contains("redmi") || name.contains("poco") ->
-                "小米 / Redmi / POCO 手机：设置 → 应用设置 → 应用管理 → 题了个题 → 自启动；省电策略 → 无限制"
+                "Điện thoại Xiaomi / Redmi / POCO: Cài đặt → Ứng dụng → Quản lý ứng dụng → StudyOnTV → Bật Tự khởi chạy; Tiết kiệm pin → Không giới hạn"
             name.contains("huawei") || name.contains("honor") ->
-                "华为 / 荣耀手机：① 设置 → 应用 → 应用启动管理 → 题了个题 → 手动管理，全部允许；② 设置 → 电池 → 更多电池设置 → 休眠时始终保持网络连接（避免灭屏后连不上）；③ 最近任务卡片下拉加锁"
+                "Điện thoại Huawei / Honor: (1) Cài đặt → Ứng dụng → Khởi chạy ứng dụng → StudyOnTV → Quản lý thủ công, bật hết; (2) Cài đặt → Pin → Khác → Luôn giữ kết nối mạng khi ngủ; (3) Khóa ứng dụng trong Đa nhiệm"
             name.contains("oppo") || name.contains("realme") || name.contains("oneplus") ->
-                "OPPO / realme / 一加：设置 → 应用 → 自启动管理 → 题了个题；电池 → 允许后台活动"
+                "OPPO / realme / OnePlus: Cài đặt → Ứng dụng → Quản lý tự khởi chạy → StudyOnTV; Pin → Cho phép hoạt động nền"
             name.contains("vivo") || name.contains("iqoo") ->
-                "vivo / iQOO：设置 → 应用与权限 → 权限管理 → 自启动 → 题了个题"
+                "vivo / iQOO: Cài đặt → Ứng dụng & quyền → Quản lý quyền → Tự khởi chạy → StudyOnTV"
             name.contains("samsung") ->
-                "三星手机：设置 → 电池 → 后台使用限制 → 从不休眠的应用，加入题了个题"
+                "Điện thoại Samsung: Cài đặt → Pin → Giới hạn sử dụng nền → Ứng dụng không bao giờ ngủ → Thêm StudyOnTV"
             name.contains("meizu") ->
-                "魅族手机：设置 → 应用管理 → 权限 → 后台管理 → 允许后台运行"
+                "Điện thoại Meizu: Cài đặt → Quản lý ứng dụng → Quyền → Quản lý nền → Cho phép chạy nền"
             else -> null
         }
     }

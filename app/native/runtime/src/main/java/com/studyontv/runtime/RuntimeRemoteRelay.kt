@@ -22,7 +22,7 @@ import java.util.concurrent.atomic.AtomicLong
  * EU 仅本地隐私版（localOnly = true）严格禁用且绝不外联。
  */
 object RuntimeRemoteRelay {
-    const val MAINTENANCE_MESSAGE = "正在维护中，请稍后再试。"
+    const val MAINTENANCE_MESSAGE = "Hệ thống đang bảo trì, vui lòng thử lại sau."
     private const val KV_KEY = "rt_secret_remote_relay"
     private const val HEARTBEAT_SEC = 30L
     private const val STALE_MS = 95_000L
@@ -404,7 +404,7 @@ object RuntimeRemoteRelay {
             override fun onClosed(code: Int, reason: String) {
                 try {
                     if (generation.get() != gen) return
-                    onSocketLost(gen, if (code == 4001) "连接已被新会话接管" else reason.ifBlank { "连接已断开" })
+                    onSocketLost(gen, if (code == 4001) "Kết nối đã được phiên mới tiếp quản" else reason.ifBlank { "Kết nối đã bị ngắt" })
                 } catch (_: Throwable) { }
             }
 
@@ -418,7 +418,7 @@ object RuntimeRemoteRelay {
         val ws = hostBridge.openWebSocket(relayUrl, "{}", listener)
         if (ws == null) {
             wsReady.countDown()
-            onSocketLost(gen, "无法连接中继服务器")
+            onSocketLost(gen, "Không thể kết nối máy chủ chuyển tiếp")
             return
         }
         activeWs = ws
@@ -439,19 +439,19 @@ object RuntimeRemoteRelay {
             backoffSec.set(2)
         }
         if (lastActivityAt > 0L && now - lastActivityAt > STALE_MS) {
-            onSocketLost(gen, "心跳超时")
+            onSocketLost(gen, "Quá thời gian chờ tín hiệu giữ kết nối")
             return
         }
         cleanupExpiredUploads(now)
         if (!ws.sendText("""{"t":"ping"}""")) {
-            onSocketLost(gen, "心跳发送失败")
+            onSocketLost(gen, "Gửi tín hiệu giữ kết nối thất bại")
         }
     }
 
     private fun classifyRelayFailure(errorMsg: String): RelayFailureKind {
         val m = errorMsg.trim().lowercase(Locale.US)
         if (m.isEmpty()) return RelayFailureKind.OTHER
-        if (m.contains("local_only") || m.contains("仅本地隐私版") || m.contains("新会话接管")) {
+        if (m.contains("local_only") || m.contains("local-only") || m.contains("仅本地隐私版") || m.contains("phiên mới tiếp quản") || m.contains("新会话接管")) {
             return RelayFailureKind.OTHER
         }
         if (m.contains("econnrefused") ||
@@ -468,10 +468,10 @@ object RuntimeRemoteRelay {
         }
         if (m.contains("timed out") ||
             m.contains("timeout") ||
-            m.contains("连接超时") ||
+            m.contains("Kết nối quá thời gian") ||
             m.contains("failed to connect") ||
             m.contains("unable to connect") ||
-            m.contains("无法连接中继服务器") ||
+            m.contains("Không thể kết nối máy chủ chuyển tiếp") ||
             m.contains("ehostunreach") ||
             m.contains("enetunreach") ||
             m.contains("no route to host") ||
@@ -632,7 +632,7 @@ object RuntimeRemoteRelay {
             "ready" -> {
                 val linkKey = ecdh.deriveLinkKey(keys.roomId, env.optString("pub"))
                 if (linkKey == null) {
-                    onSocketLost(gen, "密钥协商失败")
+                    onSocketLost(gen, "Thỏa thuận khóa thất bại")
                     return
                 }
                 activeLinkKey = linkKey

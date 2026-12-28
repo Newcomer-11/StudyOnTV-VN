@@ -369,7 +369,7 @@ open class MainActivity : Activity() {
         }
         val launchIntent = when {
             params.isCaptureEnabled && captureIntent != null -> captureIntent
-            captureIntent != null -> Intent.createChooser(pickIntent, "选择或拍摄照片").apply {
+            captureIntent != null -> Intent.createChooser(pickIntent, "Chọn hoặc chụp ảnh").apply {
                 putExtra(Intent.EXTRA_INITIAL_INTENTS, arrayOf(captureIntent))
             }
             else -> pickIntent
@@ -384,7 +384,7 @@ open class MainActivity : Activity() {
             pendingCameraUri = null
             fileChooserCallback = null
             cb.onReceiveValue(null)
-            android.widget.Toast.makeText(this, "当前设备无法打开相机或相册", android.widget.Toast.LENGTH_SHORT).show()
+            android.widget.Toast.makeText(this, "Thiết bị này không thể mở máy ảnh hoặc thư viện ảnh", android.widget.Toast.LENGTH_SHORT).show()
             false
         }
     }

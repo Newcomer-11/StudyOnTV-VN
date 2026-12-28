@@ -18,46 +18,46 @@ internal object RuntimeAiProtocol {
             JSONObject().put("id", id).put("name", name).put("baseUrl", base).put("model", model)
                 .put("visionModel", vision).put("note", note).put("keyUrl", keyUrl)
         )
-        p("deepseek", "DeepSeek", "https://api.deepseek.com/v1", "deepseek-flash", "deepseek-flash", "性价比高，支持文字与手写图片（开启“模型支持图像”）", "https://platform.deepseek.com/api_keys")
-        p("dashscope", "阿里云百炼（通义千问）", "https://dashscope.aliyuncs.com/compatible-mode/v1", "qwen3.8-flash", "qwen3.8-flash", "", "https://bailian.console.aliyun.com/?apiKey=1")
-        p("zhipu", "智谱 GLM", "https://open.bigmodel.cn/api/paas/v4", "glm-4.7-flash", "glm-4.6v-flash", "有免费模型", "https://open.bigmodel.cn/usercenter/apikeys")
-        p("moonshot", "月之暗面 Kimi", "https://api.moonshot.cn/v1", "kimi-k3.1-pro", "kimi-k3.1-pro", "", "https://platform.moonshot.cn/console/api-keys")
-        p("siliconflow", "硅基流动", "https://api.siliconflow.cn/v1", "Qwen/Qwen3-8B", "Qwen/Qwen3-VL-8B-Instruct", "", "https://cloud.siliconflow.cn/account/ak")
-        p("volcengine", "火山方舟（豆包）", "https://ark.cn-beijing.volces.com/api/v3", "doubao-seed-2-1-lite-260915", "doubao-seed-2-1-lite-260915", "模型名填写模型 ID（如 doubao-seed-2-1-lite-260915）；也兼容推理接入点 ID", "https://console.volcengine.com/ark")
+        p("deepseek", "DeepSeek", "https://api.deepseek.com/v1", "deepseek-flash", "deepseek-flash", "Chi phí thấp, hỗ trợ chữ và ảnh viết tay (bật «Hỗ trợ nhận diện ảnh»)", "https://platform.deepseek.com/api_keys")
+        p("dashscope", "Alibaba Cloud (Qwen)", "https://dashscope.aliyuncs.com/compatible-mode/v1", "qwen3.8-flash", "qwen3.8-flash", "", "https://bailian.console.aliyun.com/?apiKey=1")
+        p("zhipu", "Zhipu GLM", "https://open.bigmodel.cn/api/paas/v4", "glm-4.7-flash", "glm-4.6v-flash", "Có mô hình miễn phí", "https://open.bigmodel.cn/usercenter/apikeys")
+        p("moonshot", "Moonshot Kimi", "https://api.moonshot.cn/v1", "kimi-k3.1-pro", "kimi-k3.1-pro", "", "https://platform.moonshot.cn/console/api-keys")
+        p("siliconflow", "SiliconFlow", "https://api.siliconflow.cn/v1", "Qwen/Qwen3-8B", "Qwen/Qwen3-VL-8B-Instruct", "", "https://cloud.siliconflow.cn/account/ak")
+        p("volcengine", "Volcengine (Doubao)", "https://ark.cn-beijing.volces.com/api/v3", "doubao-seed-2-1-lite-260915", "doubao-seed-2-1-lite-260915", "Nhập Model ID (VD: doubao-seed-2-1-lite-260915) hoặc Endpoint ID", "https://console.volcengine.com/ark")
         p("openrouter", "OpenRouter", "https://openrouter.ai/api/v1", "openai/gpt-6-luna", "openai/gpt-6-luna", "", "https://openrouter.ai/keys")
         p("openai", "OpenAI", "https://api.openai.com/v1", "gpt-6-luna", "gpt-6-luna", "", "https://platform.openai.com/api-keys")
-        p("ollama", "本地 Ollama / LM Studio", "http://192.168.1.10:11434/v1", "qwen3:8b", "qwen3-vl:8b", "局域网内的电脑，地址改成那台电脑的 IP；无需 API Key")
-        p("custom", "自定义（OpenAI 兼容）", "", "", "")
+        p("ollama", "Ollama / LM Studio cục bộ", "http://192.168.1.10:11434/v1", "qwen3:8b", "qwen3-vl:8b", "Máy tính trong mạng LAN, đổi địa chỉ sang IP máy tính đó; không cần API Key")
+        p("custom", "Tùy chỉnh (Tương thích OpenAI)", "", "", "")
     }.toString()
 
     fun generatePrompts(req: AiPromptRequest): Pair<String, String> {
-        val labels = mapOf("single" to "单选", "multiple" to "多选", "boolean" to "判断", "text" to "填空", "subjective" to "主观题")
-        val system = """你是认真出题的中小学老师。只返回 JSON，不要 Markdown 代码块，不要解释。
-格式：{\"items\":[{\"type\":\"single\",\"q\":\"题干\",\"a\":[\"选项\",\"选项\"],\"k\":1,\"difficulty\":2,\"tip\":\"解析\"}]}
-type 只能是：single（单选，答案用 k 表示正确选项下标）、multiple（多选，用 correctIndices 数组）、boolean（判断，a 固定为 [\"正确\",\"错误\"]，k 为 0 或 1）、text（填空，用 answers 数组给出可接受答案）、subjective（主观题，用 modelAnswer 和 rubric）。
-每题必须有 q、type、difficulty（1-5）和完整答案；解析放在 tip，没有就填空字符串。题干和选项不要使用 HTML。
-涉及数学、物理、化学公式时，优先使用标准 LaTeX 语法（行内公式用 $...$，独立公式用 $$...$$，JSON 字符串中反斜杠需双写如 \\frac{1}{2}）；填空题 answers 仍给出学生可直接键入的纯文本答案（如 "1/2"、"3"）。"""
+        val labels = mapOf("single" to "Trắc nghiệm 1 đáp án", "multiple" to "Trắc nghiệm nhiều đáp án", "boolean" to "Đúng / Sai", "text" to "Điền khuyết", "subjective" to "Tự luận")
+        val system = """Bạn là giáo viên tiểu học/THCS tận tâm, soạn đề bằng tiếng Việt chuẩn xác, dễ hiểu. Chỉ trả về JSON, không kèm Markdown code block, không giải thích thừa.
+Định dạng: {"items":[{"type":"single","q":"Nội dung câu hỏi","a":["Đáp án A","Đáp án B"],"k":1,"difficulty":2,"tip":"Giải thích"}]}
+type chỉ được là: single (1 đáp án, dùng k là chỉ số đáp án đúng từ 0), multiple (nhiều đáp án, dùng mảng correctIndices), boolean (Đúng/Sai, a cố định ["Đúng","Sai"], k là 0 hoặc 1), text (điền khuyết, dùng mảng answers), subjective (tự luận, dùng modelAnswer và rubric).
+Mỗi câu bắt buộc có q, type, difficulty (1-5) và đáp án đầy đủ; giải thích đặt trong tip (nếu không cần thì để chuỗi rỗng). Không dùng thẻ HTML trong đề và lựa chọn.
+Với công thức Toán/Lý/Hóa, ưu tiên dùng LaTeX chuẩn (trong dòng $...$, riêng dòng $$...$$, viết hai dấu gạch chéo trong JSON như \\frac{1}{2}); riêng answers của câu điền khuyết vẫn dùng văn bản thuần học sinh gõ được (VD: "1/2", "3")."""
         val weakPrompt = if (req.weakQuestions.isEmpty()) "" else buildString {
-            append("\n以下是孩子近期出错的原题样本，请深入识别每题背后的核心概念与易错陷阱，")
-            append("生成【举一反三同考点变式巩固题】：严禁照抄原题题干或数字，必须换用全新数字、情境或逆向问法检验同一知识点，并在 tip 中写出简明分步解析：\n")
+            append("\nDưới đây là các câu hỏi bé làm sai gần đây. Hãy xác định đúng kiến thức cốt lõi và lỗi dễ mắc, ")
+            append("tạo các câu hỏi BIẾN THỂ CỦNG CỐ cùng dạng kiến thức: tuyệt đối không chép nguyên số hay đề cũ, hãy đổi số/ngữ cảnh hoặc hỏi ngược lại và viết giải thích từng bước ngắn gọn trong tip:\n")
             req.weakQuestions.forEachIndexed { idx, (qText, tipText) ->
-                append("${idx + 1}. 错题：").append(qText)
-                if (tipText.isNotEmpty()) append("（原题解析：").append(tipText).append("）")
+                append("${idx + 1}. Câu sai: ").append(qText)
+                if (tipText.isNotEmpty()) append(" (Giải thích gốc: ").append(tipText).append(")")
                 append('\n')
             }
         }
-        val difficultyDesc = if (req.difficulty == "mixed") "由易到难混合" else "${req.difficulty} 星"
+        val difficultyDesc = if (req.difficulty == "mixed") "trộn từ dễ đến khó" else "${req.difficulty} sao"
         val scopeHint = listOfNotNull(
-            req.subject.takeIf { it.isNotEmpty() }?.let { "科目：$it" },
-            req.level.takeIf { it.isNotEmpty() }?.let { "年级：$it" }
-        ).joinToString("，")
-        val user = "请出 ${req.count} 道题，范围：${req.topic}。" +
-            (if (scopeHint.isNotEmpty()) "$scopeHint。" else "") +
-            "题型：${req.types.joinToString("、") { labels[it] ?: it }}。难度：$difficultyDesc。" +
-            (if (req.extra.isNotEmpty()) "额外要求：${req.extra}。" else "") +
-            (if (!req.withTip) "不需要写解析。" else "每题附清晰易懂的解析。") +
+            req.subject.takeIf { it.isNotEmpty() }?.let { "Môn: $it" },
+            req.level.takeIf { it.isNotEmpty() }?.let { "Lớp: $it" }
+        ).joinToString(", ")
+        val user = "Hãy tạo ${req.count} câu hỏi bằng tiếng Việt, phạm vi: ${req.topic}. " +
+            (if (scopeHint.isNotEmpty()) "$scopeHint. " else "") +
+            "Dạng câu hỏi: ${req.types.joinToString(", ") { labels[it] ?: it }}. Độ khó: $difficultyDesc. " +
+            (if (req.extra.isNotEmpty()) "Yêu cầu thêm: ${req.extra}. " else "") +
+            (if (!req.withTip) "Không cần viết giải thích. " else "Mỗi câu kèm giải thích rõ ràng, dễ hiểu. ") +
             weakPrompt +
-            "只返回 JSON。"
+            "Chỉ trả về JSON."
         return system to user
     }
 
@@ -113,26 +113,26 @@ type 只能是：single（单选，答案用 k 表示正确选项下标）、mul
         val lower = detail.lowercase(Locale.US)
         return when {
             code == 402 || lower.contains("insufficient balance") || lower.contains("insufficient_quota") || lower.contains("exceeded your current quota") ->
-                "账户余额不足，请先到服务商平台充值后再试"
+                "Số dư tài khoản AI không đủ, vui lòng nạp thêm rồi thử lại"
             code == 401 || code == 403 || lower.contains("invalid_api_key") || lower.contains("incorrect api key") || lower.contains("authentication fails") ->
-                "API Key 无效或没有权限，请检查密钥是否填写正确"
+                "API Key không hợp lệ hoặc không có quyền truy cập, vui lòng kiểm tra lại"
             code == 404 || lower.contains("model_not_found") || lower.contains("does not exist") ->
-                "接口地址或模型名称不存在（HTTP $code），请检查接口地址（如 /v1）与模型名称"
+                "Địa chỉ API hoặc tên mô hình không tồn tại (HTTP $code), vui lòng kiểm tra URL (VD: /v1) và tên mô hình"
             code == 429 || lower.contains("rate limit") || lower.contains("too many requests") ->
-                "请求过于频繁或触发限流，请稍后再试"
+                "Gửi yêu cầu quá nhanh hoặc chạm giới hạn tốc độ, vui lòng thử lại sau"
             code == 400 && (
                 (lower.contains("messages.content.type") && lower.contains("'text'")) ||
                     (lower.contains("image_url") && (lower.contains("not support") || lower.contains("unknown variant") || lower.contains("invalid") || lower.contains("非法"))) ||
                     lower.contains("does not support image") ||
                     lower.contains("vision is not supported")
                 ) ->
-                "当前所选模型不支持识图，请在 AI 设置里换用视觉模型，或关闭「支持识图（手写批改）」"
+                "Mô hình hiện tại không hỗ trợ nhận diện ảnh; hãy chọn mô hình Vision hoặc tắt «Hỗ trợ ảnh (chấm viết tay)»"
             lower.contains("context length") || lower.contains("maximum context") ||
                 (lower.contains("token") && lower.contains("limit") && !lower.contains("max_tokens") && !lower.contains("max_completion_tokens")) ->
-                "输入内容过长，超出模型单次处理上限，请精简后再试"
+                "Nội dung gửi lên quá dài, vượt giới hạn mô hình; vui lòng rút gọn rồi thử lại"
             code in listOf(500, 502, 503, 504) || lower.contains("overloaded") || lower.contains("service unavailable") ->
-                "AI 服务暂时繁忙（HTTP $code），请稍后再试"
-            else -> "服务返回错误（HTTP $code）" + if (detail.isNotEmpty()) "：${detail.take(120)}" else ""
+                "Dịch vụ AI tạm thời bận (HTTP $code), vui lòng thử lại sau"
+            else -> "Dịch vụ trả về lỗi (HTTP $code)" + if (detail.isNotEmpty()) ": ${detail.take(120)}" else ""
         }
     }
 

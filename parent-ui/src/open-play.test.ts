@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 
 const bank:any=JSON.parse(readFileSync(new URL('../../data/banks/open-play.json',import.meta.url),'utf8'));
 const types=['single','multiple','boolean','text','subjective'];
-const languages=['','zh-CN','zh-HK','zh-TW','en-US','en-GB'];
+const languages=['','vi-VN','zh-CN','zh-HK','zh-TW','en-US','en-GB'];
 
 assert.equal(bank.version,2);
 assert.ok(Array.isArray(bank.items)&&bank.items.length>=1&&bank.items.length<=5000);

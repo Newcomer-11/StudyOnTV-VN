@@ -480,7 +480,7 @@ object RuntimeOsController {
                 setPadding(dp(24), dp(28), dp(24), dp(28))
             }
             val title = TextView(activity).apply {
-                text = "软件内核运行状态"
+                text = "Trạng thái lõi phần mềm"
                 setTextColor(Color.WHITE)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
                 paint.isFakeBoldText = true
@@ -492,7 +492,7 @@ object RuntimeOsController {
                 setPadding(0, dp(14), 0, dp(18))
             }
             val closeBtn = Button(activity).apply {
-                text = "关闭"
+                text = "Đóng"
                 isFocusable = true
                 setOnClickListener { activity.finish() }
             }

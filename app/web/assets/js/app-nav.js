@@ -155,7 +155,7 @@
     }
     if (action === 'play-listen' && state.round) {
       var listenTarget = state.round.studyPhase === 'memorize' && state.round.studyCards ? state.round.studyCards[state.cardIndex || 0] : state.round.question;
-      if (listenTarget && !app.playListen(listenTarget)) app.toast('这道题的听力已经播放完 ' + app.listenCap(listenTarget) + ' 次');
+      if (listenTarget && !app.playListen(listenTarget)) app.toast(T('quiz.listenExhausted', { cap: app.listenCap(listenTarget) }));
     }
     if (action === 'read-aloud') {
       if (app.readCardAloud()) return;

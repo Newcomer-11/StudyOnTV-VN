@@ -127,7 +127,7 @@ class LocalStoreBackupTest {
             assertEquals("https://example.com/ok.png", cleanedBroken.getJSONArray("images").getString(0))
             assertEquals(2, cleanedBroken.getJSONArray("optionImages").length())
             assertEquals("", cleanedBroken.getJSONArray("optionImages").getString(0))
-            assertEquals("（配图已失效）", cleanedBroken.getJSONArray("a").getString(0))
+            assertEquals("(Hình minh họa không còn khả dụng)", cleanedBroken.getJSONArray("a").getString(0))
             assertEquals("", cleanedBroken.getString("audio"))
         } finally {
             dir.deleteRecursively()

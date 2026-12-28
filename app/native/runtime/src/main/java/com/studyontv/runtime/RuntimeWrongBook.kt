@@ -50,7 +50,7 @@ internal object RuntimeWrongBook {
             parts.add("subject=${URLEncoder.encode(subject, "UTF-8")}")
         }
         if (level.isNotEmpty()) parts.add("level=${URLEncoder.encode(level, "UTF-8")}")
-        if (bank.isNotEmpty() && bank != "默认题库") parts.add("bank=${URLEncoder.encode(bank, "UTF-8")}")
+        if (bank.isNotEmpty() && bank != "Bộ đề mặc định") parts.add("bank=${URLEncoder.encode(bank, "UTF-8")}")
         if (keyword.isNotEmpty()) parts.add("search=${URLEncoder.encode(keyword, "UTF-8")}")
         return parts.joinToString("&")
     }
@@ -117,9 +117,9 @@ internal object RuntimeWrongBook {
                 }
                 if (!isMatch) continue
                 val subj = q.optString("subject").trim()
-                if (subject == UNCATEGORIZED && subj.isNotEmpty() && subj != "未分类") continue
-                val bankName = q.optString("bank").trim().ifEmpty { "默认题库" }
-                if (bank == "默认题库" && bankName != "默认题库") continue
+                if (subject == UNCATEGORIZED && subj.isNotEmpty() && subj != "Chưa phân loại") continue
+                val bankName = q.optString("bank").trim().ifEmpty { "Bộ đề mặc định" }
+                if (bank == "Bộ đề mặc định" && bankName != "Bộ đề mặc định") continue
 
                 val id = q.optString("id")
                 val wrongCount = (answered - correct).coerceAtLeast(if (lastCorrectIsFalse) 1 else 0)

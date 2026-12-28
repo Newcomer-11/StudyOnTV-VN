@@ -39,7 +39,7 @@ internal class RuntimeLanPolicy(
     override fun maxRememberedSessions(): Int = 8
 
     override fun validatePassword(password: String): String? =
-        if (password.length in 6..64) null else "管理密码需要 6–64 位"
+        if (password.length in 6..64) null else "Mật khẩu quản trị phải dài 6–64 ký tự"
 
     override fun allowedCorsOrigin(origin: String?): String? {
         if (origin == null || origin.isBlank()) return "*"
@@ -83,9 +83,9 @@ internal class RuntimeLanPolicy(
         }
         if (request.hasIntegration && !request.isDevice && !request.isParent) {
             val scope = integrationRequiredScope(request.method, request.path)
-                ?: return LanAccessDecision(403, "forbidden", "这个接口需要家长登录")
+                ?: return LanAccessDecision(403, "forbidden", "Chức năng này cần phụ huynh đăng nhập")
             if ((scope == "read" && !request.integrationRead) || (scope == "control" && !request.integrationControl)) {
-                return LanAccessDecision(403, "forbidden", "集成令牌没有这个权限")
+                return LanAccessDecision(403, "forbidden", "Token tích hợp không có quyền này")
             }
         }
         if (request.isDevice && !request.isParent && !request.hasIntegration &&
@@ -113,12 +113,12 @@ internal class RuntimeLanPolicy(
         if (!needPin) return ChildSwitchDecisionData(allowed = true)
         val candidate = request.pin?.trim().orEmpty()
         if (candidate.isEmpty()) {
-            return ChildSwitchDecisionData(false, "child_pin_required", "请输入该孩子的切换密码")
+            return ChildSwitchDecisionData(false, "child_pin_required", "Vui lòng nhập mật khẩu chuyển hồ sơ của bé này")
         }
         if (verifyChildPin(candidate) || verifyParentPassword(candidate)) {
             return ChildSwitchDecisionData(allowed = true)
         }
-        return ChildSwitchDecisionData(false, "child_pin_invalid", "切换密码错误，请重试")
+        return ChildSwitchDecisionData(false, "child_pin_invalid", "Sai mật khẩu chuyển hồ sơ, vui lòng thử lại")
     }
 
     override fun formatSyncSuccessMessage(
@@ -128,15 +128,15 @@ internal class RuntimeLanPolicy(
         totalQuestions: Int
     ): String {
         val parts = mutableListOf<String>()
-        if ("config" in scopes) parts.add("学习计划")
+        if ("config" in scopes) parts.add("Kế hoạch học tập")
         if ("questions" in scopes) {
-            val modeLabel = if (mode == "replace") "覆盖" else "合并"
+            val modeLabel = if (mode == "replace") "Ghi đè" else "Gộp"
             val count = if (mode == "replace") totalQuestions else syncedQuestions
-            parts.add("题库（$modeLabel ${count} 题）")
+            parts.add("Ngân hàng đề ($modeLabel ${count} câu)")
         }
-        if ("speech" in scopes) parts.add("朗读设置")
-        if ("grading" in scopes) parts.add("AI 模型配置")
-        return if (parts.isEmpty()) "同步完成" else "已同步" + parts.joinToString("、")
+        if ("speech" in scopes) parts.add("Cài đặt giọng đọc")
+        if ("grading" in scopes) parts.add("Cấu hình mô hình AI")
+        return if (parts.isEmpty()) "Đồng bộ hoàn tất" else "Đã đồng bộ " + parts.joinToString(", ")
     }
 
     private fun isPrivateIpv4Literal(host: String): Boolean {

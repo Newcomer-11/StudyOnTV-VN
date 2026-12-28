@@ -124,18 +124,18 @@ object ParentFileExporter {
                         val n = input.read(buf)
                         if (n <= 0) break
                         total += n
-                        if (total > MAX_EXPORT_BYTES) throw IllegalStateException("文件过大")
+                        if (total > MAX_EXPORT_BYTES) throw IllegalStateException("Tệp quá lớn")
                         output.write(buf, 0, n)
                     }
                 }
             }
             val res = saveAndShareFile(context, name, contentType, tempFile, share = true)
             if (res.optBoolean("ok") && res.optString("mode") == "saved") {
-                showToast(context, "已保存到 ${res.optString("savedPath", "下载/StudyOnTV")}")
+                showToast(context, "Đã lưu vào ${res.optString("savedPath", "Downloads/StudyOnTV")}")
             }
             res.optBoolean("ok")
         } catch (e: Exception) {
-            showToast(context, "导出失败：${e.message ?: "请重试"}")
+            showToast(context, "Xuất tệp thất bại: ${e.message ?: "Vui lòng thử lại"}")
             false
         } finally {
             conn?.disconnect()

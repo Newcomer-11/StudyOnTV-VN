@@ -32,8 +32,8 @@ object SeedAssets {
                 normalized.put(
                     JSONObject()
                         .put("id", src.optString("id"))
-                        .put("subject", src.optString("subject", "常识"))
-                        .put("level", src.optString("level", src.optString("grade", "三年级")))
+                        .put("subject", src.optString("subject", "Kiến thức chung"))
+                        .put("level", src.optString("level", src.optString("grade", "Lớp 3")))
                         .put("difficulty", src.optInt("difficulty", 2))
                         .put("q", src.optString("q", src.optString("stem")))
                         .put("a", src.optJSONArray("a") ?: src.optJSONArray("options"))

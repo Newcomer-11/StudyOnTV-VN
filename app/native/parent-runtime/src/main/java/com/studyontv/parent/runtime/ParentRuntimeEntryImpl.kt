@@ -68,58 +68,58 @@ class ParentRuntimeEntryImpl : ParentRuntimeModule {
     override fun brandGuides(localeTag: String): List<ParentBrandGuideData> = listOf(
         ParentBrandGuideData(
             id = "xiaomi",
-            brand = "小米 / 红米",
+            brand = "Xiaomi / Redmi",
             steps = listOf(
-                "设置 → 关于 → 连按 7 次版本号",
-                "账号与安全 → 开「未知来源」与「ADB 调试」"
+                "Cài đặt → Giới thiệu → Nhấn 7 lần vào Số bản dựng",
+                "Tài khoản & Bảo mật → Bật «Nguồn không xác định» và «Gỡ lỗi ADB»"
             )
         ),
         ParentBrandGuideData(
             id = "tcl",
-            brand = "TCL / 雷鸟",
+            brand = "TCL / Thunderbird",
             steps = listOf(
-                "设置 → 关于 → 连按版本号开开发者选项",
-                "开发者选项 → 开「网络 ADB 调试」"
+                "Cài đặt → Giới thiệu → Nhấn liên tiếp Số bản dựng để mở Tùy chọn nhà phát triển",
+                "Tùy chọn nhà phát triển → Bật «Gỡ lỗi ADB qua mạng»"
             )
         ),
         ParentBrandGuideData(
             id = "hisense",
-            brand = "海信 / Vidda",
+            brand = "Hisense / Vidda",
             steps = listOf(
-                "设置 → 关于本机 → 连按确认键",
-                "开发者选项 → 开「ADB 调试」"
+                "Cài đặt → Giới thiệu thiết bị → Nhấn liên tiếp phím OK",
+                "Tùy chọn nhà phát triển → Bật «Gỡ lỗi ADB»"
             )
         ),
         ParentBrandGuideData(
             id = "skyworth",
-            brand = "创维 / 酷开",
+            brand = "Skyworth / Coocaa",
             steps = listOf(
-                "设置 → 系统信息 → 连按 7 次确认键",
-                "开启「ADB 调试」"
+                "Cài đặt → Thông tin hệ thống → Nhấn 7 lần phím OK",
+                "Bật «Gỡ lỗi ADB»"
             )
         ),
         ParentBrandGuideData(
             id = "sony",
-            brand = "索尼",
+            brand = "Sony",
             steps = listOf(
-                "设置 → 关于 → 连按 7 次系统版本",
-                "开发者选项 → 开「USB 调试」"
+                "Cài đặt → Giới thiệu → Nhấn 7 lần Số bản dựng",
+                "Tùy chọn nhà phát triển → Bật «Gỡ lỗi USB»"
             )
         ),
         ParentBrandGuideData(
             id = "box",
-            brand = "盒子 / 投影",
+            brand = "TV Box / Máy chiếu",
             steps = listOf(
-                "设置 → 关于 → 连按版本号",
-                "开发者选项 → 开「ADB / 网络调试」"
+                "Cài đặt → Giới thiệu → Nhấn liên tiếp Số bản dựng",
+                "Tùy chọn nhà phát triển → Bật «Gỡ lỗi ADB / qua mạng»"
             )
         ),
         ParentBrandGuideData(
             id = "phone",
-            brand = "手机 / 平板",
+            brand = "Điện thoại / Máy tính bảng",
             steps = listOf(
-                "开发者选项 → 开「无线调试」看 IP:端口",
-                "下方填 IP:端口（5555 端口直接填 IP）"
+                "Tùy chọn nhà phát triển → Bật «Gỡ lỗi không dây» xem IP:Cổng",
+                "Điền IP:Cổng bên dưới (cổng 5555 chỉ cần điền IP)"
             )
         )
     )
@@ -134,7 +134,7 @@ class ParentRuntimeEntryImpl : ParentRuntimeModule {
         list.add(
             ParentPermissionSpecData(
                 "perm_overlay",
-                "悬浮窗权限",
+                "Quyền hiển thị trên ứng dụng khác",
                 "appops set $pkg SYSTEM_ALERT_WINDOW allow",
                 if (sdk >= 24) "cmd appops set $pkg SYSTEM_ALERT_WINDOW allow" else null
             )
@@ -142,7 +142,7 @@ class ParentRuntimeEntryImpl : ParentRuntimeModule {
         list.add(
             ParentPermissionSpecData(
                 "perm_usage",
-                "使用情况权限",
+                "Quyền truy cập sử dụng",
                 "appops set $pkg GET_USAGE_STATS allow",
                 if (sdk >= 24) "cmd appops set $pkg GET_USAGE_STATS allow" else null
             )
@@ -151,7 +151,7 @@ class ParentRuntimeEntryImpl : ParentRuntimeModule {
             list.add(
                 ParentPermissionSpecData(
                     "perm_install",
-                    "在线升级权限",
+                    "Quyền cài đặt cập nhật",
                     "appops set $pkg REQUEST_INSTALL_PACKAGES allow",
                     "cmd appops set $pkg REQUEST_INSTALL_PACKAGES allow"
                 )
@@ -160,14 +160,14 @@ class ParentRuntimeEntryImpl : ParentRuntimeModule {
         list.add(
             ParentPermissionSpecData(
                 "perm_a11y",
-                "无障碍服务",
+                "Dịch vụ Trợ năng",
                 "settings put secure enabled_accessibility_services '$mergedA11y' && settings put secure accessibility_enabled 1"
             )
         )
         list.add(
             ParentPermissionSpecData(
                 "perm_secure",
-                "无障碍自愈权限",
+                "Quyền tự phục hồi Trợ năng",
                 "pm grant $pkg android.permission.WRITE_SECURE_SETTINGS"
             )
         )
@@ -175,12 +175,12 @@ class ParentRuntimeEntryImpl : ParentRuntimeModule {
         val putListeners = "settings put secure enabled_notification_listeners '$mergedListeners'"
         val allowListener = "cmd notification allow_listener $revivalComponent"
         if (sdk >= 28) {
-            list.add(ParentPermissionSpecData("perm_revival", "强停自动拉活", allowListener, putListeners))
+            list.add(ParentPermissionSpecData("perm_revival", "Tự khôi phục khi bị tắt buộc", allowListener, putListeners))
         } else {
             list.add(
                 ParentPermissionSpecData(
                     "perm_revival",
-                    "强停自动拉活",
+                    "Tự khôi phục khi bị tắt buộc",
                     putListeners,
                     if (sdk >= 24) allowListener else null
                 )
@@ -190,7 +190,7 @@ class ParentRuntimeEntryImpl : ParentRuntimeModule {
             list.add(
                 ParentPermissionSpecData(
                     "perm_notify",
-                    "通知权限",
+                    "Quyền thông báo",
                     "pm grant $pkg android.permission.POST_NOTIFICATIONS"
                 )
             )
@@ -199,7 +199,7 @@ class ParentRuntimeEntryImpl : ParentRuntimeModule {
             list.add(
                 ParentPermissionSpecData(
                     "perm_battery",
-                    "省电白名单",
+                    "Bỏ qua tối ưu hóa pin",
                     "dumpsys deviceidle whitelist +$pkg",
                     if (sdk >= 24) "cmd deviceidle whitelist +$pkg" else null
                 )
@@ -211,23 +211,23 @@ class ParentRuntimeEntryImpl : ParentRuntimeModule {
     override fun parseInstallOutput(rawOutput: String): ParentInstallParseData {
         val trimmed = rawOutput.trim()
         if (trimmed.lines().any { it.trim().equals("Success", ignoreCase = true) }) {
-            return ParentInstallParseData(true, "SUCCESS", "安装成功")
+            return ParentInstallParseData(true, "SUCCESS", "Cài đặt thành công")
         }
         val code = Regex("Failure\\s*\\[([^\\]]+)]").find(trimmed)?.groupValues?.getOrNull(1)?.trim().orEmpty()
         val msg = when {
             code.contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE") || code.contains("INSTALL_PARSE_FAILED_INCONSISTENT_CERTIFICATES") ->
-                "签名不一致：请先卸载设备上的旧版再安装"
+                "Chữ ký không khớp: vui lòng gỡ bản cũ trên thiết bị rồi cài lại"
             code.contains("INSTALL_FAILED_INSUFFICIENT_STORAGE") ->
-                "存储空间不足，请清理后重试"
+                "Bộ nhớ không đủ, vui lòng dọn dẹp rồi thử lại"
             code.contains("INSTALL_FAILED_VERSION_DOWNGRADE") ->
-                "设备已是更新版本，请选「仅修权限」"
+                "Thiết bị đã cài bản mới hơn, hãy chọn «Chỉ sửa quyền»"
             code.contains("INSTALL_FAILED_OLDER_SDK") ->
-                "系统版本过低，不支持安装"
+                "Phiên bản Android quá thấp, không hỗ trợ cài đặt"
             code.contains("INSTALL_FAILED_USER_RESTRICTED") || trimmed.contains("SecurityException", ignoreCase = true) ->
-                "系统拦截了安装，请在开发者选项允许「ADB 安装」或改用 U 盘安装"
-            code.isNotEmpty() -> "安装失败（$code）"
-            trimmed.isNotEmpty() -> "安装失败：${trimmed.lines().last().take(120)}"
-            else -> "安装无响应，请查看设备屏幕是否弹出确认框"
+                "Hệ thống chặn cài đặt, hãy bật «Cài đặt qua ADB» trong Tùy chọn nhà phát triển hoặc cài bằng USB"
+            code.isNotEmpty() -> "Cài đặt thất bại ($code)"
+            trimmed.isNotEmpty() -> "Cài đặt thất bại: ${trimmed.lines().last().take(120)}"
+            else -> "Cài đặt không phản hồi, hãy kiểm tra màn hình thiết bị có hiện hộp thoại xác nhận không"
         }
         return ParentInstallParseData(false, code, msg)
     }
@@ -311,7 +311,7 @@ class ParentRuntimeEntryImpl : ParentRuntimeModule {
                 payload.optString("deviceId").trim().ifEmpty { "remote:${keys.roomId.take(12)}" }
             }
             val name = devObj.optString("name").trim().ifEmpty {
-                payload.optString("name").trim().ifEmpty { "远程设备" }
+                payload.optString("name").trim().ifEmpty { "Thiết bị từ xa" }
             }
             val version = LanDeviceUpgrader.cleanVersion(
                 devObj.optString("version").ifBlank { payload.optString("version") }

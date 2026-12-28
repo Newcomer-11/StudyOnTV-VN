@@ -83,7 +83,7 @@ internal fun LocalStore.listWrongQuestionsImpl(
     if (!subject.isNullOrBlank()) {
         val subj = subject.trim()
         if (subj == "__uncategorized__") {
-            where.append(" AND (TRIM(COALESCE(questions.subject,''))='' OR questions.subject='未分类')")
+            where.append(" AND (TRIM(COALESCE(questions.subject,''))='' OR questions.subject='Chưa phân loại' OR questions.subject='未分类')")
         } else {
             where.append(" AND questions.subject=?")
             args.add(subj)
@@ -95,7 +95,7 @@ internal fun LocalStore.listWrongQuestionsImpl(
     }
     if (!bank.isNullOrBlank()) {
         val b = bank.trim()
-        if (b == "默认题库") {
+        if (b == "Bộ đề mặc định") {
             where.append(" AND (questions.bank=? OR questions.bank='')")
         } else {
             where.append(" AND questions.bank=?")
@@ -128,7 +128,7 @@ internal fun LocalStore.listWrongQuestionsImpl(
             val tip = c.getString(c.getColumnIndexOrThrow("tip")) ?: ""
             val subj = c.getString(c.getColumnIndexOrThrow("subject")) ?: ""
             val lvl = c.getString(c.getColumnIndexOrThrow("level")) ?: ""
-            val bankName = (c.getString(c.getColumnIndexOrThrow("bank")) ?: "").ifBlank { full.optString("bank").ifBlank { "默认题库" } }
+            val bankName = (c.getString(c.getColumnIndexOrThrow("bank")) ?: "").ifBlank { full.optString("bank").ifBlank { "Bộ đề mặc định" } }
             val type = (c.getString(c.getColumnIndexOrThrow("type")) ?: "").ifBlank { full.optString("type").ifBlank { "single" } }
             full.put("a", options).put("k", k).put("type", type)
             val answered = c.getInt(c.getColumnIndexOrThrow("answered_count"))

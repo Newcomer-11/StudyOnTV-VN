@@ -108,10 +108,10 @@ object RuntimeDictation {
         if (!path.startsWith("/api/runtime-ext/parent/dictation") &&
             !path.startsWith("/api/runtime-ext/device/dictation")
         ) return null
-        val host = bridge ?: activeBridge ?: return err(503, "runtime_unavailable", "听写服务尚未就绪")
+        val host = bridge ?: activeBridge ?: return err(503, "runtime_unavailable", "Dịch vụ đọc chính tả chưa sẵn sàng")
 
         if (path.startsWith("/api/runtime-ext/parent/dictation")) {
-            if (!request.isParent) return err(403, "forbidden", "这个接口需要家长登录")
+            if (!request.isParent) return err(403, "forbidden", "Chức năng này cần phụ huynh đăng nhập")
             return when {
                 request.method == "GET" && path == "/api/runtime-ext/parent/dictation" ->
                     ok(parentStateJson(host))
@@ -119,17 +119,17 @@ object RuntimeDictation {
                     handleStart(request.body, host)
                 request.method == "POST" && path == "/api/runtime-ext/parent/dictation/control" ->
                     handleParentControl(request.body, host)
-                else -> err(405, "method_not_allowed", "不支持的请求方式")
+                else -> err(405, "method_not_allowed", "Phương thức yêu cầu không được hỗ trợ")
             }
         }
 
-        if (!request.isDevice && !request.isParent) return err(403, "forbidden", "拒绝访问")
+        if (!request.isDevice && !request.isParent) return err(403, "forbidden", "Từ chối truy cập")
         return when {
             request.method == "GET" && path == "/api/runtime-ext/device/dictation" ->
                 ok(deviceStateJson())
             request.method == "POST" && path == "/api/runtime-ext/device/dictation/action" ->
                 handleDeviceAction(request.body, host)
-            else -> err(405, "method_not_allowed", "不支持的请求方式")
+            else -> err(405, "method_not_allowed", "Phương thức yêu cầu không được hỗ trợ")
         }
     }
 
@@ -207,10 +207,10 @@ object RuntimeDictation {
 
     private fun handleStart(body: String, host: HostBridge): RuntimeApiResponse {
         val input = try { JSONObject(body.ifBlank { "{}" }) } catch (_: Exception) {
-            return err(400, "bad_request", "请求格式不正确")
+            return err(400, "bad_request", "Định dạng yêu cầu không hợp lệ")
         }
         val parsed = extractItems(input)
-        if (parsed.isEmpty()) return err(400, "empty_items", "请先输入要听写的词句")
+        if (parsed.isEmpty()) return err(400, "empty_items", "Vui lòng nhập từ hoặc câu cần đọc chính tả trước")
         val repeats = input.optInt("repeatCount", 2).coerceIn(1, 3)
         val rawInterval = input.optInt("intervalSeconds", 8)
         val interval = if (rawInterval <= 0) 0 else rawInterval.coerceIn(3, 60)
@@ -248,7 +248,7 @@ object RuntimeDictation {
 
     private fun handleParentControl(body: String, host: HostBridge): RuntimeApiResponse {
         val input = try { JSONObject(body.ifBlank { "{}" }) } catch (_: Exception) {
-            return err(400, "bad_request", "请求格式不正确")
+            return err(400, "bad_request", "Định dạng yêu cầu không hợp lệ")
         }
         val action = input.optString("action").trim()
         var refreshGate = false
@@ -295,7 +295,7 @@ object RuntimeDictation {
                 "close" -> {
                     refreshGate = closeSessionLocked()
                 }
-                else -> return err(400, "bad_action", "不支持的听写操作")
+                else -> return err(400, "bad_action", "Thao tác chính tả không được hỗ trợ")
             }
         }
         if (refreshGate) try { host.refreshGateNow() } catch (_: Throwable) { }
@@ -304,7 +304,7 @@ object RuntimeDictation {
 
     private fun handleDeviceAction(body: String, host: HostBridge): RuntimeApiResponse {
         val input = try { JSONObject(body.ifBlank { "{}" }) } catch (_: Exception) {
-            return err(400, "bad_request", "请求格式不正确")
+            return err(400, "bad_request", "Định dạng yêu cầu không hợp lệ")
         }
         val action = input.optString("action").trim()
         var refreshGate = false
@@ -334,7 +334,7 @@ object RuntimeDictation {
                         answerToSpeak = word to resolveLanguage(word, language)
                     }
                 }
-                else -> return err(400, "bad_action", "不支持的设备端操作")
+                else -> return err(400, "bad_action", "Thao tác thiết bị không được hỗ trợ")
             }
         }
         if (refreshGate) try { host.refreshGateNow() } catch (_: Throwable) { }

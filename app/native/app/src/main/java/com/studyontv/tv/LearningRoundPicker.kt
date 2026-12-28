@@ -33,7 +33,7 @@ internal fun LearningEngine.repairActiveRound(removed: Set<String>, allCleared: 
     if (pendingId.isNotEmpty()) {
         store.review(pendingId)?.let { review ->
             if (review.optString("state") == "pending") {
-                review.put("state", "skipped").put("feedback", "家长删除了这道题")
+                review.put("state", "skipped").put("feedback", "Phụ huynh đã xóa câu hỏi này")
                 store.saveReview(review)
             }
         }
@@ -237,7 +237,7 @@ internal fun LearningEngine.nextQuestion(round: JSONObject, afterWrong: Boolean 
             present(JSONObject(picked.questionJson))
             return
         }
-        throw IllegalArgumentException("当前答题范围没有题目，请由家长添加题目或调整答题范围")
+        throw IllegalArgumentException("Phạm vi học hiện tại chưa có câu hỏi, vui lòng nhờ phụ huynh thêm câu hỏi hoặc điều chỉnh phạm vi")
     }
 
     // 「先背再测」进入小测阶段后，按刚背过的卡组逐题考查；只有触发错题加练后才回到题库随机补题
@@ -292,8 +292,8 @@ internal fun LearningEngine.nextQuestion(round: JSONObject, afterWrong: Boolean 
         } else null
     } ?: throw IllegalArgumentException(
         if (subjects.isNotEmpty() || levels.isNotEmpty() || banks.isNotEmpty() || gradeSubjects.isNotEmpty())
-            "当前答题范围没有题目，请检查题库的科目 / 年级或调整答题范围"
-        else "题库为空，请由家长添加题目"
+            "Phạm vi học hiện tại chưa có câu hỏi nào, hãy kiểm tra môn / lớp hoặc điều chỉnh phạm vi"
+        else "Ngân hàng đề đang trống, vui lòng nhờ phụ huynh thêm câu hỏi"
     )
 
     if (cycled) round.put("presentedIds", JSONArray(listOfNotNull(last)))

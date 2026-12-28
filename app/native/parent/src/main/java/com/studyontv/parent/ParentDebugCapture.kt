@@ -33,7 +33,7 @@ import java.net.URL
  * 公开正式版默认关闭不露出。零额外权限，支持 PixelCopy 捕获原生与 WebView 画面。
  */
 object ParentDebugCapture {
-    private val QUICK_TAGS = listOf("布局/间距", "配色/对比度", "文字/文案", "按钮/热区", "功能异常", "卡顿/闪屏")
+    private val QUICK_TAGS = listOf("Bố cục / Khoảng cách", "Màu sắc / Độ tương phản", "Chữ / Nội dung", "Nút bấm / Vùng chạm", "Lỗi tính năng", "Giật / Nhấp nháy")
     private val COLOR_OPTIONS = listOf(
         Color.parseColor("#EF4444"),
         Color.parseColor("#F59E0B"),
@@ -61,7 +61,7 @@ object ParentDebugCapture {
         val h = root.height
         if (w <= 0 || h <= 0) {
             onCaptured?.invoke()
-            Toast.makeText(activity, "当前页面尚未渲染完成", Toast.LENGTH_SHORT).show()
+            Toast.makeText(activity, "Trang hiện tại chưa hiển thị xong", Toast.LENGTH_SHORT).show()
             return
         }
         val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
@@ -101,7 +101,7 @@ object ParentDebugCapture {
             openAnnotateDialog(activity, bitmap, pageLabel, targetHost)
         } catch (e: Exception) {
             onCaptured?.invoke()
-            Toast.makeText(activity, "截图失败：${e.message}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(activity, "Chụp màn hình thất bại: ${e.message}", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -140,7 +140,7 @@ object ParentDebugCapture {
             isFocusable = true
             setOnClickListener { onClick() }
         }
-        val cancelBtn = toolBtn("取消") { dialog.dismiss() }
+        val cancelBtn = toolBtn("Hủy") { dialog.dismiss() }
         lateinit var boxBtn: TextView
         lateinit var penBtn: TextView
         fun refreshToolButtons() {
@@ -159,10 +159,10 @@ object ParentDebugCapture {
                 clickable = true
             )
         }
-        boxBtn = toolBtn("框选") { annotateView.tool = ParentDebugAnnotateView.Tool.BOX; refreshToolButtons() }
-        penBtn = toolBtn("画笔") { annotateView.tool = ParentDebugAnnotateView.Tool.PEN; refreshToolButtons() }
-        val undoBtn = toolBtn("撤销") { annotateView.undo() }
-        val clearBtn = toolBtn("清空") { annotateView.clear() }
+        boxBtn = toolBtn("Khung chọn") { annotateView.tool = ParentDebugAnnotateView.Tool.BOX; refreshToolButtons() }
+        penBtn = toolBtn("Bút vẽ") { annotateView.tool = ParentDebugAnnotateView.Tool.PEN; refreshToolButtons() }
+        val undoBtn = toolBtn("Hoàn tác") { annotateView.undo() }
+        val clearBtn = toolBtn("Xóa hết") { annotateView.clear() }
         refreshToolButtons()
 
         topBar.addView(cancelBtn)
@@ -247,7 +247,7 @@ object ParentDebugCapture {
             gravity = Gravity.CENTER_VERTICAL
         }
         val noteInput = EditText(activity).apply {
-            hint = "写下需要修改的地方…"
+            hint = "Ghi chú chỗ cần chỉnh sửa…"
             setHintTextColor(Color.parseColor("#64748B"))
             setTextColor(Color.parseColor("#F8FAFC"))
             textSize = 14f
@@ -258,7 +258,7 @@ object ParentDebugCapture {
         }
         lateinit var sendBtn: TextView
         sendBtn = TextView(activity).apply {
-            text = "发送"
+            text = "Gửi"
             textSize = 14f
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(Color.WHITE)
@@ -270,7 +270,7 @@ object ParentDebugCapture {
             isFocusable = true
             setOnClickListener {
                 sendBtn.isEnabled = false
-                sendBtn.text = "发送中…"
+                sendBtn.text = "Đang gửi…"
                 val note = noteInput.text?.toString().orEmpty().trim()
                 val checks = selectedTags.toList()
                 val marksCount = annotateView.annotationCount()
@@ -280,12 +280,12 @@ object ParentDebugCapture {
                     rendered.recycle()
                     activity.runOnUiThread {
                         if (err == null) {
-                            Toast.makeText(activity, "已发送到本地 Debug 接收端", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(activity, "Đã gửi tới máy nhận Debug cục bộ", Toast.LENGTH_SHORT).show()
                             dialog.dismiss()
                         } else {
                             sendBtn.isEnabled = true
-                            sendBtn.text = "发送"
-                            Toast.makeText(activity, "发送失败：$err", Toast.LENGTH_LONG).show()
+                            sendBtn.text = "Gửi"
+                            Toast.makeText(activity, "Gửi thất bại: $err", Toast.LENGTH_LONG).show()
                         }
                     }
                 }.apply { isDaemon = true; name = "parent-debug-upload" }.start()
@@ -328,7 +328,7 @@ object ParentDebugCapture {
             if (configured.isNotEmpty()) add("$configured/api/feedback")
             add("http://127.0.0.1:18765/api/feedback")
         }
-        var lastError = "未配置接收端"
+        var lastError = "Chưa cấu hình máy nhận"
         for (target in candidates) {
             try {
                 val conn = (URL(target).openConnection(Proxy.NO_PROXY) as HttpURLConnection).apply {

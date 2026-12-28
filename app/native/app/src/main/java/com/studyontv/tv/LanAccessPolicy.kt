@@ -20,10 +20,10 @@ internal object LanAccessPolicy {
         while (i < raw.length) {
             val ch = raw[i]
             if (ch == '%') {
-                require(i + 2 < raw.length) { "路径参数编码无效" }
+                require(i + 2 < raw.length) { "Mã hóa tham số đường dẫn không hợp lệ" }
                 val hi = Character.digit(raw[i + 1], 16)
                 val lo = Character.digit(raw[i + 2], 16)
-                require(hi in 0..15 && lo in 0..15) { "路径参数编码无效" }
+                require(hi in 0..15 && lo in 0..15) { "Mã hóa tham số đường dẫn không hợp lệ" }
                 out.write((hi shl 4) or lo)
                 i += 3
             } else {
@@ -41,7 +41,7 @@ internal object LanAccessPolicy {
         var read = 0
         while (read < length) {
             val n = input.read(buf, read, length - read)
-            if (n < 0) throw EOFException("请求体未接收完整（已读 $read / $length 字节）")
+            if (n < 0) throw EOFException("Chưa nhận đủ dữ liệu yêu cầu (đã đọc $read / $length byte)")
             read += n
         }
         return String(buf, 0, read, Charsets.UTF_8)

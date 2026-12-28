@@ -92,7 +92,7 @@ export async function autoIncludeBanksForChild(
   prevAllBanks?: string[],
 ): Promise<{ added: boolean; childName: string }> {
   const normalized = Array.from(
-    new Set((addedBanks || []).map(b => String(b || '').trim() || '默认题库')),
+    new Set((addedBanks || []).map(b => String(b || '').trim() || 'Bộ đề mặc định')),
   );
   if (!normalized.length) return { added: false, childName: '' };
 

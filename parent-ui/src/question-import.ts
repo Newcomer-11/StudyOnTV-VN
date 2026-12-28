@@ -31,11 +31,11 @@ export type ImportIssue = { index: number; reason: string };
 export type BankImport = { items: any[]; issues: ImportIssue[]; total: number };
 
 function normalizeItem(item: any, numbering: 'zero' | 'one'): any {
-  if (!item || typeof item !== 'object' || Array.isArray(item)) throw new Error('不是一条题目对象');
+  if (!item || typeof item !== 'object' || Array.isArray(item)) throw new Error('Không phải đối tượng câu hỏi hợp lệ');
   const listen = clean(lookup(item, LISTEN_KEYS)).slice(0, 1000);
-  const stem = stemOf(item) || (listen ? '听录音作答' : '');
-  if (!stem) throw new Error('缺少题干（可用字段：q / question / 题目 / 题干）');
-  if (stem.length > 5000) throw new Error('题干超过 5000 字');
+  const stem = stemOf(item) || (listen ? 'Nghe âm thanh và trả lời' : '');
+  if (!stem) throw new Error('Thiếu nội dung câu hỏi (dùng trường: q / question / câu hỏi)');
+  if (stem.length > 5000) throw new Error('Nội dung câu hỏi vượt quá 5000 ký tự');
   const { options, optionImages } = optionsAndImagesOf(item);
   const ownAnswer = lookup(item, OWN_ANSWER_KEYS);
   const answer = ownAnswer !== undefined ? ownAnswer : lookup(item, ANSWER_KEYS);
@@ -47,28 +47,27 @@ function normalizeItem(item: any, numbering: 'zero' | 'one'): any {
   if (id) out.id = id;
 
   if (type === 'boolean') {
-    // 本项目用 k 表示选项序号：0 = 正确，1 = 错误；外部题库多用「正确 / 对 / √」
     const correct = typeof answer === 'number' ? answer === 0 : boolOf(answer);
-    if (correct === null) throw new Error('判断题缺少正确答案（正确 / 错误）');
-    out.a = ['正确', '错误'];
+    if (correct === null) throw new Error('Câu Đúng/Sai thiếu đáp án đúng (Đúng / Sai)');
+    out.a = ['Đúng', 'Sai'];
     out.k = correct ? 0 : 1;
   } else if (type === 'text') {
     const answers = answerTexts(answer);
-    if (!answers.length) throw new Error('填空题缺少答案');
+    if (!answers.length) throw new Error('Câu điền khuyết thiếu đáp án');
     out.answers = answers;
   } else if (type === 'subjective') {
-    const model = cleanMultiline(lookup(item, ['modelAnswer', 'referenceAnswer', '参考答案', '标准答案', '答案']) ?? answer);
+    const model = cleanMultiline(lookup(item, ['modelAnswer', 'referenceAnswer', 'đáp án mẫu', '参考答案', '标准答案', '答案']) ?? answer);
     out.modelAnswer = model;
-    const rubric = cleanMultiline(lookup(item, ['rubric', '评分标准', '评分规则']));
+    const rubric = cleanMultiline(lookup(item, ['rubric', 'tiêu chí chấm', '评分标准', '评分规则']));
     if (rubric) out.rubric = rubric;
   } else {
-    if (options.length < 2) throw new Error('选择题至少需要 2 个选项');
-    if (options.length > 8) throw new Error(`选项有 ${options.length} 个，最多支持 8 个`);
-    if (options.some((o, i) => !o && !optionImages[i])) throw new Error('选项文字和配图不能同时为空');
+    if (options.length < 2) throw new Error('Câu trắc nghiệm cần ít nhất 2 lựa chọn');
+    if (options.length > 8) throw new Error(`Có ${options.length} lựa chọn, tối đa chỉ hỗ trợ 8`);
+    if (options.some((o, i) => !o && !optionImages[i])) throw new Error('Nội dung và hình ảnh lựa chọn không được cùng để trống');
     out.a = options;
     if (optionImages.length) out.optionImages = optionImages;
     const indices = parseSelection(answer, options, answerNumbering);
-    if (!indices.length) throw new Error('缺少正确答案，或答案与选项对不上（可用字段：k / correctIndices / answer / 答案）');
+    if (!indices.length) throw new Error('Thiếu đáp án đúng hoặc đáp án không khớp với các lựa chọn (dùng trường: k / correctIndices / answer)');
     if (type === 'multiple') out.correctIndices = indices.sort((a, b) => a - b);
     else out.k = indices[0];
   }
@@ -145,7 +144,7 @@ export function parseBankJson(raw: string): any {
         /* 落到下面的报错 */
       }
     }
-    throw new Error(`JSON 格式有误：${(error as Error).message}`);
+    throw new Error(`Định dạng JSON không hợp lệ: ${(error as Error).message}`);
   }
 }
 
@@ -158,7 +157,7 @@ export function normalizeBank(input: any): BankImport {
     try {
       items.push(normalizeItem(item, numbering));
     } catch (error: any) {
-      issues.push({ index: index + 1, reason: error?.message || '格式无法识别' });
+      issues.push({ index: index + 1, reason: error?.message || 'Định dạng không nhận diện được' });
     }
   });
   return { items, issues, total: raw.length };

@@ -607,7 +607,7 @@ object ParentHomeRuntimeView {
                     layoutParams = LinearLayout.LayoutParams(dp(7), dp(7)).apply { marginEnd = dp(8) }
                 })
                 addView(TextView(activity).apply {
-                    text = str("home_no_wifi", "未连接 Wi-Fi")
+                    text = str("home_no_wifi", "Chưa kết nối Wi-Fi")
                     textSize = 12.5f
                     setTypeface(typeface, Typeface.BOLD)
                     setTextColor(p.amber)
@@ -687,7 +687,7 @@ object ParentHomeRuntimeView {
                 gravity = Gravity.CENTER_VERTICAL
             }
             header.addView(TextView(activity).apply {
-                text = str("brand_short", "题了个题")
+                text = str("brand_short", "StudyOnTV")
                 textSize = 23f
                 isSingleLine = true
                 maxLines = 1
@@ -704,7 +704,7 @@ object ParentHomeRuntimeView {
                 setTypeface(typeface, Typeface.BOLD)
                 setTextColor(p.textSecondary)
                 gravity = Gravity.CENTER
-                contentDescription = str("common_refresh", "刷新")
+                contentDescription = str("common_refresh", "Làm mới")
                 background = roundedBg(p.surfaceAlt, radiusDp = 99, strokeColor = p.border, clickable = true)
                 layoutParams = LinearLayout.LayoutParams(dp(34), dp(34)).apply { marginEnd = dp(8) }
                 isClickable = true
@@ -738,7 +738,7 @@ object ParentHomeRuntimeView {
                 setPadding(dp(2), dp(18), dp(2), dp(10))
             }
             row.addView(TextView(activity).apply {
-                text = str("home_section_devices", "设备")
+                text = str("home_section_devices", "Thiết bị")
                 textSize = 13.5f
                 setTypeface(typeface, Typeface.BOLD)
                 setTextColor(p.textMuted)
@@ -759,13 +759,13 @@ object ParentHomeRuntimeView {
                 setPadding(dp(18), dp(12), dp(18), dp(18))
             }
             bottomActionRow = LinearLayout(activity).apply { orientation = LinearLayout.HORIZONTAL }
-            bottomActionRow.addView(secondaryButton(str("home_manual_ip_btn", "手动输入 IP")) {
+            bottomActionRow.addView(secondaryButton(str("home_manual_ip_btn", "Nhập IP thủ công")) {
                 setManualExpanded(true)
             }.apply {
                 layoutParams = LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f)
             })
             bottomActionRow.addView(spacer(1, 10))
-            bottomActionRow.addView(primaryButton(str("home_add_device", "添加设备")) {
+            bottomActionRow.addView(primaryButton(str("home_add_device", "Thêm thiết bị")) {
                 bridge.openAdbWizard(activity, "", fixOnly = false, flavor = "tv")
             }.apply {
                 layoutParams = LinearLayout.LayoutParams(0, WRAP_CONTENT, 1.15f)
@@ -779,7 +779,7 @@ object ParentHomeRuntimeView {
             manualIpInput = EditText(activity).apply {
                 hint = str(
                     if (bridge.env.localOnly) "home_manual_hint_local" else "home_manual_hint_any",
-                    if (bridge.env.localOnly) "192.168.1.88" else "IP 或域名，如 192.168.1.88"
+                    if (bridge.env.localOnly) "192.168.1.88" else "IP hoặc tên miền, VD: 192.168.1.88"
                 )
                 isSingleLine = true
                 inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
@@ -799,13 +799,13 @@ object ParentHomeRuntimeView {
             manualAddForm.addView(manualIpInput)
             manualAddForm.addView(spacer(10))
             val actions = LinearLayout(activity).apply { orientation = LinearLayout.HORIZONTAL }
-            actions.addView(secondaryButton(str("common_cancel", "取消")) {
+            actions.addView(secondaryButton(str("common_cancel", "Hủy")) {
                 setManualExpanded(false)
             }.apply {
                 layoutParams = LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f)
             })
             actions.addView(spacer(1, 10))
-            actions.addView(primaryButton(str("home_manual_connect", "连接")) {
+            actions.addView(primaryButton(str("home_manual_connect", "Kết nối")) {
                 submitManualHost(manualIpInput.text?.toString().orEmpty())
             }.apply {
                 layoutParams = LinearLayout.LayoutParams(0, WRAP_CONTENT, 1.35f)
@@ -846,7 +846,7 @@ object ParentHomeRuntimeView {
                 background = roundedBg(p.surface, radiusDp = 16, strokeColor = p.border)
             }
             card.addView(TextView(activity).apply {
-                text = str("updater_new_version", "新版本 v${info.version}", info.version)
+                text = str("updater_new_version", "Phiên bản mới v${info.version}", info.version)
                 textSize = 15f
                 setTypeface(typeface, Typeface.BOLD)
                 setTextColor(p.textPrimary)
@@ -855,7 +855,7 @@ object ParentHomeRuntimeView {
                 .map { it.trim().removePrefix("-").removePrefix("•").trim() }
                 .firstOrNull { it.isNotBlank() && !it.startsWith("#") }
                 .orEmpty()
-                .ifBlank { str("updater_default_notes", "体验优化与问题修复") }
+                .ifBlank { str("updater_default_notes", "Cải thiện trải nghiệm và sửa lỗi") }
             card.addView(TextView(activity).apply {
                 text = summary
                 textSize = 13f
@@ -868,7 +868,7 @@ object ParentHomeRuntimeView {
             val selfReady = isHostSelfApkReady(info)
             lateinit var actionBtn: TextView
             actionBtn = primaryButton(
-                if (selfReady) "立即安装" else str("updater_btn_download", "去下载"),
+                if (selfReady) "Cài đặt ngay" else str("updater_btn_download", "Tải xuống"),
                 minHeightDp = 40
             ) {
                 if (hostPreloaderClass != null) {
@@ -878,8 +878,8 @@ object ParentHomeRuntimeView {
                         onProgress = { msg -> actionBtn.text = msg },
                         onFinished = {
                             actionBtn.isEnabled = true
-                            actionBtn.text = if (isHostSelfApkReady(info)) "立即安装"
-                            else str("updater_btn_download", "去下载")
+                            actionBtn.text = if (isHostSelfApkReady(info)) "Cài đặt ngay"
+                            else str("updater_btn_download", "Tải xuống")
                         }
                     )
                     if (!handled) {
@@ -894,7 +894,7 @@ object ParentHomeRuntimeView {
             }
             btnRow.addView(actionBtn)
             btnRow.addView(spacer(1, 8))
-            btnRow.addView(secondaryButton(str("updater_btn_dismiss", "忽略"), minHeightDp = 40) {
+            btnRow.addView(secondaryButton(str("updater_btn_dismiss", "Bỏ qua"), minHeightDp = 40) {
                 saveDismissedVersion(info.version)
                 parentUpdate = null
                 renderUpdateBanner()
@@ -921,7 +921,7 @@ object ParentHomeRuntimeView {
                 empty.addView(TextView(activity).apply {
                     text = str(
                         if (scanning.get()) "home_scanning" else "home_empty_title",
-                        if (scanning.get()) "寻找设备中…" else "暂未找到设备"
+                        if (scanning.get()) "Đang tìm thiết bị…" else "Chưa tìm thấy thiết bị"
                     )
                     textSize = 15f
                     gravity = Gravity.CENTER
@@ -976,28 +976,28 @@ object ParentHomeRuntimeView {
                 setPadding(dp(20), dp(6), dp(20), dp(12))
             })
             card.addView(hairline())
-            card.addView(buildSheetRow("远程连接", "") {
+            card.addView(buildSheetRow("Kết nối từ xa", "") {
                 sheet.dismiss()
                 openRemoteDevice(rem)
             })
             card.addView(hairline(insetStartDp = 20))
-            card.addView(buildSheetRow("恢复按规则管控", "") {
+            card.addView(buildSheetRow("Khôi phục theo quy tắc", "") {
                 sheet.dismiss()
                 ParentQuickActions.runCancelOverride(activity, bridge, ParentQuickActions.QuickTarget.Remote(rem))
             })
             card.addView(hairline(insetStartDp = 20))
-            card.addView(buildSheetRow("移除远程配对", "") {
+            card.addView(buildSheetRow("Gỡ ghép nối từ xa", "") {
                 sheet.dismiss()
                 remoteDevices = ParentRemoteTunnel.removeByRoomOrId(bridge, rem.roomId)
                 remoteOnlineIds = remoteOnlineIds - rem.id
                 remoteOnlineRooms = remoteOnlineRooms - rem.roomId
                 updateWifiBanner()
                 renderDeviceList()
-                Toast.makeText(activity, "已移除远程配对", Toast.LENGTH_SHORT).show()
+                Toast.makeText(activity, "Đã gỡ ghép nối từ xa", Toast.LENGTH_SHORT).show()
             })
             card.addView(hairline())
             card.addView(TextView(activity).apply {
-                text = str("common_cancel", "取消")
+                text = str("common_cancel", "Hủy")
                 textSize = 15f
                 setTypeface(typeface, Typeface.BOLD)
                 setTextColor(p.textSecondary)
@@ -1062,7 +1062,7 @@ object ParentHomeRuntimeView {
                 setTextColor(p.textPrimary)
             })
             titleRow.addView(TextView(activity).apply {
-                text = "远程"
+                text = "Từ xa"
                 textSize = 10.5f
                 setTypeface(typeface, Typeface.BOLD)
                 setTextColor(p.accentText)
@@ -1074,15 +1074,15 @@ object ParentHomeRuntimeView {
             val meta = ArrayList<String>()
             meta.add(
                 when {
-                    isOnline -> "远程在线"
+                    isOnline -> "Trực tuyến từ xa"
                     isMaintenance -> ParentRemoteTunnel.MAINTENANCE_MESSAGE
-                    else -> "离线"
+                    else -> "Ngoại tuyến"
                 }
             )
             if (!isMaintenance) {
-                meta.add(str(if (rem.isTv) "home_type_tv" else "home_type_mobile", if (rem.isTv) "电视" else "平板/手机"))
+                meta.add(str(if (rem.isTv) "home_type_tv" else "home_type_mobile", if (rem.isTv) "TV" else "Máy tính bảng / Điện thoại"))
                 if (rem.version.isNotBlank()) meta.add("v${rem.version}")
-                if (rem.questions > 0) meta.add(str("home_questions_count", "${rem.questions} 题", rem.questions))
+                if (rem.questions > 0) meta.add(str("home_questions_count", "${rem.questions} câu", rem.questions))
             }
             infoCol.addView(TextView(activity).apply {
                 text = meta.joinToString(" · ")
@@ -1178,7 +1178,7 @@ object ParentHomeRuntimeView {
             })
             if (dev.pinned) {
                 titleRow.addView(TextView(activity).apply {
-                    text = str("home_badge_pinned", "置顶")
+                    text = str("home_badge_pinned", "Đã ghim")
                     textSize = 10.5f
                     setTypeface(typeface, Typeface.BOLD)
                     setTextColor(p.amber)
@@ -1189,7 +1189,7 @@ object ParentHomeRuntimeView {
             }
             if (remotePair != null && !isLanOnline) {
                 titleRow.addView(TextView(activity).apply {
-                    text = "远程"
+                    text = "Từ xa"
                     textSize = 10.5f
                     setTypeface(typeface, Typeface.BOLD)
                     setTextColor(p.accentText)
@@ -1203,16 +1203,16 @@ object ParentHomeRuntimeView {
             val metaParts = ArrayList<String>()
             metaParts.add(
                 when {
-                    isLanOnline -> str("home_badge_online", "在线")
-                    isRemoteOnline -> "远程在线"
+                    isLanOnline -> str("home_badge_online", "Trực tuyến")
+                    isRemoteOnline -> "Trực tuyến từ xa"
                     showRemoteMaint -> ParentRemoteTunnel.MAINTENANCE_MESSAGE
-                    else -> str("home_badge_offline", "离线")
+                    else -> str("home_badge_offline", "Ngoại tuyến")
                 }
             )
             if (!showRemoteMaint) {
-                metaParts.add(str(if (dev.isTv) "home_type_tv" else "home_type_mobile", if (dev.isTv) "电视" else "平板/手机"))
+                metaParts.add(str(if (dev.isTv) "home_type_tv" else "home_type_mobile", if (dev.isTv) "TV" else "Máy tính bảng / Điện thoại"))
                 if (dev.version.isNotBlank()) metaParts.add("v${dev.version}")
-                if (dev.questions > 0) metaParts.add(str("home_questions_count", "${dev.questions} 题", dev.questions))
+                if (dev.questions > 0) metaParts.add(str("home_questions_count", "${dev.questions} câu", dev.questions))
             }
             infoCol.addView(TextView(activity).apply {
                 text = metaParts.joinToString(" · ")
@@ -1241,9 +1241,9 @@ object ParentHomeRuntimeView {
                 val busy = state?.stage == LanDeviceUpgrader.Stage.CHECKING || state?.stage == LanDeviceUpgrader.Stage.INSTALLING
                 val upgradeBtn = TextView(activity).apply {
                     text = when {
-                        busy -> "升级中…"
-                        state?.stage == LanDeviceUpgrader.Stage.DONE_SILENT || state?.stage == LanDeviceUpgrader.Stage.DONE_CONFIRM -> str("common_retry", "重试")
-                        else -> str("home_upgrade_btn", "升级")
+                        busy -> "Đang nâng cấp…"
+                        state?.stage == LanDeviceUpgrader.Stage.DONE_SILENT || state?.stage == LanDeviceUpgrader.Stage.DONE_CONFIRM -> str("common_retry", "Thử lại")
+                        else -> str("home_upgrade_btn", "Nâng cấp")
                     }
                     textSize = 12.5f
                     setTypeface(typeface, Typeface.BOLD)
@@ -1302,22 +1302,22 @@ object ParentHomeRuntimeView {
                 }
                 when (state.stage) {
                     LanDeviceUpgrader.Stage.NEEDS_LOGIN -> {
-                        inlineBtns.addView(inlinePill("去登录后台", primary = true) {
+                        inlineBtns.addView(inlinePill("Đăng nhập bảng quản trị", primary = true) {
                             bridge.openDeviceConsole(activity, dev.toJson().toString())
                         })
-                        inlineBtns.addView(inlinePill("无线 ADB 升级", primary = false, startMarginDp = 8) {
+                        inlineBtns.addView(inlinePill("Nâng cấp qua ADB không dây", primary = false, startMarginDp = 8) {
                             bridge.openAdbWizard(activity, dev.ip, fixOnly = false, flavor = if (dev.isTv) "tv" else "mobile")
                         })
                         statusRow.addView(inlineBtns)
                     }
                     LanDeviceUpgrader.Stage.DONE_CONFIRM -> {
-                        inlineBtns.addView(inlinePill("屏幕没弹窗？改用无线 ADB", primary = false) {
+                        inlineBtns.addView(inlinePill("Màn hình không hiện hộp thoại? Dùng ADB không dây", primary = false) {
                             bridge.openAdbWizard(activity, dev.ip, fixOnly = false, flavor = if (dev.isTv) "tv" else "mobile")
                         })
                         statusRow.addView(inlineBtns)
                     }
                     LanDeviceUpgrader.Stage.FALLBACK_ADB -> {
-                        inlineBtns.addView(inlinePill("打开无线 ADB 向导", primary = false) {
+                        inlineBtns.addView(inlinePill("Mở trình cài đặt ADB không dây", primary = false) {
                             bridge.openAdbWizard(activity, dev.ip, fixOnly = false, flavor = if (dev.isTv) "tv" else "mobile")
                         })
                         statusRow.addView(inlineBtns)
@@ -1332,7 +1332,7 @@ object ParentHomeRuntimeView {
         private fun startInlineUpgrade(dev: SavedDev) {
             if (!upgradeInFlight.add(dev.id)) return
             val record = dev.toUpgradeRecord()
-            upgradeStates[dev.id] = LanDeviceUpgrader.UpgradeUiState(LanDeviceUpgrader.Stage.CHECKING, "正在连接 ${dev.name}…")
+            upgradeStates[dev.id] = LanDeviceUpgrader.UpgradeUiState(LanDeviceUpgrader.Stage.CHECKING, "Đang kết nối tới ${dev.name}…")
             renderDeviceList()
             Thread({
                 try {
@@ -1366,14 +1366,14 @@ object ParentHomeRuntimeView {
             val sheet = createSheetDialog()
             val card = buildSheetContainer()
             card.addView(TextView(activity).apply {
-                text = str("app_name", "题了个题·家长端")
+                text = str("app_name", "StudyOnTV Phụ huynh")
                 textSize = 16f
                 setTypeface(typeface, Typeface.BOLD)
                 setTextColor(p.textPrimary)
                 setPadding(dp(20), dp(6), dp(20), dp(2))
             })
             card.addView(TextView(activity).apply {
-                val suffix = if (bridge.env.localOnly) " · 仅本地版" else " · 内核 v$runtimeVersion"
+                val suffix = if (bridge.env.localOnly) " · Chỉ cục bộ" else " · Lõi v$runtimeVersion"
                 text = "v${bridge.env.versionName}$suffix"
                 textSize = 12.5f
                 setTextColor(p.textMuted)
@@ -1381,16 +1381,16 @@ object ParentHomeRuntimeView {
             })
             card.addView(hairline())
 
-            card.addView(buildSheetRow(str("lang_dialog_title", "应用语言"), currentLang) {
+            card.addView(buildSheetRow(str("lang_dialog_title", "Ngôn ngữ ứng dụng"), currentLang) {
                 sheet.dismiss()
                 showLanguageSheet()
             })
 
             if (!bridge.env.localOnly) {
                 card.addView(hairline(insetStartDp = 20))
-                card.addView(buildSheetRow("检查更新", "") {
+                card.addView(buildSheetRow("Kiểm tra cập nhật", "") {
                     sheet.dismiss()
-                    Toast.makeText(activity, "检查中…", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(activity, "Đang kiểm tra…", Toast.LENGTH_SHORT).show()
                     triggerHostRuntimeForceCheck()
                     ParentAdminUiStore.syncAsync(activity, bridge, force = true)
                     checkUpdatesQuietly(forceUserFeedback = true)
@@ -1399,7 +1399,7 @@ object ParentHomeRuntimeView {
 
             card.addView(hairline())
             card.addView(TextView(activity).apply {
-                text = str("common_cancel", "取消")
+                text = str("common_cancel", "Hủy")
                 textSize = 15f
                 setTypeface(typeface, Typeface.BOLD)
                 setTextColor(p.textSecondary)
@@ -1421,7 +1421,7 @@ object ParentHomeRuntimeView {
             val sheet = createSheetDialog()
             val card = buildSheetContainer()
             card.addView(TextView(activity).apply {
-                text = str("lang_dialog_title", "应用语言")
+                text = str("lang_dialog_title", "Ngôn ngữ ứng dụng")
                 textSize = 16f
                 setTypeface(typeface, Typeface.BOLD)
                 setTextColor(p.textPrimary)
@@ -1433,7 +1433,7 @@ object ParentHomeRuntimeView {
                 layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, dp(360))
             }
             val list = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
-            val allOptions = listOf("system" to str("lang_follow_system", "跟随系统")) + LOCALE_OPTIONS
+            val allOptions = listOf("system" to str("lang_follow_system", "Theo hệ thống")) + LOCALE_OPTIONS
             for ((idx, item) in allOptions.withIndex()) {
                 if (idx > 0) list.addView(hairline(insetStartDp = 20))
                 val selected = item.first.equals(current, ignoreCase = true)
@@ -1449,7 +1449,7 @@ object ParentHomeRuntimeView {
             card.addView(scroll)
             card.addView(hairline())
             card.addView(TextView(activity).apply {
-                text = str("common_cancel", "取消")
+                text = str("common_cancel", "Hủy")
                 textSize = 15f
                 setTypeface(typeface, Typeface.BOLD)
                 setTextColor(p.textSecondary)
@@ -1531,7 +1531,7 @@ object ParentHomeRuntimeView {
         private fun readSavedLanguageLabel(): String {
             val code = activity.getSharedPreferences(PREF_LOCALE, Context.MODE_PRIVATE)
                 .getString(KEY_LANGUAGE, "system").orEmpty().ifBlank { "system" }
-            if (code.equals("system", ignoreCase = true)) return str("lang_follow_system", "跟随系统")
+            if (code.equals("system", ignoreCase = true)) return str("lang_follow_system", "Theo hệ thống")
             return LOCALE_OPTIONS.firstOrNull { it.first.equals(code, ignoreCase = true) }?.second ?: code
         }
 
@@ -1563,7 +1563,7 @@ object ParentHomeRuntimeView {
             activity.runOnUiThread {
                 if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread
                 setRefreshSpinning(true)
-                scanStatusView.text = str("home_scanning", "寻找设备中…")
+                scanStatusView.text = str("home_scanning", "Đang tìm thiết bị…")
                 if (devices.isEmpty() && remoteDevices.isEmpty()) renderDeviceList()
             }
             io.execute {
@@ -1600,7 +1600,7 @@ object ParentHomeRuntimeView {
                             if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread
                             devices = merged
                             onlineIds = live
-                            scanStatusView.text = str("home_online_count", "在线 $totalOnline 台", totalOnline)
+                            scanStatusView.text = str("home_online_count", "$totalOnline trực tuyến", totalOnline)
                             renderDeviceList()
                         }
                     }
@@ -1647,7 +1647,7 @@ object ParentHomeRuntimeView {
                                         remoteOnlineRooms = remoteLiveRoomSet.toSet()
                                         remoteMaintenanceIds = remoteMaintIdSet.toSet()
                                         remoteMaintenanceRooms = remoteMaintRoomSet.toSet()
-                                        scanStatusView.text = str("home_online_count", "在线 $totalOnline 台", totalOnline)
+                                        scanStatusView.text = str("home_online_count", "$totalOnline trực tuyến", totalOnline)
                                         renderDeviceList()
                                     }
                                 } else if (res.relayUnreachable) {
@@ -1700,8 +1700,8 @@ object ParentHomeRuntimeView {
                         remoteMaintenanceIds = finalRemoteMaintIds
                         remoteMaintenanceRooms = finalRemoteMaintRooms
                         scanStatusView.text = when {
-                            uniqueOnline.isNotEmpty() -> str("home_online_count", "在线 ${uniqueOnline.size} 台", uniqueOnline.size)
-                            uniqueIds.isNotEmpty() -> str("home_total_count", "共 ${uniqueIds.size} 台", uniqueIds.size)
+                            uniqueOnline.isNotEmpty() -> str("home_online_count", "${uniqueOnline.size} trực tuyến", uniqueOnline.size)
+                            uniqueIds.isNotEmpty() -> str("home_total_count", "Tổng ${uniqueIds.size} thiết bị", uniqueIds.size)
                             else -> ""
                         }
                         updateWifiBanner()
@@ -1896,7 +1896,7 @@ object ParentHomeRuntimeView {
         private fun submitManualHost(raw: String) {
             if (ParentRemoteCrypto.isPairCodeCandidate(raw)) {
                 if (bridge.env.localOnly) {
-                    Toast.makeText(activity, "仅本地隐私版不支持远程连接", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(activity, "Bản riêng tư Local-Only không hỗ trợ kết nối từ xa", Toast.LENGTH_SHORT).show()
                     return
                 }
                 val parsedPair = ParentRemoteCrypto.parsePairCode(
@@ -1905,11 +1905,11 @@ object ParentHomeRuntimeView {
                     allowEmptyRelayUrl = true
                 )
                 if (parsedPair == null) {
-                    Toast.makeText(activity, "配对码格式无效", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(activity, "Định dạng mã ghép nối không hợp lệ", Toast.LENGTH_SHORT).show()
                     return
                 }
                 setManualExpanded(false)
-                Toast.makeText(activity, "正在连接远程设备…", Toast.LENGTH_SHORT).show()
+                Toast.makeText(activity, "Đang kết nối thiết bị từ xa…", Toast.LENGTH_SHORT).show()
                 io.execute {
                     val res = ParentRemoteTunnel.probeRemote(bridge, parsedPair.normalizedCode, 6_000L, context = activity)
                     activity.runOnUiThread {
@@ -1923,13 +1923,13 @@ object ParentHomeRuntimeView {
                             updateWifiBanner()
                             renderDeviceList()
                             if (res.online) {
-                                Toast.makeText(activity, str("home_connected", "已连上「${res.device.name}」", res.device.name), Toast.LENGTH_SHORT).show()
+                                Toast.makeText(activity, str("home_connected", "Đã kết nối «${res.device.name}»", res.device.name), Toast.LENGTH_SHORT).show()
                                 openRemoteDevice(res.device)
                             } else {
-                                Toast.makeText(activity, "已保存远程配对，设备当前离线", Toast.LENGTH_LONG).show()
+                                Toast.makeText(activity, "Đã lưu ghép nối từ xa, thiết bị hiện đang ngoại tuyến", Toast.LENGTH_LONG).show()
                             }
                         } else {
-                            Toast.makeText(activity, "远程连接失败：${res.error.ifBlank { "请检查配对码或网络" }}", Toast.LENGTH_LONG).show()
+                            Toast.makeText(activity, "Kết nối từ xa thất bại: ${res.error.ifBlank { "Vui lòng kiểm tra mã ghép nối hoặc mạng" }}", Toast.LENGTH_LONG).show()
                         }
                     }
                 }
@@ -1939,7 +1939,7 @@ object ParentHomeRuntimeView {
             if (parsed == null) {
                 val msg = str(
                     if (bridge.env.localOnly) "home_manual_err_local" else "home_manual_err_any",
-                    if (bridge.env.localOnly) "仅支持局域网 IP" else "请输入有效 IP、域名或远程配对码"
+                    if (bridge.env.localOnly) "Chỉ hỗ trợ địa chỉ IP mạng LAN" else "Vui lòng nhập IP, tên miền hoặc mã ghép nối hợp lệ"
                 )
                 Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show()
                 return
@@ -1947,7 +1947,7 @@ object ParentHomeRuntimeView {
             val (ip, port, scheme) = parsed
             val hostLabel = if ((scheme == "https" && port == 443) || (scheme == "http" && port == 80)) ip else "$ip:$port"
             setManualExpanded(false)
-            Toast.makeText(activity, str("home_connecting", "正在连接 $hostLabel…", hostLabel), Toast.LENGTH_SHORT).show()
+            Toast.makeText(activity, str("home_connecting", "Đang kết nối $hostLabel…", hostLabel), Toast.LENGTH_SHORT).show()
             io.execute {
                 val hit = probeHello(ip, port, scheme, 4_000)
                 activity.runOnUiThread {
@@ -1956,14 +1956,14 @@ object ParentHomeRuntimeView {
                         devices = mergeAndSaveDevices(listOf(hit))
                         onlineIds = onlineIds + hit.id
                         renderDeviceList()
-                        Toast.makeText(activity, str("home_connected", "已连上「${hit.name}」", hit.name), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(activity, str("home_connected", "Đã kết nối «${hit.name}»", hit.name), Toast.LENGTH_SHORT).show()
                         devices.firstOrNull { it.id == hit.id }?.let {
                             bridge.openDeviceConsole(activity, it.toJson().toString())
                         }
                     } else {
                         Toast.makeText(
                             activity,
-                            str("home_connect_failed", "连不上 $hostLabel，请确认设备已打开「题了个题」", hostLabel),
+                            str("home_connect_failed", "Không kết nối được $hostLabel, vui lòng mở StudyOnTV trên thiết bị", hostLabel),
                             Toast.LENGTH_LONG
                         ).show()
                     }
@@ -1980,7 +1980,7 @@ object ParentHomeRuntimeView {
                     if (!hotVer.isNullOrBlank()) {
                         activity.runOnUiThread {
                             if (!activity.isFinishing && !activity.isDestroyed) {
-                                Toast.makeText(activity, "已更新至内核 v$hotVer", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(activity, "Đã cập nhật lõi lên v$hotVer", Toast.LENGTH_SHORT).show()
                             }
                         }
                     }
@@ -2158,11 +2158,11 @@ object ParentHomeRuntimeView {
                         when {
                             foundParent != null -> Toast.makeText(
                                 activity,
-                                str("updater_new_version", "新版本 v${foundParent.version}", foundParent.version),
+                                str("updater_new_version", "Phiên bản mới v${foundParent.version}", foundParent.version),
                                 Toast.LENGTH_SHORT
                             ).show()
-                            okAny -> Toast.makeText(activity, "已是最新版", Toast.LENGTH_SHORT).show()
-                            else -> Toast.makeText(activity, "检查失败，请检查网络", Toast.LENGTH_SHORT).show()
+                            okAny -> Toast.makeText(activity, "Đã là bản mới nhất", Toast.LENGTH_SHORT).show()
+                            else -> Toast.makeText(activity, "Kiểm tra thất bại, vui lòng kiểm tra mạng", Toast.LENGTH_SHORT).show()
                         }
                     }
                 }
@@ -2342,7 +2342,7 @@ object ParentHomeRuntimeView {
             orientation = VERTICAL
             setBackgroundColor(p.bg)
             headerView = TextView(context).apply {
-                text = "下拉刷新"
+                text = "Kéo xuống để làm mới"
                 textSize = 12.5f
                 gravity = Gravity.CENTER
                 setTextColor(p.textMuted)
@@ -2355,10 +2355,10 @@ object ParentHomeRuntimeView {
         fun setRefreshing(active: Boolean) {
             refreshing = active
             if (active) {
-                headerView.text = "正在扫描设备…"
+                headerView.text = "Đang quét thiết bị…"
                 setHeaderHeight((40 * context.resources.displayMetrics.density + 0.5f).toInt())
             } else {
-                headerView.text = "下拉刷新"
+                headerView.text = "Kéo xuống để làm mới"
                 setHeaderHeight(0)
             }
         }
@@ -2386,7 +2386,7 @@ object ParentHomeRuntimeView {
                 MotionEvent.ACTION_MOVE -> {
                     val dy = ((ev.y - downY) * 0.5f).toInt().coerceIn(0, maxPullPx)
                     setHeaderHeight(dy)
-                    headerView.text = if (dy >= triggerPx) "松开扫描设备" else "下拉刷新"
+                    headerView.text = if (dy >= triggerPx) "Thả ra để quét thiết bị" else "Kéo xuống để làm mới"
                     return true
                 }
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {

@@ -74,9 +74,9 @@ object MediaStore {
      * 保留 `<text>` 等文本节点中的正常数学表达式，并在实体解码后按标签/样式域复检残余风险。
      */
     fun sanitizeSvg(rawBytes: ByteArray, maxBytes: Int = 2_000_000): ByteArray {
-        require(rawBytes.isNotEmpty() && rawBytes.size <= maxBytes) { "SVG 大小超出限制" }
+        require(rawBytes.isNotEmpty() && rawBytes.size <= maxBytes) { "Kích thước SVG vượt giới hạn" }
         var text = rawBytes.toString(Charsets.UTF_8).removePrefix("\uFEFF")
-        require(!text.contains('\u0000')) { "SVG 包含非法控制字符" }
+        require(!text.contains('\u0000')) { "SVG chứa ký tự điều khiển không hợp lệ" }
         repeat(4) {
             val before = text
             text = SVG_COMMENT.replace(text, "")
@@ -94,7 +94,7 @@ object MediaStore {
         val cleaned = text.trim()
         val validStructure = SVG_OPEN_TAG.containsMatchIn(cleaned) &&
             (cleaned.endsWith("</svg>", ignoreCase = true) || SVG_SELF_CLOSING.containsMatchIn(cleaned))
-        require(validStructure) { "不是有效的 SVG 图形" }
+        require(validStructure) { "Không phải hình ảnh SVG hợp lệ" }
         val decodedProbe = decodeNumericEntities(cleaned)
         val stylesSafe = SVG_STYLE_BLOCK.findAll(decodedProbe).all { m ->
             !SVG_UNSAFE_INLINE.containsMatchIn(compactControlChars(m.groupValues[2]))
@@ -103,9 +103,9 @@ object MediaStore {
             !SVG_RESIDUAL_TAG.containsMatchIn(decodedProbe) &&
                 stylesSafe &&
                 areSvgTagsSafe(decodedProbe)
-        ) { "SVG 包含不安全内容" }
+        ) { "SVG chứa nội dung không an toàn" }
         val out = cleaned.toByteArray(Charsets.UTF_8)
-        require(out.isNotEmpty() && out.size <= maxBytes) { "SVG 大小超出限制" }
+        require(out.isNotEmpty() && out.size <= maxBytes) { "Kích thước SVG vượt giới hạn" }
         return out
     }
 
@@ -313,7 +313,7 @@ object MediaStore {
     @Suppress("NewApi")
     internal fun decodeBase64(raw: String): ByteArray {
         val clean = raw.trim()
-        require(clean.isNotEmpty()) { "图片数据为空" }
+        require(clean.isNotEmpty()) { "Dữ liệu hình ảnh trống" }
         try {
             val decoded = android.util.Base64.decode(clean, android.util.Base64.DEFAULT)
             if (decoded != null) return decoded
@@ -348,7 +348,7 @@ object MediaStore {
         val prefix = "data:image/"
         val marker = ";base64,"
         val markerIndex = trimmed.indexOf(marker, ignoreCase = true)
-        require(trimmed.startsWith(prefix, ignoreCase = true) && markerIndex > prefix.length) { "图片格式不受支持" }
+        require(trimmed.startsWith(prefix, ignoreCase = true) && markerIndex > prefix.length) { "Định dạng ảnh không được hỗ trợ" }
         val subtype = trimmed.substring(prefix.length, markerIndex).substringBefore(';').trim().lowercase(Locale.US)
         val ext = when (subtype) {
             "jpeg", "jpg" -> "jpg"
@@ -356,17 +356,17 @@ object MediaStore {
             "png" -> "png"
             "gif" -> "gif"
             "svg+xml" -> "svg"
-            else -> throw IllegalArgumentException("不支持的图片格式：$subtype")
+            else -> throw IllegalArgumentException("Không hỗ trợ định dạng ảnh: $subtype")
         }
         val payload = trimmed.substring(markerIndex + marker.length)
         val rawBytes = decodeBase64(payload)
-        require(rawBytes.isNotEmpty() && rawBytes.size <= maxDecodedBytes) { "图片大小超出限制" }
+        require(rawBytes.isNotEmpty() && rawBytes.size <= maxDecodedBytes) { "Kích thước ảnh vượt giới hạn" }
         val bytes = if (ext == "svg") sanitizeSvg(rawBytes, maxDecodedBytes) else rawBytes
         val sha256 = MessageDigest.getInstance("SHA-256").digest(bytes)
             .joinToString("") { "%02x".format(Locale.US, it) }
         val name = "$sha256.$ext"
         if (!dir.exists() && !dir.mkdirs() && !dir.exists()) {
-            throw IllegalStateException("无法创建媒体目录")
+            throw IllegalStateException("Không thể tạo thư mục media")
         }
         val target = File(dir, name)
         if (!target.exists() || target.length() != bytes.size.toLong()) {
@@ -398,7 +398,7 @@ object MediaStore {
         raw: String,
         maxDataUrlLen: Int = 900_000,
         maxDecodedBytes: Int = 650_000,
-        label: String = "配图"
+        label: String = "Hình minh họa"
     ): String {
         val value = raw.trim()
         if (value.isEmpty()) return ""
@@ -408,10 +408,10 @@ object MediaStore {
             return try {
                 saveDataUrl(dir, value, maxDecodedBytes)
             } catch (e: IllegalArgumentException) {
-                throw IllegalArgumentException("${label}地址无效")
+                throw IllegalArgumentException("Địa chỉ ${label} không hợp lệ")
             }
         }
-        throw IllegalArgumentException("${label}地址无效")
+        throw IllegalArgumentException("Địa chỉ ${label} không hợp lệ")
     }
 
     /** 严格按文件名白名单读取媒体字节与 MIME，彻底阻断目录穿越。 */

@@ -211,11 +211,11 @@
         var cardParts = [];
         if (app.readScope() === 'questionOptionsAnswer') {
           var spAns = app.speakable(formatCardAnswerFallback(curCard));
-          if (spAns) cardParts.push('正确答案：' + spAns);
+          if (spAns) cardParts.push(T('feedback.answerPrefix') + spAns);
         }
         var spTip = curCard.tip ? app.speakable(curCard.tip) : '';
-        if (spTip) cardParts.push('解析：' + spTip);
-        if (cardParts.length) app.nativeCall('readInLanguage', [cardParts.join('。'), curCard.language || '']);
+        if (spTip) cardParts.push(T('feedback.tipPrefix') + spTip);
+        if (cardParts.length) app.nativeCall('readInLanguage', [cardParts.join('. '), curCard.language || '']);
       }
     }
   }
@@ -293,8 +293,8 @@
       var cardSpoken = mCard.listen ? '' : app.speakable(mCard.q);
       if (state.cardRevealed) {
         var cardAns = app.speakable(formatCardAnswerFallback(mCard));
-        if (cardAns) cardSpoken += (cardSpoken ? '。' : '') + '正确答案：' + cardAns;
-        if (mCard.tip) cardSpoken += (cardSpoken ? '。' : '') + '解析：' + app.speakable(mCard.tip);
+        if (cardAns) cardSpoken += (cardSpoken ? '. ' : '') + T('feedback.answerPrefix') + cardAns;
+        if (mCard.tip) cardSpoken += (cardSpoken ? '. ' : '') + T('feedback.tipPrefix') + app.speakable(mCard.tip);
       }
       if (cardSpoken) {
         rt.lastListenAttempt = null;

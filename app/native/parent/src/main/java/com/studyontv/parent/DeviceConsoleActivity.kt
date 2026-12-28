@@ -131,7 +131,7 @@ class DeviceConsoleActivity : Activity() {
         fun removeDevice() {
             runOnUiThread {
                 DeviceStore.remove(this@DeviceConsoleActivity, deviceId)
-                Toast.makeText(this@DeviceConsoleActivity, "已移除设备", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@DeviceConsoleActivity, "Đã gỡ thiết bị", Toast.LENGTH_SHORT).show()
                 finish()
             }
         }
@@ -155,7 +155,7 @@ class DeviceConsoleActivity : Activity() {
         val port = intent.getIntExtra(EXTRA_PORT, if (scheme == "https") 443 else LanNet.DEFAULT_HTTP_PORT)
         val parsed = LanNet.parseManualHost("$scheme://${LanNet.formatHostPort(ip, port, scheme)}", port)
         if (parsed == null) {
-            Toast.makeText(this, "无效的设备地址", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Địa chỉ thiết bị không hợp lệ", Toast.LENGTH_SHORT).show()
             finish()
             return
         }
@@ -177,7 +177,7 @@ class DeviceConsoleActivity : Activity() {
 
                 override fun onCopyUrl() {
                     val adminUrl = targetHost.adminUrl
-                    ParentUi.copyToClipboard(this@DeviceConsoleActivity, "StudyOnTV Admin", adminUrl, "已复制 $adminUrl")
+                    ParentUi.copyToClipboard(this@DeviceConsoleActivity, "StudyOnTV Admin", adminUrl, "Đã sao chép $adminUrl")
                 }
 
                 override fun onReconnect() {
@@ -332,7 +332,7 @@ class DeviceConsoleActivity : Activity() {
                 ParentDiag.warn("FileChooser", "no file picker available accept=$acceptRaw mime=$mimeType")
                 Toast.makeText(
                     this@DeviceConsoleActivity,
-                    "打不开文件选择器，请复制网址到浏览器导入",
+                    "Không mở được trình chọn tệp, hãy sao chép URL vào trình duyệt để nhập",
                     Toast.LENGTH_LONG
                 ).show()
                 return false
@@ -341,7 +341,7 @@ class DeviceConsoleActivity : Activity() {
             override fun onJsAlert(view: WebView, url: String, message: String, result: JsResult): Boolean {
                 AlertDialog.Builder(this@DeviceConsoleActivity)
                     .setMessage(message)
-                    .setPositiveButton("知道了") { _, _ -> result.confirm() }
+                    .setPositiveButton("Đã hiểu") { _, _ -> result.confirm() }
                     .setOnCancelListener { result.cancel() }
                     .show()
                 return true
@@ -350,8 +350,8 @@ class DeviceConsoleActivity : Activity() {
             override fun onJsConfirm(view: WebView, url: String, message: String, result: JsResult): Boolean {
                 AlertDialog.Builder(this@DeviceConsoleActivity)
                     .setMessage(message)
-                    .setPositiveButton("确定") { _, _ -> result.confirm() }
-                    .setNegativeButton("取消") { _, _ -> result.cancel() }
+                    .setPositiveButton("Xác nhận") { _, _ -> result.confirm() }
+                    .setNegativeButton("Hủy") { _, _ -> result.cancel() }
                     .setOnCancelListener { result.cancel() }
                     .show()
                 return true
@@ -370,8 +370,8 @@ class DeviceConsoleActivity : Activity() {
                 AlertDialog.Builder(this@DeviceConsoleActivity)
                     .setMessage(message)
                     .setView(input)
-                    .setPositiveButton("确定") { _, _ -> result.confirm(input.text?.toString().orEmpty()) }
-                    .setNegativeButton("取消") { _, _ -> result.cancel() }
+                    .setPositiveButton("Xác nhận") { _, _ -> result.confirm(input.text?.toString().orEmpty()) }
+                    .setNegativeButton("Hủy") { _, _ -> result.cancel() }
                     .setOnCancelListener { result.cancel() }
                     .show()
                 return true
@@ -380,7 +380,7 @@ class DeviceConsoleActivity : Activity() {
 
         webView.setDownloadListener(DownloadListener { url, userAgent, contentDisposition, mimeType, _ ->
             if (!url.startsWith("${targetHost.baseUrl}/")) {
-                Toast.makeText(this, "请更新后台后重新导出", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Vui lòng cập nhật bảng quản trị rồi xuất lại", Toast.LENGTH_SHORT).show()
                 return@DownloadListener
             }
             val fileName = URLUtil.guessFileName(url, contentDisposition, mimeType)

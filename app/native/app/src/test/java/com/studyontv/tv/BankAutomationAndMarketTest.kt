@@ -76,26 +76,26 @@ class BankAutomationAndMarketTest {
             android.content.pm.PackageInstaller.STATUS_FAILURE_INCOMPATIBLE,
             "INSTALL_FAILED_USER_RESTRICTED: Failed INSTALL_CANCELED_BY_USER"
         )
-        assertTrue("Expected cancel prompt, got: $canceled", canceled.contains("取消") || canceled.contains("权限"))
-        assertFalse("Must not falsely claim incompatible: $canceled", canceled.contains("不兼容"))
+        assertTrue("Expected cancel prompt, got: $canceled", canceled.contains("hủy") || canceled.contains("quyền"))
+        assertFalse("Must not falsely claim incompatible: $canceled", canceled.contains("không tương thích"))
 
         val rejected = UpdateInstallReceiver.formatInstallFailure(
             android.content.pm.PackageInstaller.STATUS_FAILURE_ABORTED,
             "INSTALL_FAILED_ABORTED: User rejected permissions"
         )
-        assertTrue(rejected.contains("取消") || rejected.contains("权限"))
+        assertTrue(rejected.contains("hủy") || rejected.contains("quyền"))
 
         val permDenied = UpdateInstallReceiver.formatInstallFailure(
             1,
             "INSTALL_FAILED_INTERNAL_ERROR: Permission Denied"
         )
-        assertTrue(permDenied.contains("未知来源") || permDenied.contains("权限"))
+        assertTrue(permDenied.contains("không rõ nguồn gốc") || permDenied.contains("quyền"))
 
         val realIncompat = UpdateInstallReceiver.formatInstallFailure(
             android.content.pm.PackageInstaller.STATUS_FAILURE_INCOMPATIBLE,
             "INSTALL_FAILED_NO_MATCHING_ABIS"
         )
-        assertTrue(realIncompat.contains("不兼容"))
+        assertTrue(realIncompat.contains("không tương thích"))
     }
 
     @Test
@@ -141,7 +141,7 @@ class BankAutomationAndMarketTest {
             enabledCount = 42, minimum = 30
         )
         assertFalse(skipThreshold.shouldGenerate)
-        assertEquals("当前启用题 42 道，未低于阈值 30", skipThreshold.skipReason)
+        assertEquals("Hiện có 42 câu đang bật, chưa thấp hơn ngưỡng 30", skipThreshold.skipReason)
 
         // 常规阈值模式：低于阈值时触发补题
         val runThreshold = BankAutomation.decideAiRefill(
@@ -166,7 +166,7 @@ class BankAutomationAndMarketTest {
             enabledCount = 120, minimum = 30
         )
         assertFalse(skipDailyDone.shouldGenerate)
-        assertEquals("今日已完成自动补题", skipDailyDone.skipReason)
+        assertEquals("Hôm nay đã hoàn tất tự động bổ sung câu hỏi", skipDailyDone.skipReason)
 
         // 每日补题模式：同日已补过但题库掉到阈值以下时仍兜底按阈值补题
         val fallbackThreshold = BankAutomation.decideAiRefill(
@@ -190,7 +190,7 @@ class BankAutomationAndMarketTest {
             enabledCount = 80, minimum = 30
         )
         assertFalse(coldSkip.shouldGenerate)
-        assertTrue(coldSkip.skipReason.contains("未校准"))
+        assertTrue(coldSkip.skipReason.contains("chưa đồng bộ"))
 
         val coldThreshold = BankAutomation.decideAiRefill(
             dailyRefill = true, lastDailyRefillDate = "2026-12-19", todayDate = "1970-01-01",
@@ -205,7 +205,7 @@ class BankAutomationAndMarketTest {
             enabledCount = 80, minimum = 30
         )
         assertFalse(rollbackSkip.shouldGenerate)
-        assertEquals("今日已完成自动补题", rollbackSkip.skipReason)
+        assertEquals("Hôm nay đã hoàn tất tự động bổ sung câu hỏi", rollbackSkip.skipReason)
 
         // 严格递增跨日（today > last）才触发每日补题
         val nextDay = BankAutomation.decideAiRefill(

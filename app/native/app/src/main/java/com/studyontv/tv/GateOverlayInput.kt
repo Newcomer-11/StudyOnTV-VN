@@ -58,7 +58,7 @@ internal class GateOverlayInput(private val context: Context) {
             setPadding((64 * dp).toInt(), (24 * dp).toInt(), (64 * dp).toInt(), (24 * dp).toInt())
         }
         content.addView(TextView(context).apply {
-            text = if (passwordMode) "家长验证" else "填写答案"
+            text = if (passwordMode) "Xác minh phụ huynh" else "Nhập đáp án"
             textSize = 26f
             setTextColor(TvUi.foreground(context))
         })
@@ -75,7 +75,7 @@ internal class GateOverlayInput(private val context: Context) {
         // 不用函数内 lateinit var + 局部函数：避免 Kotlin 2.0 生成 Ref$ObjectRef 与
         // throwUninitializedPropertyAccessException + aconst_null 在部分 Android 10 ART 上触发 VerifyError。
         val edit = EditText(context)
-        edit.hint = if (passwordMode) "输入家长管理密码" else "用遥控器或输入法填写答案，完成后选“确定”"
+        edit.hint = if (passwordMode) "Nhập mật khẩu quản trị phụ huynh" else "Dùng điều khiển hoặc bàn phím nhập đáp án, xong chọn «Xác nhận»"
         edit.inputType = if (passwordMode) InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             else InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
         edit.imeOptions = EditorInfo.IME_ACTION_DONE or EditorInfo.IME_FLAG_NO_EXTRACT_UI
@@ -114,11 +114,11 @@ internal class GateOverlayInput(private val context: Context) {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
         }
-        addActionButton(row, edit, targetWeb, dp, if (passwordMode) "验证解锁" else "确定", primary = true) {
+        addActionButton(row, edit, targetWeb, dp, if (passwordMode) "Xác minh mở khóa" else "Xác nhận", primary = true) {
             commit(edit, targetWeb, accepted = true)
         }
         if (language != null) {
-            val button = addActionButton(row, edit, targetWeb, dp, "语音输入 / 重录", primary = false) {
+            val button = addActionButton(row, edit, targetWeb, dp, "Nhập giọng nói", primary = false) {
                 toggleVoice(language)
             }
             val notice = TvUi.text(context, "", 16f, TvUi.muted(context)).apply { visibility = View.GONE }
@@ -127,11 +127,11 @@ internal class GateOverlayInput(private val context: Context) {
                 if (editor === edit) updateVoice(button, edit, notice, state, text)
             }
         }
-        addActionButton(row, edit, targetWeb, dp, "清空", primary = false) {
+        addActionButton(row, edit, targetWeb, dp, "Xóa hết", primary = false) {
             voice?.cancel()
             edit.setText("")
         }
-        addActionButton(row, edit, targetWeb, dp, "取消", primary = false) {
+        addActionButton(row, edit, targetWeb, dp, "Hủy", primary = false) {
             commit(edit, targetWeb, accepted = false)
         }
         content.addView(row, LinearLayout.LayoutParams(-1, -2).apply { topMargin = (20 * dp).toInt() })
@@ -153,9 +153,9 @@ internal class GateOverlayInput(private val context: Context) {
 
     private fun updateVoice(button: Button, edit: EditText, notice: TextView, state: String, text: String) {
         button.text = when (state) {
-            "recording", "partial" -> "停止并识别"
-            "checking" -> "正在识别…"
-            else -> "语音输入 / 重录"
+            "recording", "partial" -> "Dừng & nhận diện"
+            "checking" -> "Đang nhận diện…"
+            else -> "Nhập giọng nói"
         }
         if (state != "idle") notice.visibility = View.GONE
         if (state == "result" || state == "partial") {

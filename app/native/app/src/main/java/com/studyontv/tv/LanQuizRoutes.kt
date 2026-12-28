@@ -92,7 +92,7 @@ internal fun LanServer.registerQuizRoutes() {
                 ctx,
                 403,
                 err(decision.errorCode ?: "child_pin_invalid")
-                    .put("message", decision.message ?: "切换密码错误，请重试")
+                    .put("message", decision.message ?: "Sai mật khẩu chuyển hồ sơ, vui lòng thử lại")
             )
         }
         DeviceRuntime.learning.switchChild(targetId)

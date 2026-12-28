@@ -39,18 +39,18 @@ internal object RuntimeConfigCompat {
         val reqColor = if (hasColor) input.optString("learningColor") else ""
         val reqStyle = if (hasStyle) input.optString("learningStyle") else ""
         if (hasColor && reqColor !in LEARNING_COLORS) {
-            return err(400, "bad_request", "未知的学习页颜色")
+            return err(400, "bad_request", "Màu sắc trang học không xác định")
         }
         if (hasStyle && reqStyle !in LEARNING_STYLES) {
-            return err(400, "bad_request", "未知的学习页样式")
+            return err(400, "bad_request", "Kiểu dáng trang học không xác định")
         }
         val reqLimits: JSONObject? = if (hasLimits) {
             val raw = input.optJSONObject("appDailyLimits")
-                ?: return err(400, "bad_request", "应用每日限时格式不正确")
+                ?: return err(400, "bad_request", "Định dạng giới hạn ứng dụng hằng ngày không hợp lệ")
             try {
                 RuntimeAppDailyLimits.validateAndNormalize(raw)
             } catch (e: IllegalArgumentException) {
-                return err(400, "bad_request", e.message ?: "应用每日限时格式不正确")
+                return err(400, "bad_request", e.message ?: "Định dạng giới hạn ứng dụng hằng ngày không hợp lệ")
             }
         } else null
 

@@ -243,7 +243,7 @@ internal object RuntimeManager {
     }
 
     fun startUpdate(ctx: Context, autoTriggered: Boolean = false): Pair<Int, JSONObject> {
-        if (LocalOnlyGuard.enabled) return 403 to JSONObject().put("error", "纯本地版本不支持在线热更新")
+        if (LocalOnlyGuard.enabled) return 403 to JSONObject().put("error", "Bản chỉ cục bộ không hỗ trợ cập nhật nóng trực tuyến")
         val appCtx = ctx.applicationContext ?: ctx
         if (!autoTriggered) Prefs.setRuntimeSkippedAutoCode(appCtx, 0)
         if (!updatingFlag.compareAndSet(false, true)) return 200 to status(appCtx)
@@ -252,23 +252,23 @@ internal object RuntimeManager {
             try {
                 val release = latestRelease ?: checkNow(appCtx)
                 if (release == null || release.downloadUrls.isEmpty()) {
-                    lastError = "当前已是最新内核"
+                    lastError = "Lõi hiện tại đã là mới nhất"
                     return@Thread
                 }
                 if (release.code in Prefs.runtimeBlacklist(appCtx)) {
-                    lastError = "该内核版本 v${release.version} 曾启动失败已自动隔离"
+                    lastError = "Phiên bản lõi v${release.version} từng lỗi khởi động nên đã bị cách ly"
                     return@Thread
                 }
                 val tmp = File(runtimeDir(appCtx), "download-${release.code}.tmp")
                 try {
                     val downloadedFrom = RuntimeUpdaterSources.downloadRuntimeApk(release, tmp) { lastError = it }
                     if (downloadedFrom == null) {
-                        if (lastError.isEmpty()) lastError = "内核包下载失败，请检查网络"
+                        if (lastError.isEmpty()) lastError = "Tải gói lõi thất bại, vui lòng kiểm tra mạng"
                         return@Thread
                     }
                     val installed = installSignedRuntimeApk(appCtx, tmp, release.sha256, downloadedFrom, "auto")
                     if (!installed.optBoolean("ok")) {
-                        lastError = installed.optString("error").ifEmpty { "内核包签名或兼容性校验未通过，已拒绝加载" }
+                        lastError = installed.optString("error").ifEmpty { "Gói lõi không qua bước kiểm tra chữ ký hoặc tương thích, đã từ chối nạp" }
                         return@Thread
                     }
                     latestRelease = null
@@ -276,7 +276,7 @@ internal object RuntimeManager {
                     if (tmp.exists()) tmp.delete()
                 }
             } catch (e: Exception) {
-                lastError = "内核更新失败：${e.message ?: e.javaClass.simpleName}"
+                lastError = "Cập nhật lõi thất bại: ${e.message ?: e.javaClass.simpleName}"
                 Diag.error("Runtime", "runtime update failed", e)
             } finally {
                 updatingFlag.set(false)
@@ -295,18 +295,18 @@ internal object RuntimeManager {
         applyMode: String = "auto"
     ): JSONObject {
         val appCtx = ctx.applicationContext ?: ctx
-        if (LocalOnlyGuard.enabled) return JSONObject().put("ok", false).put("error", "纯本地版本不支持在线热更新")
-        if (!apkFile.isFile || apkFile.length() <= 0L) return JSONObject().put("ok", false).put("error", "内核安装包不存在")
+        if (LocalOnlyGuard.enabled) return JSONObject().put("ok", false).put("error", "Bản chỉ cục bộ không hỗ trợ cập nhật nóng trực tuyến")
+        if (!apkFile.isFile || apkFile.length() <= 0L) return JSONObject().put("ok", false).put("error", "Gói cài đặt lõi không tồn tại")
         val cleanSha = expectedSha256.trim().lowercase(java.util.Locale.US)
         if (cleanSha.isNotEmpty() && !RuntimeVerify.sha256File(apkFile).equals(cleanSha, ignoreCase = true)) {
-            return JSONObject().put("ok", false).put("error", "内核包校验和不一致")
+            return JSONObject().put("ok", false).put("error", "Mã kiểm tra gói lõi không khớp")
         }
         val verified = RuntimeVerify.verifySignedRuntimeApk(apkFile, allowedCerts(appCtx), HostContract.HOST_API_VERSION)
-            ?: return JSONObject().put("ok", false).put("error", "内核包签名或兼容性校验未通过，已拒绝加载").also {
+            ?: return JSONObject().put("ok", false).put("error", "Gói lõi không qua bước kiểm tra chữ ký hoặc tương thích, đã từ chối nạp").also {
                 Diag.error("Runtime", "rejected untrusted runtime apk from $source")
             }
         if (verified.runtimeCode in Prefs.runtimeBlacklist(appCtx)) {
-            return JSONObject().put("ok", false).put("error", "该内核版本 v${verified.runtimeVersion} 曾启动失败已自动隔离")
+            return JSONObject().put("ok", false).put("error", "Phiên bản lõi v${verified.runtimeVersion} từng lỗi khởi động nên đã bị cách ly")
         }
         val targetDir = File(runtimeDir(appCtx), "r${verified.runtimeCode}").apply { mkdirs() }
         val targetApk = File(targetDir, "runtime.apk")

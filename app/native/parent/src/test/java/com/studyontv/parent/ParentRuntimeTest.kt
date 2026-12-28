@@ -167,7 +167,7 @@ class ParentRuntimeTest {
             localOnly = true
         )
         assertNull(ws)
-        assertTrue(wsErr.contains("仅本地"))
+        assertTrue(wsErr.contains("Local-Only"))
 
         // 宿主 adbShell 目标仅允许 RFC1918 私网 IP + 1024..65535 端口
         assertTrue(ParentHostBridgeImpl.isAllowedAdbTarget("192.168.1.10", 5555))

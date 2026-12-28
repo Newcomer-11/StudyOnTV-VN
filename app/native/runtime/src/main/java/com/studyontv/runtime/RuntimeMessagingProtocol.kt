@@ -20,6 +20,8 @@ internal object RuntimeMessagingProtocol {
         origin = "chrome-extension://jdiccldimpdaibmpdkjnbmckianbfold",
         outputFormat = "audio-24khz-48kbitrate-mono-mp3",
         voices = listOf(
+            "vi-VN-HoaiMyNeural",
+            "vi-VN-NamMinhNeural",
             "zh-CN-XiaoxiaoNeural",
             "zh-CN-YunxiNeural",
             "zh-CN-YunjianNeural",
@@ -36,11 +38,13 @@ internal object RuntimeMessagingProtocol {
     fun defaultEdgeVoice(language: String): String {
         val tag = language.lowercase(Locale.US)
         return when {
+            tag.startsWith("vi") -> "vi-VN-HoaiMyNeural"
             tag.startsWith("zh-hk") || tag.startsWith("yue") -> "zh-HK-HiuGaaiNeural"
             tag.startsWith("zh-tw") -> "zh-TW-HsiaoChenNeural"
+            tag.startsWith("zh") -> "zh-CN-XiaoxiaoNeural"
             tag.startsWith("en-gb") -> "en-GB-SoniaNeural"
             tag.startsWith("en") -> "en-US-JennyNeural"
-            else -> "zh-CN-XiaoxiaoNeural"
+            else -> "vi-VN-HoaiMyNeural"
         }
     }
 
@@ -52,9 +56,18 @@ internal object RuntimeMessagingProtocol {
         return false
     }
 
+    private fun containsVietnameseDiacritics(text: String): Boolean {
+        for (ch in text) {
+            if (ch in "ăâđêôơưĂÂĐÊÔƠƯáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵÁÀẢÃẠẤẦẨẪẬẮẰẲẴẶÉÈẺẼẸẾỀỂỄỆÍÌỈĨỊÓÒỎÕỌỐỒỔỖỘỚỜỞỠỢÚÙỦŨỤỨỪỬỮỰÝỲỶỸỴ") return true
+        }
+        return false
+    }
+
     fun resolveEdgeVoice(text: String, configuredVoice: String, language: String): String {
         val base = configuredVoice.trim().ifEmpty { defaultEdgeVoice(language) }
         if (base.startsWith("en-", ignoreCase = true) && containsCjk(text)) return "zh-CN-XiaoxiaoNeural"
+        if (base.startsWith("en-", ignoreCase = true) && containsVietnameseDiacritics(text)) return "vi-VN-HoaiMyNeural"
+        if (base.startsWith("vi-", ignoreCase = true) && containsCjk(text) && !containsVietnameseDiacritics(text)) return "zh-CN-XiaoxiaoNeural"
         return base
     }
 
@@ -117,33 +130,33 @@ internal object RuntimeMessagingProtocol {
         }
     }
 
-    private fun reportTitle(report: DailyReportInput): String = "【学习日报】${report.date} · ${report.device}"
+    private fun reportTitle(report: DailyReportInput): String = "[Báo cáo học tập] ${report.date} · ${report.device}"
 
     fun renderReportText(report: DailyReportInput, markdown: Boolean): String = buildString {
         val title = reportTitle(report)
         if (markdown) append("### ").append(title).append("\n\n") else append(title).append("\n")
         if (report.children.isEmpty()) {
-            append("今日暂无学习与观看记录")
+            append("Hôm nay chưa có lịch sử học và xem")
             return@buildString
         }
         report.children.forEachIndexed { idx, c ->
             if (idx > 0) append("\n")
-            append(if (markdown) "**${c.name}**" else "【${c.name}】").append("\n")
+            append(if (markdown) "**${c.name}**" else "[${c.name}]").append("\n")
             if (c.answered == 0 && c.watchMinutes < 0.5 && c.pendingReviews == 0) {
-                append("今日暂无答题和观看记录\n")
+                append("Hôm nay chưa có lượt làm bài và xem\n")
             } else {
                 if (c.answered > 0) {
-                    append("· 答题：").append(c.answered).append(" 题（正确率 ").append(c.accuracy)
-                        .append("%，通过 ").append(c.rounds).append(" 组）\n")
+                    append("· Làm bài: ").append(c.answered).append(" câu (đúng ").append(c.accuracy)
+                        .append("%, đạt ").append(c.rounds).append(" lượt)\n")
                 } else {
-                    append("· 答题：0 题\n")
+                    append("· Làm bài: 0 câu\n")
                 }
-                append("· 观看：").append(c.watchMinutes.roundToInt()).append(" 分钟")
-                if (c.dailyLimitMinutes > 0) append(" / 上限 ").append(c.dailyLimitMinutes).append(" 分钟")
+                append("· Thời gian xem: ").append(c.watchMinutes.roundToInt()).append(" phút")
+                if (c.dailyLimitMinutes > 0) append(" / giới hạn ").append(c.dailyLimitMinutes).append(" phút")
                 append("\n")
-                append("· 错题待清：").append(c.wrongCount).append(" 题 · 待复习：").append(c.dueCount)
-                    .append(" 题 · 连胜：").append(c.streakDays).append(" 天\n")
-                if (c.pendingReviews > 0) append("· 待家长批改：").append(c.pendingReviews).append(" 题\n")
+                append("· Câu sai cần ôn: ").append(c.wrongCount).append(" câu · Cần ôn tập: ").append(c.dueCount)
+                    .append(" câu · Chuỗi ngày học: ").append(c.streakDays).append(" ngày\n")
+                if (c.pendingReviews > 0) append("· Chờ phụ huynh chấm: ").append(c.pendingReviews).append(" câu\n")
             }
         }
     }.trim()
@@ -156,7 +169,7 @@ internal object RuntimeMessagingProtocol {
             "wecom" -> JSONObject().put("msgtype", "markdown").put("markdown", JSONObject().put("content", md))
             "feishu" -> JSONObject().put("msg_type", "text").put("content", JSONObject().put("text", plain))
             "dingtalk" -> JSONObject().put("msgtype", "markdown").put("markdown", JSONObject().put("title", title).put("text", md))
-            "bark" -> JSONObject().put("title", title).put("body", plain).put("group", "题了个题")
+            "bark" -> JSONObject().put("title", title).put("body", plain).put("group", "StudyOnTV")
             "serverchan" -> JSONObject().put("title", title).put("desp", md)
             else -> {
                 val arr = JSONArray()
@@ -180,29 +193,29 @@ internal object RuntimeMessagingProtocol {
         val body = responseBody.trim()
         if (httpCode !in 200..299) {
             val detail = body.take(120)
-            return "推送失败（HTTP $httpCode）" + if (detail.isNotEmpty()) "：$detail" else ""
+            return "Gửi thất bại (HTTP $httpCode)" + if (detail.isNotEmpty()) ": $detail" else ""
         }
         val json = (if (body.startsWith("{")) try { JSONObject(body) } catch (_: Exception) { null } else null)
             ?: return null
         return when (channel) {
             "wecom", "dingtalk" -> {
                 val code = json.optInt("errcode", 0)
-                if (code != 0) "推送被拒绝（errcode=$code）：${json.optString("errmsg").take(100)}" else null
+                if (code != 0) "Bị từ chối (errcode=$code): ${json.optString("errmsg").take(100)}" else null
             }
             "feishu" -> {
                 val code = if (json.has("code")) json.optInt("code", 0) else json.optInt("StatusCode", 0)
                 if (code != 0) {
                     val msg = json.optString("msg").ifEmpty { json.optString("StatusMessage") }
-                    "飞书推送失败（code=$code）：${msg.take(100)}"
+                    "Gửi Feishu/Lark thất bại (code=$code): ${msg.take(100)}"
                 } else null
             }
             "bark" -> {
                 val code = json.optInt("code", 200)
-                if (code != 200) "Bark 推送失败（code=$code）：${json.optString("message").take(100)}" else null
+                if (code != 200) "Gửi Bark thất bại (code=$code): ${json.optString("message").take(100)}" else null
             }
             "serverchan" -> {
                 val code = json.optInt("code", 0)
-                if (code != 0) "Server酱推送失败（code=$code）：${json.optString("message").take(100)}" else null
+                if (code != 0) "Gửi ServerChan thất bại (code=$code): ${json.optString("message").take(100)}" else null
             }
             else -> null
         }

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <meta name="theme-color" content="#151C15">
-<title data-i18n="brand.title">题了个题 · 先学再看</title>
+<title data-i18n="brand.title">StudyOnTV · Học trước xem sau</title>
 <link rel="stylesheet" href="assets/css/tv.css">
 <link rel="stylesheet" href="assets/css/features.css">
 <link rel="stylesheet" href="assets/css/study-looks.css">
@@ -14,10 +14,10 @@
 <body>
 <div class="bg"></div>
 <header class="topbar">
-  <div class="topleft"><div class="brand" data-i18n="brand.name">题了个题</div><button class="btn btn-ghost focusable top-nav-btn" id="topNavBtn" style="display:none"></button></div>
+  <div class="topleft"><div class="brand" data-i18n="brand.name">StudyOnTV</div><button class="btn btn-ghost focusable top-nav-btn" id="topNavBtn" style="display:none"></button></div>
   <div class="topright"><span class="pill" id="topPill" style="display:none"></span><span class="clock" id="clock"></span><span class="counter"><b id="qIndex"></b><i id="qTotal"></i></span></div>
 </header>
-<div class="update-tip" id="updateTip"><span class="update-text" id="updateText"></span><button class="update-btn focusable" id="updateGo" data-action="update-go" data-i18n="update.btnUpdate">更新</button><button class="update-close focusable" id="updateClose" data-action="update-close" data-i18n-aria-label="common.close" aria-label="关闭">×</button></div>
+<div class="update-tip" id="updateTip"><span class="update-text" id="updateText"></span><button class="update-btn focusable" id="updateGo" data-action="update-go" data-i18n="update.btnUpdate">Cập nhật</button><button class="update-close focusable" id="updateClose" data-action="update-close" data-i18n-aria-label="common.close" aria-label="Đóng">×</button></div>
 <main id="stage">
   <section class="screen" id="screen-quiz">
     <div class="quiz-wrap">
@@ -31,11 +31,11 @@
               <div class="question-media" id="qMedia"></div>
               <div class="ask-text">
                 <div class="quiz-tags" id="qTags"><span class="quiz-tag" id="qMode"></span><span class="quiz-tag" id="qKind"></span></div>
-                <h1 class="question" id="qText"><span class="question-body" id="qBody" data-i18n="common.loading">加载中…</span><button class="btn btn-ghost focusable read-aloud-btn" id="readAloudBtn" data-action="read-aloud" style="display:none" data-i18n-aria-label="common.readQuestion" aria-label="朗读题目"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></h1>
+                <h1 class="question" id="qText"><span class="question-body" id="qBody" data-i18n="common.loading">Đang tải…</span><button class="btn btn-ghost focusable read-aloud-btn" id="readAloudBtn" data-action="read-aloud" style="display:none" data-i18n-aria-label="common.readQuestion" aria-label="Đọc câu hỏi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></h1>
                 <div class="feedback" id="qFeedback" role="status" aria-live="polite"><div class="fb-title" id="fbTitle"></div><div class="fb-answer" id="fbAnswer"></div><div class="fb-tip" id="fbTip"></div></div>
               </div>
             </div>
-            <div class="fb-actions"><button class="btn btn-ghost focusable read-aloud-btn" id="fbReadAloud" data-action="read-aloud" style="display:none" data-i18n-aria-label="common.readAloud" aria-label="朗读"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button><button class="btn btn-primary focusable" id="fbNext" data-action="next" data-i18n="common.continue">继续</button></div>
+            <div class="fb-actions"><button class="btn btn-ghost focusable read-aloud-btn" id="fbReadAloud" data-action="read-aloud" style="display:none" data-i18n-aria-label="common.readAloud" aria-label="Đọc to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button><button class="btn btn-primary focusable" id="fbNext" data-action="next" data-i18n="common.continue">Tiếp tục</button></div>
           </div>
           <div class="options" id="qOptions"></div>
           <div class="pool-status" id="qPool"></div>
@@ -49,16 +49,16 @@
       <div class="hub-heading">
         <div class="hub-who">
           <span class="kid-avatar" id="hubAvatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4.5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span>
-          <div><h1 class="hub-title" id="hubTitle" data-i18n="hub.title">自主学习中心</h1><p class="hub-subtitle" id="hubSubtitle" style="display:none"></p></div>
+          <div><h1 class="hub-title" id="hubTitle" data-i18n="hub.title">Trung tâm tự học</h1><p class="hub-subtitle" id="hubSubtitle" style="display:none"></p></div>
         </div>
         <div class="hub-stats"><span class="hub-stat" id="hubStreak"></span><span class="hub-stat" id="hubMastered"></span><span class="hub-stat" id="hubToday"></span></div>
       </div>
       <!-- 第一块最宽，放最该做的事，由 app-hub.js 排到首位；其余三块等宽 -->
       <div class="hub-grid" id="hubGrid">
-        <button class="hub-card focusable" data-action="start-study" data-focus="due"><span class="hub-card-text"><span class="hub-card-title" data-i18n="hub.cardDueTitle">今日记忆复习</span><span class="hub-card-count" id="hubDueBadge"></span></span><span class="hub-card-go" data-i18n="hub.go">开始</span></button>
-        <button class="hub-card focusable" data-action="start-study" data-focus="wrong" data-memorize="1"><span class="hub-card-text"><span class="hub-card-title" data-i18n="hub.cardWrongTitle">错题先背再测</span><span class="hub-card-count" id="hubWrongBadge"></span></span><span class="hub-card-go" data-i18n="hub.go">开始</span></button>
-        <button class="hub-card focusable" data-action="start-study" data-focus="quiz"><span class="hub-card-text"><span class="hub-card-title" data-i18n="hub.cardQuizTitle">闯关刷题练习</span><span class="hub-card-count" id="hubQuizBadge"></span></span><span class="hub-card-go" data-i18n="hub.go">开始</span></button>
-        <button class="hub-card focusable" data-action="start-study" data-focus="memorize"><span class="hub-card-text"><span class="hub-card-title" data-i18n="hub.cardFlashTitle">闪卡背诵模式</span><span class="hub-card-count" id="hubCardBadge"></span></span><span class="hub-card-go" data-i18n="hub.go">开始</span></button>
+        <button class="hub-card focusable" data-action="start-study" data-focus="due"><span class="hub-card-text"><span class="hub-card-title" data-i18n="hub.cardDueTitle">Ôn tập trí nhớ hôm nay</span><span class="hub-card-count" id="hubDueBadge"></span></span><span class="hub-card-go" data-i18n="hub.go">Bắt đầu</span></button>
+        <button class="hub-card focusable" data-action="start-study" data-focus="wrong" data-memorize="1"><span class="hub-card-text"><span class="hub-card-title" data-i18n="hub.cardWrongTitle">Học lại câu sai</span><span class="hub-card-count" id="hubWrongBadge"></span></span><span class="hub-card-go" data-i18n="hub.go">Bắt đầu</span></button>
+        <button class="hub-card focusable" data-action="start-study" data-focus="quiz"><span class="hub-card-text"><span class="hub-card-title" data-i18n="hub.cardQuizTitle">Luyện đề vượt ải</span><span class="hub-card-count" id="hubQuizBadge"></span></span><span class="hub-card-go" data-i18n="hub.go">Bắt đầu</span></button>
+        <button class="hub-card focusable" data-action="start-study" data-focus="memorize"><span class="hub-card-text"><span class="hub-card-title" data-i18n="hub.cardFlashTitle">Chế độ Flashcard</span><span class="hub-card-count" id="hubCardBadge"></span></span><span class="hub-card-go" data-i18n="hub.go">Bắt đầu</span></button>
       </div>
     </div>
   </section>
@@ -81,7 +81,7 @@
             <h1 class="dict-ans-title" id="dictAnsTitle"></h1>
             <span class="dict-ans-count" id="dictAnsCount"></span>
           </div>
-          <button class="btn btn-primary focusable dict-close-btn" id="dictCloseBtn" data-action="dictation-close" data-i18n="dictation.closeAnswers">完成并关闭</button>
+          <button class="btn btn-primary focusable dict-close-btn" id="dictCloseBtn" data-action="dictation-close" data-i18n="dictation.closeAnswers">Hoàn thành &amp; Đóng</button>
         </div>
         <ol class="dict-ans-list" id="dictAnsList"></ol>
       </div>
@@ -90,9 +90,9 @@
   <section class="screen" id="screen-pair">
     <div class="pair-wrap">
       <div class="pair-copy">
-        <h1 class="pair-title" data-i18n="pair.title">用手机管理这台设备</h1>
+        <h1 class="pair-title" data-i18n="pair.title">Quản lý thiết bị này bằng điện thoại</h1>
         <div class="pair-url-wrap"><a class="pair-url" id="pairUrl" href="/admin/"></a></div>
-        <div class="lock-actions"><button class="btn btn-primary focusable" id="pairOpenLocal" data-action="open-local-admin" data-i18n="pair.openLocal">本机打开管理面板</button><button class="btn btn-ghost focusable" id="pairCopyUrl" data-action="copy-pair-url" data-i18n="pair.copyUrl">复制地址</button><button class="btn btn-ghost focusable" data-action="quiz" data-i18n="common.backQuiz">返回答题</button><button class="btn btn-ghost focusable" data-action="permissions" data-i18n="pair.permissions">权限设置</button><button class="btn btn-ghost focusable" data-action="password" data-i18n="pair.password">修改密码</button></div>
+        <div class="lock-actions"><button class="btn btn-primary focusable" id="pairOpenLocal" data-action="open-local-admin" data-i18n="pair.openLocal">Mở bảng quản trị trên máy này</button><button class="btn btn-ghost focusable" id="pairCopyUrl" data-action="copy-pair-url" data-i18n="pair.copyUrl">Sao chép địa chỉ</button><button class="btn btn-ghost focusable" data-action="quiz" data-i18n="common.backQuiz">Quay lại làm bài</button><button class="btn btn-ghost focusable" data-action="permissions" data-i18n="pair.permissions">Cài đặt quyền</button><button class="btn btn-ghost focusable" data-action="password" data-i18n="pair.password">Đổi mật khẩu</button></div>
       </div>
       <div class="qr-box" id="pairQr"></div>
     </div>
@@ -100,8 +100,8 @@
 </main>
 <div class="pin-modal" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
   <div class="pin-dialog">
-    <h2 class="pin-title" id="pinTitle" data-i18n="pin.title">输入切换密码</h2>
-    <input class="pin-input" id="pinInput" type="password" inputmode="none" readonly maxlength="20" autocomplete="off" data-i18n-placeholder="pin.placeholder" placeholder="请点击下方数字输入密码">
+    <h2 class="pin-title" id="pinTitle" data-i18n="pin.title">Nhập mật khẩu chuyển hồ sơ</h2>
+    <input class="pin-input" id="pinInput" type="password" inputmode="none" readonly maxlength="20" autocomplete="off" data-i18n-placeholder="pin.placeholder" placeholder="Chạm các số bên dưới để nhập mật khẩu">
     <div class="pin-error" id="pinError" role="alert"></div>
     <div class="pin-pad" id="pinPad">
       <button class="btn btn-ghost focusable pin-key" data-action="pin-digit" data-digit="1">1</button>
@@ -113,13 +113,13 @@
       <button class="btn btn-ghost focusable pin-key" data-action="pin-digit" data-digit="7">7</button>
       <button class="btn btn-ghost focusable pin-key" data-action="pin-digit" data-digit="8">8</button>
       <button class="btn btn-ghost focusable pin-key" data-action="pin-digit" data-digit="9">9</button>
-      <button class="btn btn-ghost focusable pin-key pin-key-fn" data-action="pin-clear" data-i18n="pin.clear">清空</button>
+      <button class="btn btn-ghost focusable pin-key pin-key-fn" data-action="pin-clear" data-i18n="pin.clear">Xóa hết</button>
       <button class="btn btn-ghost focusable pin-key" data-action="pin-digit" data-digit="0">0</button>
-      <button class="btn btn-ghost focusable pin-key pin-key-fn" data-action="pin-back" data-i18n="pin.backspace">退格</button>
+      <button class="btn btn-ghost focusable pin-key pin-key-fn" data-action="pin-back" data-i18n="pin.backspace">Xóa lùi</button>
     </div>
     <div class="pin-actions">
-      <button class="btn btn-ghost focusable" id="pinCancel" data-action="pin-cancel" data-i18n="common.cancel">取消</button>
-      <button class="btn btn-primary focusable" id="pinConfirm" data-action="pin-confirm" data-i18n="pin.confirm">确认切换</button>
+      <button class="btn btn-ghost focusable" id="pinCancel" data-action="pin-cancel" data-i18n="common.cancel">Hủy</button>
+      <button class="btn btn-primary focusable" id="pinConfirm" data-action="pin-confirm" data-i18n="pin.confirm">Xác nhận chuyển</button>
     </div>
   </div>
 </div>

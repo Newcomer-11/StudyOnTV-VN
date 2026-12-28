@@ -20,7 +20,7 @@ internal val LEARNING_COLORS = listOf("green", "teal", "blue", "violet", "clay",
 // 学习页样式：细线留白、左题右答、彩底白卡、课本，取值与 study-colors.js 一致；第一项是默认样式
 internal val LEARNING_STYLES = listOf("lines", "split", "cards", "book")
 
-internal fun validateConfigIntField(input: JSONObject, key: String, range: IntRange, message: String = "$key 超出范围"): Int {
+internal fun validateConfigIntField(input: JSONObject, key: String, range: IntRange, message: String = "$key vượt quá phạm vi cho phép"): Int {
     val value = input.getDouble(key)
     require(value.isFinite() && value == value.toInt().toDouble() && value.toInt() in range) { message }
     return value.toInt()
@@ -149,36 +149,36 @@ private fun normalizeWeek(raw: JSONArray?): JSONArray? {
 private fun normalizeWindows(raw: JSONArray?, counted: Boolean, label: String): JSONArray {
     val out = JSONArray()
     val source = raw ?: return out
-    require(source.length() <= 50) { "${label}最多 50 条" }
+    require(source.length() <= 50) { "${label} tối đa 50 mục" }
     val pattern = Regex("([01][0-9]|2[0-3]):[0-5][0-9]")
     for (i in 0 until source.length()) {
-        val item = source.optJSONObject(i) ?: throw IllegalArgumentException("${label}格式不正确")
+        val item = source.optJSONObject(i) ?: throw IllegalArgumentException("Định dạng ${label} không hợp lệ")
         val name = item.optString("name").trim()
-        require(name.isNotEmpty() && name.length <= 20) { "${label}名称需要 1–20 个字" }
+        require(name.isNotEmpty() && name.length <= 20) { "Tên ${label} phải dài 1–20 ký tự" }
         val start = item.optString("start")
         val end = item.optString("end")
-        require(pattern.matches(start) && pattern.matches(end)) { "${label}需要有效的开始和结束时间（精确到分钟）" }
-        require(start != end) { "${label}的开始与结束时间不能相同" }
+        require(pattern.matches(start) && pattern.matches(end)) { "${label} cần giờ bắt đầu và kết thúc hợp lệ (đến từng phút)" }
+        require(start != end) { "Giờ bắt đầu và kết thúc của ${label} không được trùng nhau" }
         val days = JSONArray()
         val seen = mutableSetOf<Int>()
         val rawDays = item.optJSONArray("days") ?: JSONArray()
         for (d in 0 until rawDays.length()) {
             val day = rawDays.optInt(d, -1)
-            require(day in 0..6) { "${label}的星期设置不正确" }
+            require(day in 0..6) { "Thiết lập ngày trong tuần của ${label} không hợp lệ" }
             if (seen.add(day)) days.put(day)
         }
-        require(days.length() > 0) { "请为${label}选择星期" }
+        require(days.length() > 0) { "Vui lòng chọn ngày trong tuần cho ${label}" }
         val clean = JSONObject()
             .put("id", item.optString("id").trim().takeIf { it.isNotEmpty() && it.length <= 64 }
                 ?: ((if (counted) "tp_" else "ex_") + UUID.randomUUID()))
             .put("name", name).put("days", days).put("start", start).put("end", end)
         if (counted) {
             val mode = item.optString("mode", "free")
-            require(mode in listOf("free", "counted")) { "${label}的用途需要为自由使用或计入限额" }
+            require(mode in listOf("free", "counted")) { "Chế độ của ${label} phải là tự do hoặc tính vào hạn mức" }
             clean.put("mode", mode)
             if (mode == "counted") {
                 val minutes = item.optInt("dailyMinutes", 0)
-                require(minutes in 1..480) { "计入限额的${label}需要 1–480 分钟" }
+                require(minutes in 1..480) { "${label} tính vào hạn mức phải từ 1–480 phút" }
                 clean.put("dailyMinutes", minutes)
             }
         }
@@ -196,75 +196,75 @@ internal fun LocalStore.saveConfigImpl(input: JSONObject): JSONObject {
     listOf("windowStart", "windowEnd").forEach { key ->
         if (input.has(key)) {
             val valid = Regex("([01][0-9]|2[0-3]):[0-5][0-9]").matches(input.optString(key))
-            require(wantsAllDay || valid) { "请输入有效的开始和结束时间" }
+            require(wantsAllDay || valid) { "Vui lòng nhập giờ bắt đầu và kết thúc hợp lệ" }
             if (valid) next.put(key, input.getString(key))
         }
     }
     if (input.has("timezone")) {
         val zone = input.optString("timezone").trim()
-        require(zone in DeviceClock.ZONES) { "不支持的时区" }
+        require(zone in DeviceClock.ZONES) { "Múi giờ không được hỗ trợ" }
         next.put("timezone", zone)
     }
     if (input.has("passRatio")) {
         val ratio = input.getDouble("passRatio")
-        require(ratio.isFinite() && ratio > 0 && ratio <= 1) { "答对比例需要大于 0 且不超过 100%" }
+        require(ratio.isFinite() && ratio > 0 && ratio <= 1) { "Tỷ lệ trả lời đúng phải lớn hơn 0 và không quá 100%" }
         next.put("passRatio", ratio)
     }
     if (input.has("learningContent")) {
-        require(input.getString("learningContent") in listOf("quiz", "video", "alternate")) { "未知学习内容模式" }
+        require(input.getString("learningContent") in listOf("quiz", "video", "alternate")) { "Chế độ nội dung học không xác định" }
         next.put("learningContent", input.getString("learningContent"))
     }
     if (input.has("videoPlayOrder")) {
         val order = input.optString("videoPlayOrder").trim()
-        require(order in VideoLessons.VALID_ORDERS) { "未知视频播放顺序" }
+        require(order in VideoLessons.VALID_ORDERS) { "Thứ tự phát video không xác định" }
         next.put("videoPlayOrder", order)
     }
     if (input.has("educationalVideos")) {
         val urls = input.getJSONArray("educationalVideos")
-        require(urls.length() <= 50) { "最多 50 个公益视频" }
+        require(urls.length() <= 50) { "Tối đa 50 video học tập" }
         for (i in 0 until urls.length()) {
             val url = urls.getString(i)
-            require(url.length <= 2048 && (url.startsWith("https://") || url.startsWith("http://"))) { "请使用 HTTP/HTTPS 视频直链" }
+            require(url.length <= 2048 && (url.startsWith("https://") || url.startsWith("http://"))) { "Vui lòng dùng liên kết video trực tiếp HTTP/HTTPS" }
             if (LocalOnlyGuard.enabled) {
-                require(LocalOnlyGuard.isLocalUrl(url)) { "仅本地隐私版（EU Local-Only）仅允许配置本机或局域网内的公益视频" }
+                require(LocalOnlyGuard.isLocalUrl(url)) { "Bản Local-Only chỉ cho phép video học tập cục bộ hoặc trong mạng LAN" }
             }
         }
         next.put("educationalVideos", urls)
     }
     if (input.has("watchWhitelist")) {
-        val raw = input.optJSONArray("watchWhitelist") ?: throw IllegalArgumentException("白名单格式不正确")
+        val raw = input.optJSONArray("watchWhitelist") ?: throw IllegalArgumentException("Định dạng danh sách trắng không hợp lệ")
         val clean = JSONArray()
         WatchWhitelist.normalize((0 until raw.length()).map { raw.optString(it) }).forEach { clean.put(it) }
         next.put("watchWhitelist", clean)
     }
     if (input.has("appAccessMode")) {
         val mode = input.optString("appAccessMode").trim()
-        require(mode in AppAccessPolicy.VALID_MODES) { "未知应用访问限制模式" }
+        require(mode in AppAccessPolicy.VALID_MODES) { "Chế độ giới hạn ứng dụng không xác định" }
         next.put("appAccessMode", mode)
     }
     if (input.has("restrictedApps")) {
-        val raw = input.optJSONArray("restrictedApps") ?: throw IllegalArgumentException("应用限制名单格式不正确")
+        val raw = input.optJSONArray("restrictedApps") ?: throw IllegalArgumentException("Định dạng danh sách giới hạn ứng dụng không hợp lệ")
         val clean = JSONArray()
         WatchWhitelist.normalize((0 until raw.length()).map { raw.optString(it) }).forEach { clean.put(it) }
         next.put("restrictedApps", clean)
     }
     if (input.has("appDailyLimits")) {
-        val raw = input.optJSONObject("appDailyLimits") ?: throw IllegalArgumentException("应用每日限时格式不正确")
+        val raw = input.optJSONObject("appDailyLimits") ?: throw IllegalArgumentException("Định dạng giới hạn ứng dụng hằng ngày không hợp lệ")
         next.put("appDailyLimits", AppAccessPolicy.normalizeDailyLimits(raw, strict = true))
     }
-    require(next.optString("learningContent", "quiz") == "quiz" || next.getJSONArray("educationalVideos").length() > 0) { "视频学习模式需要添加视频地址" }
+    require(next.optString("learningContent", "quiz") == "quiz" || next.getJSONArray("educationalVideos").length() > 0) { "Chế độ học bằng video cần thêm địa chỉ video" }
     if (input.has("playMode")) {
-        require(input.getString("playMode") in listOf("round", "streak", "practice", "count")) { "未知玩法" }
+        require(input.getString("playMode") in listOf("round", "streak", "practice", "count")) { "Chế độ chơi không xác định" }
         next.put("playMode", input.getString("playMode"))
     }
     if (input.has("spacedScope")) {
         val scope = input.optString("spacedScope")
-        require(scope in listOf("all", "wrong_only")) { "未知复习范围" }
+        require(scope in listOf("all", "wrong_only")) { "Phạm vi ôn tập không xác định" }
         next.put("spacedScope", scope)
     }
     if (input.has("countdownPosition")) {
         val pos = input.optString("countdownPosition").trim()
-        require(pos in CountdownOverlay.VALID_POSITIONS) { "未知的倒计时显示位置" }
+        require(pos in CountdownOverlay.VALID_POSITIONS) { "Vị trí hiển thị đếm ngược không xác định" }
         next.put("countdownPosition", pos)
     }
     listOf(
@@ -278,7 +278,7 @@ internal fun LocalStore.saveConfigImpl(input: JSONObject): JSONObject {
         if (input.has(it)) next.put(it, input.getBoolean(it))
     }
     if (input.has("typeMixWeights")) {
-        val raw = input.optJSONObject("typeMixWeights") ?: throw IllegalArgumentException("题型配比格式不正确")
+        val raw = input.optJSONObject("typeMixWeights") ?: throw IllegalArgumentException("Định dạng tỷ lệ dạng câu hỏi không hợp lệ")
         val clean = JSONObject()
         for (t in listOf("single", "multiple", "boolean", "text", "subjective")) {
             clean.put(t, raw.optInt(t, 0).coerceIn(0, 10))
@@ -286,29 +286,29 @@ internal fun LocalStore.saveConfigImpl(input: JSONObject): JSONObject {
         next.put("typeMixWeights", clean)
     }
     if (input.has("ext")) {
-        val raw = input.optJSONObject("ext") ?: throw IllegalArgumentException("扩展配置格式不正确")
-        require(raw.toString().length <= 32_768) { "扩展配置体积超出限制" }
+        val raw = input.optJSONObject("ext") ?: throw IllegalArgumentException("Định dạng cấu hình mở rộng không hợp lệ")
+        require(raw.toString().length <= 32_768) { "Dung lượng cấu hình mở rộng vượt giới hạn" }
         next.put("ext", raw)
     }
     if (input.has("readScope")) {
         val scope = input.optString("readScope", "question")
-        require(scope in SpeechReader.READ_SCOPES) { "未知朗读内容" }
+        require(scope in SpeechReader.READ_SCOPES) { "Phạm vi đọc không xác định" }
         next.put("readScope", scope)
     }
     for (key in listOf("praisePhrases", "encouragePhrases")) if (input.has(key)) {
         val raw = input.getJSONArray(key)
         val clean = JSONArray()
         for (i in 0 until raw.length()) raw.optString(i).trim().takeIf { it.isNotEmpty() }?.let {
-            require(it.length <= 40) { "每句鼓励语不超过 40 个字" }
+            require(it.length <= 40) { "Mỗi câu khen ngợi không quá 40 ký tự" }
             clean.put(it)
         }
-        require(clean.length() <= 30) { "鼓励语最多 30 句" }
+        require(clean.length() <= 30) { "Tối đa 30 câu khen ngợi" }
         val legacy = if (key == "praisePhrases") LocalStore.DEFAULT_PRAISE else LocalStore.DEFAULT_ENCOURAGE
         val isLegacyDefault = clean.length() == legacy.size && (0 until clean.length()).all { clean.optString(it) == legacy[it] }
         next.put(key, if (clean.length() == 0 || isLegacyDefault) JSONArray() else clean)
     }
     if (input.has("scheduleMode")) {
-        require(input.getString("scheduleMode") in listOf("allow", "control")) { "未知的时段用途" }
+        require(input.getString("scheduleMode") in listOf("allow", "control")) { "Mục đích khung giờ không xác định" }
         next.put("scheduleMode", input.getString("scheduleMode"))
     }
     for (key in listOf("quizSubjects", "quizLevels", "quizBanks")) if (input.has(key)) {
@@ -323,44 +323,44 @@ internal fun LocalStore.saveConfigImpl(input: JSONObject): JSONObject {
         next.put("gradeSubjects", LocalStore.normalizeGradeSubjects(input.optJSONObject("gradeSubjects")))
     }
     if (input.has("weekSlots")) {
-        val clean = normalizeWeek(input.optJSONArray("weekSlots")) ?: throw IllegalArgumentException("可用时段格式不正确")
+        val clean = normalizeWeek(input.optJSONArray("weekSlots")) ?: throw IllegalArgumentException("Định dạng khung giờ không hợp lệ")
         next.put("weekSlots", clean)
     }
-    if (input.has("timePoints")) next.put("timePoints", normalizeWindows(input.optJSONArray("timePoints"), true, "网课时段"))
-    if (input.has("exemptWindows")) next.put("exemptWindows", normalizeWindows(input.optJSONArray("exemptWindows"), false, "大人豁免时段"))
+    if (input.has("timePoints")) next.put("timePoints", normalizeWindows(input.optJSONArray("timePoints"), true, "Khung giờ học trực tuyến"))
+    if (input.has("exemptWindows")) next.put("exemptWindows", normalizeWindows(input.optJSONArray("exemptWindows"), false, "Khung giờ miễn kiểm soát"))
     if (input.has("holidayMode")) {
-        require(input.getString("holidayMode") in listOf("sunday", "normal")) { "未知的节假日规则" }
+        require(input.getString("holidayMode") in listOf("sunday", "normal")) { "Quy tắc ngày lễ không xác định" }
         next.put("holidayMode", input.getString("holidayMode"))
     }
     if (input.has("theme")) {
-        require(input.getString("theme") in listOf("dark", "light", "system")) { "外观需要为深色、浅色或跟随系统" }
+        require(input.getString("theme") in listOf("dark", "light", "system")) { "Giao diện phải là Tối, Sáng hoặc Theo hệ thống" }
         next.put("theme", input.getString("theme"))
     }
     if (input.has("learningColor")) {
-        require(input.getString("learningColor") in LEARNING_COLORS) { "未知的学习页颜色" }
+        require(input.getString("learningColor") in LEARNING_COLORS) { "Màu sắc trang học không xác định" }
         next.put("learningColor", input.getString("learningColor"))
     }
     if (input.has("learningStyle")) {
-        require(input.getString("learningStyle") in LEARNING_STYLES) { "未知的学习页样式" }
+        require(input.getString("learningStyle") in LEARNING_STYLES) { "Kiểu dáng trang học không xác định" }
         next.put("learningStyle", input.getString("learningStyle"))
     }
     if (input.has("language")) {
         val rawLang = input.optString("language", AppLocale.SYSTEM).trim()
         require(rawLang.isEmpty() || rawLang.equals(AppLocale.SYSTEM, ignoreCase = true) || AppLocale.matchSupported(rawLang) != null) {
-            "不支持的界面语言"
+            "Ngôn ngữ giao diện không được hỗ trợ"
         }
         val normalized = AppLocale.normalizeSetting(rawLang)
         next.put("language", normalized)
         Prefs.setLanguage(appContext, normalized)
     }
     if (input.has("autoNextSeconds")) {
-        next.put("autoNextSeconds", validateConfigIntField(input, "autoNextSeconds", 0..30, "自动下一题需要为 0–30 秒，0 表示手动"))
+        next.put("autoNextSeconds", validateConfigIntField(input, "autoNextSeconds", 0..30, "Tự chuyển câu tiếp theo phải từ 0–30 giây (0 là thủ công)"))
     }
     if (input.has("difficultyRewards")) {
         val rewards = input.getJSONObject("difficultyRewards")
         for (star in 1..5) {
             val minutes = rewards.getDouble(star.toString())
-            require(minutes.isFinite() && minutes in 0.1..120.0) { "每题奖励需要为 0.1–120 分钟" }
+            require(minutes.isFinite() && minutes in 0.1..120.0) { "Thưởng mỗi câu phải từ 0.1–120 phút" }
         }
         next.put("difficultyRewards", rewards)
     }

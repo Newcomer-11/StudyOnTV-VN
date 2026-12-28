@@ -111,7 +111,7 @@ internal object InstallStateStore {
             return saved.copy(
                 state = "installing",
                 progress = 100,
-                message = "请在设备上点「继续更新」确认安装",
+                message = "Vui lòng bấm «Tiếp tục cập nhật» trên thiết bị để xác nhận cài đặt",
                 waitingUser = true
             )
         }
@@ -120,15 +120,15 @@ internal object InstallStateStore {
             return saved.copy(
                 state = "installing",
                 progress = 100,
-                message = "安装包已交给系统安装器，请在设备上点「继续更新」确认安装",
+                message = "Đã chuyển gói cài đặt sang trình cài đặt hệ thống, hãy bấm xác nhận trên thiết bị",
                 waitingUser = true
             )
         }
         val target = saved.version.trim()
         val message = if (target.isEmpty()) {
-            "上次安装未完成：电视在安装过程中重启了。请在电视上确认安装，或点「重试更新」。"
+            "Lần cài đặt trước chưa xong do thiết bị khởi động lại. Hãy xác nhận trên thiết bị hoặc bấm «Thử cập nhật lại»."
         } else {
-            "上次安装未完成：电视在安装 v$target 时重启，未检测到新版本。请在电视上确认安装，或点「重试更新」。"
+            "Lần cài v$target trước chưa hoàn tất do thiết bị khởi động lại. Hãy xác nhận trên thiết bị hoặc bấm «Thử cập nhật lại»."
         }
         return Updater.InstallSnapshot(
             state = "error",

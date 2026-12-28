@@ -128,7 +128,7 @@ internal object DebugCaptureOverlay {
         val size = (44 * context.resources.displayMetrics.density).toInt()
         val fab = FabView(context, onTrigger).apply {
             tag = FAB_TAG
-            contentDescription = "调试截图标注"
+            contentDescription = "Chụp & ghi chú gỡ lỗi"
             if (tvMode) {
                 isFocusable = false
                 isFocusableInTouchMode = false
@@ -177,7 +177,7 @@ internal object DebugCaptureOverlay {
         val h = root.height
         if (w <= 0 || h <= 0) {
             onCaptured()
-            Toast.makeText(activity, "当前页面尚未渲染完成", Toast.LENGTH_SHORT).show()
+            Toast.makeText(activity, "Trang hiện tại chưa hiển thị xong", Toast.LENGTH_SHORT).show()
             return
         }
         val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
@@ -212,7 +212,7 @@ internal object DebugCaptureOverlay {
         } catch (e: Exception) {
             bitmap.recycle()
             onCaptured()
-            Toast.makeText(activity, "截图失败：${e.message}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(activity, "Chụp màn hình thất bại: ${e.message}", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -236,7 +236,7 @@ internal object DebugCaptureOverlay {
         } catch (e: Exception) {
             bitmap.recycle()
             onCaptured()
-            Toast.makeText(context.applicationContext, "截图失败：${e.message}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context.applicationContext, "Chụp màn hình thất bại: ${e.message}", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -268,7 +268,7 @@ internal object DebugCaptureOverlay {
             visibility = GONE
             removeCallbacks(restoreRunnable)
             postDelayed(restoreRunnable, HIDE_DURATION_MS)
-            Toast.makeText(context.applicationContext, "已隐藏调试按钮 10 秒", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context.applicationContext, "Đã ẩn nút gỡ lỗi trong 10 giây", Toast.LENGTH_SHORT).show()
         }
 
         fun syncHiddenState() {

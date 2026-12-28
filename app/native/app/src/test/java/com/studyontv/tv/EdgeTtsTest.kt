@@ -29,7 +29,8 @@ class EdgeTtsTest {
         assertEquals("zh-TW-HsiaoChenNeural", EdgeTts.defaultVoice("zh-TW"))
         assertEquals("en-GB-SoniaNeural", EdgeTts.defaultVoice("en-GB"))
         assertEquals("en-US-JennyNeural", EdgeTts.defaultVoice("en-US"))
-        assertEquals("zh-CN-XiaoxiaoNeural", EdgeTts.defaultVoice(""))
+        assertEquals("vi-VN-HoaiMyNeural", EdgeTts.defaultVoice("vi-VN"))
+        assertEquals("vi-VN-HoaiMyNeural", EdgeTts.defaultVoice(""))
     }
 
     @Test

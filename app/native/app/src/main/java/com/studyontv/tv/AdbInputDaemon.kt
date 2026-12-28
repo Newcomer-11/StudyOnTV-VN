@@ -121,7 +121,7 @@ object AdbInputDaemon {
                 lastError = t
             }
         }
-        throw IllegalStateException("无法获取系统输入服务", lastError)
+        throw IllegalStateException("Không thể truy cập dịch vụ nhập liệu hệ thống", lastError)
     }
 
     private fun injectKey(injector: Injector, keyCode: Int) {
@@ -292,7 +292,7 @@ internal object AdbInputChannel {
         val apkPath = appContext.applicationInfo?.sourceDir.orEmpty()
         if (apkPath.isBlank()) {
             disabledUntil = SystemClock.elapsedRealtime() + DAEMON_BACKOFF_MS
-            throw IllegalStateException("无法获取本应用 APK 路径")
+            throw IllegalStateException("Không thể lấy đường dẫn APK ứng dụng")
         }
         val escapedApk = apkPath.replace("'", "'\\''")
         val launchCmd = "stty -echo 2>/dev/null; CLASSPATH='$escapedApk' exec app_process / com.studyontv.tv.AdbInputDaemon"

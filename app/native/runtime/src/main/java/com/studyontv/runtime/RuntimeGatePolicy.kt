@@ -216,10 +216,10 @@ internal class RuntimeGatePolicy(
         !free && (inputActive || gateVisible)
 
     override fun failureSummary(canDraw: Boolean, accessibility: Boolean, api: Int): String = when {
-        !canDraw && !accessibility -> "缺少悬浮窗与无障碍权限"
-        api < 26 -> "系统版本过低，无法悬浮显示"
-        canDraw -> "悬浮窗被系统拒绝"
-        else -> "无障碍覆盖层不可用"
+        !canDraw && !accessibility -> "Thiếu quyền Hiển thị trên ứng dụng khác và Trợ năng"
+        api < 26 -> "Phiên bản Android quá thấp, không thể hiển thị nổi"
+        canDraw -> "Hiển thị đè bị hệ thống từ chối"
+        else -> "Lớp phủ Trợ năng không khả dụng"
     }
 
     override fun evaluateTick(input: GateTickInput): GateTickDecision {

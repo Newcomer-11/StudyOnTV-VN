@@ -199,12 +199,12 @@ object ParentApkPreloader {
             return
         }
         if (!selfDownloading.compareAndSet(false, true)) {
-            Toast.makeText(activity, "正在下载安装包，请稍候…", Toast.LENGTH_SHORT).show()
+            Toast.makeText(activity, "Đang tải gói cài đặt, vui lòng đợi…", Toast.LENGTH_SHORT).show()
             onFinished()
             return
         }
         val appCtx = activity.applicationContext ?: activity
-        onProgress("正在下载 v${info.version}…")
+        onProgress("Đang tải v${info.version}…")
         Thread({
             var downloadedOk = false
             try {
@@ -213,7 +213,7 @@ object ParentApkPreloader {
                     val sha = downloadVerifiedApk(candidates, selfApkFile(appCtx), info.sha256, MAX_SELF_APK_BYTES) { pct ->
                         activity.runOnUiThread {
                             if (!activity.isFinishing && !activity.isDestroyed) {
-                                onProgress(if (pct in 0..100) "正在下载 v${info.version} $pct%…" else "正在下载 v${info.version}…")
+                                onProgress(if (pct in 0..100) "Đang tải v${info.version} $pct%…" else "Đang tải v${info.version}…")
                             }
                         }
                     }
@@ -235,7 +235,7 @@ object ParentApkPreloader {
                 if (downloadedOk) {
                     launchSystemInstaller(activity, selfApkFile(activity), info)
                 } else {
-                    Toast.makeText(activity, "应用内下载失败，已改用浏览器打开", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(activity, "Tải trong ứng dụng thất bại, đã mở bằng trình duyệt", Toast.LENGTH_SHORT).show()
                     ParentUpdater.openDownloadPage(activity, info)
                 }
             }
@@ -293,7 +293,7 @@ object ParentApkPreloader {
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !activity.packageManager.canRequestPackageInstalls()) {
             try {
-                Toast.makeText(activity, "请先开启「允许安装未知应用」，返回后再点一次安装", Toast.LENGTH_LONG).show()
+                Toast.makeText(activity, "Vui lòng bật «Cho phép cài ứng dụng không rõ nguồn gốc», quay lại rồi bấm cài lần nữa", Toast.LENGTH_LONG).show()
                 activity.startActivity(
                     Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${activity.packageName}"))
                 )
@@ -384,7 +384,7 @@ object ParentApkPreloader {
                 var redirects = 0
                 while (true) {
                     val u = URL(currentUrl)
-                    require(u.protocol == "https") { "仅允许通过 HTTPS 下载安装包" }
+                    require(u.protocol == "https") { "Chỉ cho phép tải gói cài đặt qua HTTPS" }
                     val c = (u.openConnection() as HttpURLConnection).apply {
                         requestMethod = "GET"
                         connectTimeout = 10_000
@@ -396,7 +396,7 @@ object ParentApkPreloader {
                     if (code in 301..308) {
                         val loc = c.getHeaderField("Location").orEmpty().trim()
                         c.disconnect()
-                        if (loc.isEmpty() || ++redirects > MAX_REDIRECTS) throw IOException("重定向异常 HTTP $code")
+                        if (loc.isEmpty() || ++redirects > MAX_REDIRECTS) throw IOException("Lỗi chuyển hướng HTTP $code")
                         currentUrl = URL(u, loc).toString()
                         continue
                     }
@@ -419,7 +419,7 @@ object ParentApkPreloader {
                             val n = input.read(buf)
                             if (n <= 0) break
                             written += n
-                            if (written > maxBytes) throw IOException("安装包超出体积上限")
+                            if (written > maxBytes) throw IOException("Gói cài đặt vượt giới hạn dung lượng")
                             output.write(buf, 0, n)
                             digest.update(buf, 0, n)
                             if (total > 0L) {
@@ -432,10 +432,10 @@ object ParentApkPreloader {
                         }
                     }
                 }
-                if (written < 1024L || !ReleaseApkFetcher.hasZipMagic(tmp)) throw IOException("下载文件不是有效 APK")
+                if (written < 1024L || !ReleaseApkFetcher.hasZipMagic(tmp)) throw IOException("Tệp tải về không phải APK hợp lệ")
                 val actualSha = digest.digest().joinToString("") { "%02x".format(it) }
                 if (cleanExpected.length == 64 && !actualSha.equals(cleanExpected, ignoreCase = true)) {
-                    throw IOException("安装包 SHA-256 校验失败")
+                    throw IOException("Kiểm tra SHA-256 gói cài đặt thất bại")
                 }
                 if (target.exists()) target.delete()
                 if (!tmp.renameTo(target)) {
@@ -451,6 +451,6 @@ object ParentApkPreloader {
                 conn?.disconnect()
             }
         }
-        throw lastError ?: IOException("下载失败")
+        throw lastError ?: IOException("Tải xuống thất bại")
     }
 }

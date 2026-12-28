@@ -34,13 +34,13 @@ class LearningEngineStateTest {
             LearningEngine.planFlashcardRate(round, "r-stale", "q1", 4)
             fail("Expected IllegalArgumentException for mismatched roundId")
         } catch (e: IllegalArgumentException) {
-            assertTrue(e.message!!.contains("任务已更新"))
+            assertTrue(e.message!!.contains("Nhiệm vụ đã được cập nhật"))
         }
         try {
             LearningEngine.planFlashcardRate(null, "r-stale", "q1", 4)
             fail("Expected IllegalArgumentException when no active round exists")
         } catch (e: IllegalArgumentException) {
-            assertTrue(e.message!!.contains("任务已更新"))
+            assertTrue(e.message!!.contains("Nhiệm vụ đã được cập nhật"))
         }
     }
 
@@ -51,7 +51,7 @@ class LearningEngineStateTest {
             LearningEngine.planFlashcardRate(round, "r-1", "q999", 4)
             fail("Expected IllegalArgumentException for question outside deck")
         } catch (e: IllegalArgumentException) {
-            assertTrue(e.message!!.contains("不在当前闪卡轮次"))
+            assertTrue(e.message!!.contains("không thuộc lượt Flashcard hiện tại"))
         }
     }
 

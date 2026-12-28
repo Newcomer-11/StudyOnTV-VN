@@ -196,7 +196,7 @@ class GateOverlay(
             }
             val created = shell.createOrNull("about:blank")
             if (created == null) {
-                fail("webview-missing", "系统缺少 WebView 组件，无法显示悬浮学习页")
+                fail("webview-missing", "Thiết bị thiếu System WebView, không thể hiển thị trang học nổi")
                 return false
             }
             created.addJavascriptInterface(Bridge(), "SOTVNative")
@@ -449,7 +449,7 @@ class GateOverlay(
             return try {
                 AdminAuth.markVerified()
                 val status = DeviceRuntime.learning.remote("unlock", DeviceBridge.QUIZ_UNLOCK_MINUTES, "quiz")
-                Diag.info("Auth", "家长在悬浮管控层临时解锁 ${DeviceBridge.QUIZ_UNLOCK_MINUTES} 分钟")
+                Diag.info("Auth", "Phụ huynh mở khóa tạm ${DeviceBridge.QUIZ_UNLOCK_MINUTES} phút từ lớp phủ")
                 GateService.hideGates()
                 GateService.refreshNow()
                 org.json.JSONObject().put("ok", true).put("status", status).toString()
@@ -467,7 +467,7 @@ class GateOverlay(
         @JavascriptInterface fun settingsUnlock(value: String): String {
             if (!AdminAuth.verify(context, value)) return org.json.JSONObject().put("ok", false).put("error", "wrong").toString()
             SystemSettingsGuard.grant()
-            Diag.info("Auth", "家长在悬浮拦截层验证密码，临时放行系统设置 2 分钟")
+            Diag.info("Auth", "Phụ huynh xác minh mật khẩu, mở tạm Cài đặt hệ thống trong 2 phút")
             handler.post { hide() }
             GateService.hideGates()
             GateService.refreshNow()

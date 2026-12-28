@@ -192,7 +192,7 @@
     var text = speakable(raw);
     var letter = String.fromCharCode(65 + i);
     if (isEnglishQuestion(item)) return text ? letter + ', ' + text : 'Option ' + letter;
-    return text ? letter + '、' + text : '选项 ' + letter;
+    return text ? letter + ', ' + text : T('common.optionLabel', { letter: letter });
   }
   function readText(item) {
     if (!item) return '';

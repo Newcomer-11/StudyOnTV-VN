@@ -44,7 +44,7 @@ object RuntimeAppDailyLimits {
             val rawKey = keys.next()
             val pkg = rawKey.trim()
             require(pkg.isNotEmpty() && pkg.length <= 200 && PACKAGE_RE.matches(pkg)) {
-                "应用包名格式不正确：${pkg.take(60)}"
+                "Định dạng tên gói ứng dụng không hợp lệ: ${pkg.take(60)}"
             }
             val rawVal = raw.opt(rawKey)
             val num = when (rawVal) {
@@ -54,11 +54,11 @@ object RuntimeAppDailyLimits {
             }
             val minutes = num.toInt()
             require(num.isFinite() && num == minutes.toDouble() && minutes in MIN_MINUTES..MAX_MINUTES) {
-                "应用每日时长需要为 $MIN_MINUTES–$MAX_MINUTES 分钟的整数"
+                "Giới hạn mỗi ngày của ứng dụng phải là số nguyên từ $MIN_MINUTES–$MAX_MINUTES phút"
             }
             if (!out.has(pkg)) {
                 count++
-                require(count <= MAX_APPS) { "应用每日限时最多设置 $MAX_APPS 个应用" }
+                require(count <= MAX_APPS) { "Giới hạn thời gian ứng dụng tối đa $MAX_APPS ứng dụng" }
             }
             out.put(pkg, minutes)
         }

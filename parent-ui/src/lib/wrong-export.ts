@@ -22,18 +22,17 @@ export interface WrongExportOptions {
 }
 
 const TYPE_NAMES: Record<string, string> = {
-  single: '单选题',
-  multiple: '多选题',
-  boolean: '判断题',
-  text: '填空题',
-  subjective: '主观题',
+  single: 'Trắc nghiệm 1 đáp án',
+  multiple: 'Trắc nghiệm nhiều đáp án',
+  boolean: 'Đúng / Sai',
+  text: 'Điền khuyết',
+  subjective: 'Tự luận',
 };
 
-/** 把题干/选项/解析里的富文本标签转成干净纯文本，保留 $...$ 数学公式并标注配图。 */
 export function cleanWrongText(raw?: string | null): string {
   if (!raw) return '';
   return String(raw)
-    .replace(/<img\b[^>]*>/gi, '[含配图]')
+    .replace(/<img\b[^>]*>/gi, '[Có hình minh họa]')
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/(p|div|li|h[1-6]|tr)>/gi, '\n')
     .replace(/<[^>]+>/g, '')
@@ -60,44 +59,44 @@ function formatDateTag(d: Date): string {
 }
 
 function scopeLabel(scope: WrongScope): string {
-  return scope === 'ever' ? '历史全部曾错题' : '当前未掌握错题';
+  return scope === 'ever' ? 'Tất cả câu từng sai' : 'Câu sai chưa thành thạo';
 }
 
 function subjectFilterLabel(subject?: string): string {
   if (!subject || subject === '__all__') return '';
-  return subject === '__uncategorized__' ? '未分类' : subject;
+  return subject === '__uncategorized__' ? 'Chưa phân loại' : subject;
 }
 
 function formatQuestionBlock(item: WrongQuestionItem, index: number): string {
-  const typeLabel = TYPE_NAMES[item.type] || item.type || '题目';
-  const tags = [item.subject || '未分类', item.level || '', typeLabel].filter(Boolean).join(' · ');
+  const typeLabel = TYPE_NAMES[item.type] || item.type || 'Câu hỏi';
+  const tags = [item.subject || 'Chưa phân loại', item.level || '', typeLabel].filter(Boolean).join(' · ');
   const isRecovered = item.lastCorrect === true || item.lastCorrect === 1;
-  const statusText = isRecovered ? '最近已答对' : '尚未掌握';
+  const statusText = isRecovered ? 'Gần nhất đã đúng' : 'Chưa thành thạo';
   const wrongTimes = Math.max(1, Number(item.wrongCount) || 0);
   const answered = Math.max(wrongTimes, Number(item.answered) || 0);
 
   const lines: string[] = [];
-  lines.push(`### ${index + 1}. [${tags}] 错 ${wrongTimes} 次 / 共答 ${answered} 次 · ${statusText}`);
-  lines.push(`**题目**：${cleanWrongText(item.q) || '（无题干）'}`);
+  lines.push(`### ${index + 1}. [${tags}] Sai ${wrongTimes} lần / Tổng ${answered} lượt · ${statusText}`);
+  lines.push(`**Câu hỏi**: ${cleanWrongText(item.q) || '(Không có đề bài)'}`);
 
   if (Array.isArray(item.options) && item.options.length > 0 && item.type !== 'text' && item.type !== 'subjective') {
     const cleanedOpts = item.options.map((opt, idx) => {
       const label = String.fromCharCode(65 + idx);
       const text = cleanWrongText(opt);
-      return `- ${label}. ${text || '[图片选项]'}`;
+      return `- ${label}. ${text || '[Đáp án bằng hình]'}`;
     });
-    lines.push('**选项**：');
+    lines.push('**Các lựa chọn**:');
     lines.push(...cleanedOpts);
   }
 
   const wrongAns = cleanWrongText(item.lastWrongAnswer);
-  if (wrongAns) lines.push(`**孩子最近错答**：${wrongAns}`);
+  if (wrongAns) lines.push(`**Đáp án sai gần nhất của bé**: ${wrongAns}`);
 
   const ans = cleanWrongText(item.answer);
-  if (ans) lines.push(`**正确答案**：${ans}`);
+  if (ans) lines.push(`**Đáp án đúng**: ${ans}`);
 
   const exp = cleanWrongText(item.explain);
-  if (exp) lines.push(`**解析**：${exp}`);
+  if (exp) lines.push(`**Giải thích**: ${exp}`);
 
   return lines.join('\n');
 }
@@ -106,59 +105,57 @@ function buildOverviewLines(opts: WrongExportOptions): string[] {
   const now = opts.now ?? new Date();
   const lines: string[] = [];
   const metaParts: string[] = [];
-  if (opts.childName?.trim()) metaParts.push(`孩子：${opts.childName.trim()}`);
-  metaParts.push(`范围：${scopeLabel(opts.scope)}`);
-  metaParts.push(`共 ${opts.items.length} 道错题`);
-  metaParts.push(`导出时间：${formatDate(now)}`);
-  lines.push(`- ${metaParts.join(' ｜ ')}`);
+  if (opts.childName?.trim()) metaParts.push(`Bé: ${opts.childName.trim()}`);
+  metaParts.push(`Phạm vi: ${scopeLabel(opts.scope)}`);
+  metaParts.push(`Tổng ${opts.items.length} câu sai`);
+  metaParts.push(`Thời điểm xuất: ${formatDate(now)}`);
+  lines.push(`- ${metaParts.join(' | ')}`);
 
   const filters: string[] = [];
   const subj = subjectFilterLabel(opts.subject);
-  if (subj) filters.push(`学科=${subj}`);
-  if (opts.level && opts.level !== '__all__') filters.push(`年级=${opts.level}`);
-  if (opts.keyword?.trim()) filters.push(`关键词=${opts.keyword.trim()}`);
-  if (filters.length) lines.push(`- 筛选条件：${filters.join('，')}`);
+  if (subj) filters.push(`Môn=${subj}`);
+  if (opts.level && opts.level !== '__all__') filters.push(`Lớp=${opts.level}`);
+  if (opts.keyword?.trim()) filters.push(`Từ khóa=${opts.keyword.trim()}`);
+  if (filters.length) lines.push(`- Bộ lọc: ${filters.join(', ')}`);
 
   const subjStats = (opts.bySubject || []).filter(s => s && Number(s.answered) > 0);
   if (subjStats.length > 0) {
     const summary = subjStats
-      .map(s => `${s.subject} 正确率 ${Math.round(Number(s.accuracy) || 0)}%（待巩固 ${Number(s.wrong) || 0} 题 / 累计答 ${Number(s.answered) || 0} 次）`)
-      .join('；');
-    lines.push(`- 各学科概况：${summary}`);
+      .map(s => `${s.subject} tỷ lệ đúng ${Math.round(Number(s.accuracy) || 0)}% (cần ôn ${Number(s.wrong) || 0} câu / đã làm ${Number(s.answered) || 0} lượt)`)
+      .join('; ');
+    lines.push(`- Tổng quan theo môn: ${summary}`);
   }
   return lines;
 }
 
-/** 生成可直接粘贴给 DeepSeek / 豆包 / ChatGPT 等大模型的错题诊断提示词与全部错题明细。 */
 export function buildWrongAiPrompt(opts: WrongExportOptions): string {
   const sections: string[] = [
-    '下面是我家孩子在「题了个题」里的错题明细，请帮我做一份清晰、具体的错因分析报告：',
-    '1. 按学科和知识点归类，找出最薄弱的 3–5 个核心知识点，并标出对应题号；',
-    '2. 分析高频失分原因（如概念混淆、审题漏条件、计算/拼写粗心、解题方法不熟等），如有「孩子最近错答」请结合与正确答案的偏差指出错在哪里；',
-    '3. 对反复出错的题，给出通俗易懂的讲解思路或记忆口诀，方便家长口头辅导；',
-    '4. 给出未来 1 周、每天 5–10 分钟可落地的针对性巩固建议。',
+    'Dưới đây là danh sách các câu hỏi con tôi làm sai trên StudyOnTV. Hãy giúp tôi lập báo cáo phân tích lỗi sai rõ ràng, cụ thể bằng tiếng Việt:',
+    '1. Phân loại theo môn học và chủ điểm kiến thức, chỉ ra 3–5 điểm kiến thức yếu nhất kèm số thứ tự câu hỏi tương ứng;',
+    '2. Phân tích nguyên nhân hay mất điểm (nhầm khái niệm, đọc sót đề, tính/viết ẩu, chưa vững phương pháp...); nếu có mục «Đáp án sai gần nhất của bé» hãy chỉ rõ bé sai ở bước nào;',
+    '3. Với các câu sai nhiều lần, đưa ra cách giảng dễ hiểu hoặc mẹo ghi nhớ để phụ huynh kèm con trực tiếp;',
+    '4. Đề xuất kế hoạch ôn tập trong 1 tuần tới, mỗi ngày 5–10 phút dễ thực hiện.',
     '',
-    '## 基本信息',
+    '## Thông tin chung',
     ...buildOverviewLines(opts),
     '',
-    '## 错题明细',
+    '## Chi tiết câu sai',
     ...opts.items.map((item, idx) => formatQuestionBlock(item, idx)),
   ];
   return sections.join('\n');
 }
 
-/** 生成适合家长本地阅读、打印或直接作为文件上传给 AI 的 Markdown 错题集。 */
 export function buildWrongMarkdown(opts: WrongExportOptions): string {
   const subj = subjectFilterLabel(opts.subject);
-  const titleParts = ['错题分析清单', opts.childName?.trim() || '', subj].filter(Boolean);
+  const titleParts = ['Danh sách phân tích câu sai', opts.childName?.trim() || '', subj].filter(Boolean);
   const sections: string[] = [
     `# ${titleParts.join(' · ')}`,
     '',
     ...buildOverviewLines(opts),
     '',
-    '> 提示：可直接把本文件发送给 DeepSeek、豆包或 ChatGPT，让 AI 按知识点聚类分析错因并生成一周巩固计划。',
+    '> Mẹo: Có thể gửi trực tiếp tệp này cho ChatGPT, Gemini hoặc DeepSeek để AI phân tích điểm yếu và lập kế hoạch ôn tập 1 tuần.',
     '',
-    '## 错题明细',
+    '## Chi tiết câu sai',
     '',
     opts.items.map((item, idx) => formatQuestionBlock(item, idx)).join('\n\n'),
     '',

@@ -38,7 +38,7 @@ class DeviceBridge(private val activity: Activity, private val connectionAllowed
         if (!connectionAllowed) return false
         return try {
             val manager = activity.getSystemService(Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager ?: return false
-            manager.setPrimaryClip(android.content.ClipData.newPlainText("题了个题", value))
+            manager.setPrimaryClip(android.content.ClipData.newPlainText("StudyOnTV", value))
             true
         } catch (e: Exception) {
             Diag.warn("UI", "copyText failed: ${e.message}")
@@ -88,7 +88,7 @@ class DeviceBridge(private val activity: Activity, private val connectionAllowed
         return try {
             AdminAuth.markVerified()
             val status = DeviceRuntime.learning.remote("unlock", QUIZ_UNLOCK_MINUTES, "quiz")
-            Diag.info("Auth", "家长在锁定页临时解锁 $QUIZ_UNLOCK_MINUTES 分钟")
+            Diag.info("Auth", "Phụ huynh mở khóa tạm $QUIZ_UNLOCK_MINUTES phút từ màn hình khóa")
             GateService.hideGates()
             GateService.refreshNow()
             JSONObject().put("ok", true).put("status", status).toString()
@@ -117,7 +117,7 @@ class DeviceBridge(private val activity: Activity, private val connectionAllowed
     fun settingsUnlock(value: String): String {
         if (!AdminAuth.verify(activity, value)) return JSONObject().put("ok", false).put("error", "wrong").toString()
         SystemSettingsGuard.grant()
-        Diag.info("Auth", "家长在设置拦截页验证密码，临时放行系统设置 2 分钟")
+        Diag.info("Auth", "Phụ huynh xác minh mật khẩu, mở tạm Cài đặt hệ thống trong 2 phút")
         GateService.hideGates()
         activity.runOnUiThread {
             leaveLearningPage()

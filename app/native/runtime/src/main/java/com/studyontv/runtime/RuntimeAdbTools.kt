@@ -87,7 +87,7 @@ object RuntimeAdbTools {
             return errorResponse(
                 400,
                 "unsupported_host",
-                "当前主包底座版本较低，请先升级设备端主包至 v0.7.8 及以上再使用本机 ADB 命令与兜底安装"
+                "Phiên bản ứng dụng nền quá cũ, hãy nâng cấp lên v0.7.8 trở lên để dùng lệnh ADB cục bộ"
             )
         }
         return try {
@@ -103,18 +103,18 @@ object RuntimeAdbTools {
                 RuntimeApiResponse(200, res.toString())
             }
         } catch (e: org.json.JSONException) {
-            errorResponse(400, "bad_request", "请求内容格式错误")
+            errorResponse(400, "bad_request", "Định dạng nội dung yêu cầu không hợp lệ")
         } catch (e: Exception) {
             bridge?.log("warn", "AdbTools", "${request.path} failed: ${e.message?.take(160)}")
-            errorResponse(400, "bad_request", e.message?.take(240)?.ifBlank { null } ?: "本机 ADB 执行失败")
+            errorResponse(400, "bad_request", e.message?.take(240)?.ifBlank { null } ?: "Thực thi ADB cục bộ thất bại")
         }
     }
 
     fun validateShellCommand(command: String): String {
         val cmd = command.trim().replace("\r", "")
-        require(cmd.isNotEmpty()) { "请输入要执行的命令" }
-        require(cmd.length <= 2000) { "单条命令不能超过 2000 字符" }
-        require(!cmd.contains('\u0000')) { "命令包含非法字符" }
+        require(cmd.isNotEmpty()) { "Vui lòng nhập lệnh cần thực thi" }
+        require(cmd.length <= 2000) { "Mỗi lệnh không vượt quá 2000 ký tự" }
+        require(!cmd.contains('\u0000')) { "Lệnh chứa ký tự không hợp lệ" }
         return cmd
     }
 
@@ -150,7 +150,7 @@ object RuntimeAdbTools {
 
     private fun installDownloadedApk(context: Context, port: Int, bridge: HostBridge?): JSONObject {
         val file = File(File(context.cacheDir, "updates"), "update.apk")
-        require(file.isFile && file.length() > 0L) { "安装包尚未下载完成，请先下载后再试" }
+        require(file.isFile && file.length() > 0L) { "Gói cài đặt chưa tải xong, vui lòng tải xong rồi thử lại" }
         val target = shellReadableApk(context, file, archiveVersionName(context, file, bridge))
         val out = runLoopbackShell(
             context,
@@ -190,13 +190,13 @@ object RuntimeAdbTools {
                 if (target.isFile && target.length() == file.length()) return target
             }
         }
-        val ext = context.externalCacheDir ?: throw IllegalStateException("无法准备可读安装包")
+        val ext = context.externalCacheDir ?: throw IllegalStateException("Không thể chuẩn bị gói cài đặt hợp lệ")
         val shared = File(ext, "studyontv-update.adb.apk")
         file.inputStream().use { input ->
             shared.outputStream().use { output -> input.copyTo(output, 64 * 1024) }
         }
         shared.setReadable(true, false)
-        if (!shared.isFile || shared.length() != file.length()) throw IllegalStateException("无法准备可读安装包")
+        if (!shared.isFile || shared.length() != file.length()) throw IllegalStateException("Không thể chuẩn bị gói cài đặt hợp lệ")
         return shared
     }
 
@@ -245,7 +245,7 @@ object RuntimeAdbTools {
         timeoutMs: Int,
         maxBytes: Int
     ): String {
-        require(port in 1024..65535) { "ADB 端口需在 1024–65535 之间" }
+        require(port in 1024..65535) { "Cổng ADB phải từ 1024–65535" }
         val keyPair = loadOrCreateKeyPair(context)
         val socket = Socket()
         try {
@@ -253,7 +253,7 @@ object RuntimeAdbTools {
             try {
                 socket.connect(InetSocketAddress(LOOPBACK, port), 2_500)
             } catch (e: Exception) {
-                throw IOException("未检测到本机无线 ADB（端口 $port），请先开启网络调试", e)
+                throw IOException("Không phát hiện ADB không dây cục bộ (cổng $port), hãy bật gỡ lỗi qua mạng trước", e)
             }
             socket.soTimeout = 3_500
             val input = socket.getInputStream()
@@ -266,10 +266,10 @@ object RuntimeAdbTools {
                 val pkt = try {
                     readPacket(input, ADB_VERSION_SKIP_CHECKSUM)
                 } catch (e: SocketTimeoutException) {
-                    if (sentPub) throw IOException("请在电视屏幕上点「一律允许」后重试", e)
-                    throw IOException("连接本机 ADB 超时，请确认已开启网络调试", e)
+                    if (sentPub) throw IOException("Vui lòng bấm «Luôn cho phép» trên màn hình TV rồi thử lại", e)
+                    throw IOException("Kết nối ADB cục bộ quá thời gian, hãy kiểm tra đã bật gỡ lỗi qua mạng", e)
                 } catch (e: EOFException) {
-                    throw IOException("本机 ADB 断开了连接", e)
+                    throw IOException("ADB cục bộ đã ngắt kết nối", e)
                 }
                 when (pkt.command) {
                     A_CNXN -> {
@@ -277,7 +277,7 @@ object RuntimeAdbTools {
                         break
                     }
                     A_AUTH -> {
-                        if (pkt.arg0 != AUTH_TOKEN) throw IOException("ADB 认证协议异常")
+                        if (pkt.arg0 != AUTH_TOKEN) throw IOException("Lỗi giao thức xác thực ADB")
                         if (!triedSig) {
                             triedSig = true
                             val sig = signToken(keyPair.private as RSAPrivateKey, pkt.payload)
@@ -288,10 +288,10 @@ object RuntimeAdbTools {
                             val pub = formatAndroidPublicKey(keyPair.public as RSAPublicKey, USER_HOST)
                             writePacket(output, Packet(A_AUTH, AUTH_RSAPUBLICKEY, 0, pub))
                         } else {
-                            throw IOException("设备拒绝了 ADB 授权")
+                            throw IOException("Thiết bị từ chối cấp quyền ADB")
                         }
                     }
-                    else -> throw IOException("ADB 握手收到非预期指令")
+                    else -> throw IOException("Bắt tay ADB nhận lệnh không mong đợi")
                 }
             }
 
@@ -333,7 +333,7 @@ object RuntimeAdbTools {
             val pkt = readPacket(input, peerVersion)
             when (pkt.command) {
                 A_OKAY -> if (pkt.arg1 == localId) return pkt.arg0
-                A_CLSE -> if (pkt.arg1 == localId) throw IOException("本机 ADB 拒绝打开通道，请确认已允许调试")
+                A_CLSE -> if (pkt.arg1 == localId) throw IOException("ADB cục bộ từ chối mở kênh, hãy kiểm tra đã bật gỡ lỗi")
                 A_WRTE -> writePacket(output, Packet(A_CLSE, pkt.arg1, pkt.arg0, EMPTY))
             }
         }
@@ -379,7 +379,7 @@ object RuntimeAdbTools {
     }
 
     fun signToken(priv: RSAPrivateKey, token: ByteArray): ByteArray {
-        require(token.size == 20) { "ADB token 长度应为 20" }
+        require(token.size == 20) { "Độ dài ADB token phải là 20" }
         val sig = Signature.getInstance("NONEwithRSA")
         sig.initSign(priv)
         sig.update(SHA1_PREFIX)
@@ -438,11 +438,11 @@ object RuntimeAdbTools {
         val len = bb.int
         val chk = bb.int
         val magic = bb.int
-        if (magic != (cmd xor -1)) throw IOException("非 ADB 服务响应")
-        if (len !in 0..MAX_FRAME_PAYLOAD) throw IOException("ADB 包长度异常：$len")
+        if (magic != (cmd xor -1)) throw IOException("Phản hồi không phải từ dịch vụ ADB")
+        if (len !in 0..MAX_FRAME_PAYLOAD) throw IOException("Độ dài gói ADB bất thường: $len")
         val payload = if (len == 0) EMPTY else readFully(input, len)
         val skip = chk == 0 && negotiatedVersion >= ADB_VERSION_SKIP_CHECKSUM
-        if (!skip && checksum(payload) != chk) throw IOException("ADB 包校验失败")
+        if (!skip && checksum(payload) != chk) throw IOException("Kiểm tra gói ADB thất bại")
         return Packet(cmd, a0, a1, payload)
     }
 
@@ -451,7 +451,7 @@ object RuntimeAdbTools {
         var off = 0
         while (off < len) {
             val n = input.read(out, off, len - off)
-            if (n < 0) throw EOFException("ADB 连接已关闭")
+            if (n < 0) throw EOFException("Kết nối ADB đã đóng")
             off += n
         }
         return out

@@ -87,13 +87,13 @@ internal class LocalAdbClient private constructor(
         fun awaitReady(timeoutMs: Int = 4_000) {
             val line = readUntilLine(timeoutMs) { it.startsWith("@READY") || it.startsWith("@FAIL") }
             if (!line.startsWith("@READY")) {
-                throw IOException("输入守护启动失败：$line")
+                throw IOException("Khởi chạy dịch vụ nhập liệu thất bại: $line")
             }
         }
 
         @Synchronized
         fun exchange(commandLine: String, seq: Long, timeoutMs: Int = 3_000): String {
-            if (closed) throw IOException("交互通道已关闭")
+            if (closed) throw IOException("Kênh tương tác đã đóng")
             socket.soTimeout = timeoutMs
             writePacket(output, Packet(A_WRTE, localId, remoteId, "$commandLine\n".toByteArray(Charsets.UTF_8)))
             val prefix = "@$seq "
@@ -108,7 +108,7 @@ internal class LocalAdbClient private constructor(
             while (true) {
                 extractMatchedLine(match)?.let { return it }
                 val remain = (deadline - System.currentTimeMillis()).toInt()
-                if (remain <= 0) throw SocketTimeoutException("等待输入守护响应超时")
+                if (remain <= 0) throw SocketTimeoutException("Quá thời gian chờ dịch vụ nhập liệu phản hồi")
                 socket.soTimeout = remain
                 val pkt = readPacket(input, peerVersion)
                 when (pkt.command) {
@@ -128,7 +128,7 @@ internal class LocalAdbClient private constructor(
                         if (pkt.arg1 == localId) {
                             closed = true
                             try { writePacket(output, Packet(A_CLSE, localId, remoteId, EMPTY)) } catch (_: Exception) { }
-                            throw EOFException("输入守护已退出")
+                            throw EOFException("Dịch vụ nhập liệu đã thoát")
                         }
                     }
                 }
@@ -167,7 +167,7 @@ internal class LocalAdbClient private constructor(
             val pkt = readPacket(input, peerVersion)
             when (pkt.command) {
                 A_OKAY -> if (pkt.arg1 == localId) return pkt.arg0
-                A_CLSE -> if (pkt.arg1 == localId) throw IOException("本机 ADB 拒绝打开通道，请确认已允许调试")
+                A_CLSE -> if (pkt.arg1 == localId) throw IOException("ADB cục bộ từ chối mở kênh, hãy kiểm tra đã bật gỡ lỗi")
                 A_WRTE -> writePacket(output, Packet(A_CLSE, pkt.arg1, pkt.arg0, EMPTY))
             }
         }
@@ -211,7 +211,7 @@ internal class LocalAdbClient private constructor(
             authWaitMs: Int = 4_500,
             onWaitingApproval: () -> Unit = {}
         ): LocalAdbClient {
-            require(port in 1024..65535) { "ADB 端口需在 1024–65535 之间" }
+            require(port in 1024..65535) { "Cổng ADB phải từ 1024–65535" }
             val keyPair = loadOrCreateKeyPair(context)
             val socket = Socket()
             try {
@@ -227,15 +227,15 @@ internal class LocalAdbClient private constructor(
                     val pkt = try {
                         readPacket(input, ADB_VERSION_SKIP_CHECKSUM)
                     } catch (e: SocketTimeoutException) {
-                        if (sentPub) throw WaitingApprovalException("请在电视屏幕上点「一律允许」后重试")
-                        throw IOException("连接本机 ADB 超时，请确认已开启网络调试", e)
+                        if (sentPub) throw WaitingApprovalException("Vui lòng bấm «Luôn cho phép» trên màn hình TV rồi thử lại")
+                        throw IOException("Kết nối ADB cục bộ quá thời gian, hãy kiểm tra đã bật gỡ lỗi qua mạng", e)
                     } catch (e: EOFException) {
-                        throw IOException("本机 ADB 断开了连接", e)
+                        throw IOException("ADB cục bộ đã ngắt kết nối", e)
                     }
                     when (pkt.command) {
                         A_CNXN -> return LocalAdbClient(socket, input, output, pkt.arg0)
                         A_AUTH -> {
-                            if (pkt.arg0 != AUTH_TOKEN) throw IOException("ADB 认证协议异常")
+                            if (pkt.arg0 != AUTH_TOKEN) throw IOException("Lỗi giao thức xác thực ADB")
                             if (!triedSig) {
                                 triedSig = true
                                 val sig = signToken(keyPair.private as RSAPrivateKey, pkt.payload)
@@ -247,10 +247,10 @@ internal class LocalAdbClient private constructor(
                                 val pub = formatAndroidPublicKey(keyPair.public as RSAPublicKey, USER_HOST)
                                 writePacket(output, Packet(A_AUTH, AUTH_RSAPUBLICKEY, 0, pub))
                             } else {
-                                throw IOException("设备拒绝了 ADB 授权")
+                                throw IOException("Thiết bị từ chối cấp quyền ADB")
                             }
                         }
-                        else -> throw IOException("ADB 握手收到非预期指令")
+                        else -> throw IOException("Bắt tay ADB nhận lệnh không mong đợi")
                     }
                 }
             } catch (e: Exception) {
@@ -303,7 +303,7 @@ internal class LocalAdbClient private constructor(
         }
 
         internal fun signToken(priv: RSAPrivateKey, token: ByteArray): ByteArray {
-            require(token.size == 20) { "ADB token 长度应为 20" }
+            require(token.size == 20) { "Độ dài ADB token phải là 20" }
             val sig = Signature.getInstance("NONEwithRSA")
             sig.initSign(priv)
             sig.update(SHA1_PREFIX)
@@ -354,11 +354,11 @@ internal class LocalAdbClient private constructor(
             val bb = ByteBuffer.wrap(hdr).order(ByteOrder.LITTLE_ENDIAN)
             val cmd = bb.int; val a0 = bb.int; val a1 = bb.int
             val len = bb.int; val chk = bb.int; val magic = bb.int
-            if (magic != (cmd xor -1)) throw IOException("非 ADB 服务响应")
-            if (len !in 0..MAX_FRAME_PAYLOAD) throw IOException("ADB 包长度异常：$len")
+            if (magic != (cmd xor -1)) throw IOException("Phản hồi không phải từ dịch vụ ADB")
+            if (len !in 0..MAX_FRAME_PAYLOAD) throw IOException("Độ dài gói ADB bất thường: $len")
             val payload = if (len == 0) EMPTY else readFully(input, len)
             val skip = chk == 0 && negotiatedVersion >= ADB_VERSION_SKIP_CHECKSUM
-            if (!skip && checksum(payload) != chk) throw IOException("ADB 包校验失败")
+            if (!skip && checksum(payload) != chk) throw IOException("Kiểm tra gói ADB thất bại")
             return Packet(cmd, a0, a1, payload)
         }
 
@@ -367,7 +367,7 @@ internal class LocalAdbClient private constructor(
             var off = 0
             while (off < len) {
                 val n = input.read(out, off, len - off)
-                if (n < 0) throw EOFException("ADB 连接已关闭")
+                if (n < 0) throw EOFException("Kết nối ADB đã đóng")
                 off += n
             }
             return out

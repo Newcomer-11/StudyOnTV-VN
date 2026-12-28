@@ -21,7 +21,7 @@ export type SubjectSummary = {
 
 export const isUncategorizedSubject = (subject?: string) => {
   const s = String(subject || '').trim();
-  return !s || s === '未分类' || s === t('bank.t318');
+  return !s || s === 'Chưa phân loại' || s === '未分类' || s === t('bank.t318');
 };
 
 export default function SubjectDetailDialog({
@@ -154,7 +154,7 @@ export default function SubjectDetailDialog({
                   fromWrongBook: target.wrong > 0,
                   subject: isUncategorizedSubject(target.subject) ? '' : target.subject,
                   topic: target.wrong > 0 ? '' : t('records.t047', { p1: target.subject }),
-                  bank: target.wrong > 0 ? t('records.t048', { p1: target.subject }) : '默认题库',
+                  bank: target.wrong > 0 ? t('records.t048', { p1: target.subject }) : 'Bộ đề mặc định',
                 });
               }}
             >

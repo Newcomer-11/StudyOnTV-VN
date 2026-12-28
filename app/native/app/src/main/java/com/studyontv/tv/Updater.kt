@@ -63,20 +63,20 @@ object Updater {
         }
         val cleanUrl = url.trim()
         val primaryLabel = when {
-            cleanUrl.startsWith("https://${Pgyer.PRIMARY_HOST}/") -> "蒲公英"
-            cleanUrl.startsWith("https://${Pgyer.FALLBACK_HOST}/") -> "蒲公英备用"
+            cleanUrl.startsWith("https://${Pgyer.PRIMARY_HOST}/") -> "Pgyer"
+            cleanUrl.startsWith("https://${Pgyer.FALLBACK_HOST}/") -> "Pgyer dự phòng"
             cleanUrl.startsWith("https://github.com/") -> "GitHub"
-            else -> "直连"
+            else -> "Trực tiếp"
         }
         add(primaryLabel, cleanUrl)
         Pgyer.alternateHostUrl(cleanUrl)?.let { alt ->
-            add(if (alt.startsWith("https://${Pgyer.FALLBACK_HOST}/")) "蒲公英备用" else "蒲公英", alt)
+            add(if (alt.startsWith("https://${Pgyer.FALLBACK_HOST}/")) "Pgyer dự phòng" else "Pgyer", alt)
         }
         if (cleanUrl.startsWith("https://github.com/") || cleanUrl.startsWith("https://objects.githubusercontent.com/")) {
-            mirrors.forEach { m -> add("镜像", applyMirror(m, cleanUrl)) }
+            mirrors.forEach { m -> add("Mirror", applyMirror(m, cleanUrl)) }
         } else if (version.isNotBlank()) {
             val ghUrl = githubReleaseApkUrl(version, flavor)
-            mirrors.forEach { m -> add("镜像", applyMirror(m, ghUrl)) }
+            mirrors.forEach { m -> add("Mirror", applyMirror(m, ghUrl)) }
             add("GitHub", ghUrl)
         }
         return out
@@ -204,7 +204,7 @@ object Updater {
     internal fun tryBeginInstall(
         version: String,
         nowMs: Long = System.currentTimeMillis(),
-        message: String = "正在准备下载 v$version…"
+        message: String = "Đang chuẩn bị tải v$version…"
     ): Boolean = UpdateDownload.tryBeginInstall(version, nowMs, message)
     fun preDownloadIfNeeded(ctx: Context, info: Info?, forceRetry: Boolean = false) =
         UpdateDownload.preDownloadIfNeeded(ctx, info, forceRetry)
@@ -274,8 +274,8 @@ object Updater {
             val code = conn.responseCode
             val text = (if (code in 200..299) conn.inputStream else conn.errorStream)
                 ?.use { it.readBytes().toString(Charsets.UTF_8) }.orEmpty()
-            require(code in 200..299) { "$source 返回 HTTP $code" }
-            require(text.length < 1_000_000) { "$source 响应过大" }
+            require(code in 200..299) { "$source trả về HTTP $code" }
+            require(text.length < 1_000_000) { "Phản hồi từ $source quá lớn" }
             return parseReleaseJson(text, current, BuildConfig.FLAVOR, source)
         } finally {
             conn.disconnect()
@@ -289,13 +289,13 @@ object Updater {
         val out = ArrayList<CheckSource>()
         val cleanCustom = customApi.trim()
         if (cleanCustom.startsWith("https://")) {
-            out.add(CheckSource("自定义源", "custom", cleanCustom))
+            out.add(CheckSource("Nguồn tùy chỉnh", "custom", cleanCustom))
         }
-        out.add(CheckSource("蒲公英", "pgyer", Pgyer.PRIMARY_HOST))
-        out.add(CheckSource("蒲公英备用", "pgyer", Pgyer.FALLBACK_HOST))
+        out.add(CheckSource("Pgyer", "pgyer", Pgyer.PRIMARY_HOST))
+        out.add(CheckSource("Pgyer dự phòng", "pgyer", Pgyer.FALLBACK_HOST))
         mirrors.forEach { mirror ->
             val url = applyMirror(mirror, GITHUB_RELEASES_API)
-            if (url.isNotEmpty()) out.add(CheckSource("镜像", "mirror", url))
+            if (url.isNotEmpty()) out.add(CheckSource("Mirror", "mirror", url))
         }
         out.add(CheckSource("GitHub Release", "github", GITHUB_RELEASES_API))
         return out
@@ -307,7 +307,7 @@ object Updater {
         val log = JSONArray()
         if (LocalOnlyGuard.enabled) {
             log.put(JSONObject().put("source", "LocalOnly").put("ok", false).put("ms", 0)
-                .put("message", "仅本地隐私版（EU Local-Only）已禁用在线更新"))
+                .put("message", "Bản riêng tư Local-Only đã tắt cập nhật trực tuyến"))
             Prefs.setUpdateInfo(ctx, "")
             Prefs.setUpdateCheckedAt(ctx, System.currentTimeMillis())
             Prefs.setUpdateLog(ctx, JSONObject().put("at", System.currentTimeMillis()).put("items", log).toString())
@@ -332,7 +332,7 @@ object Updater {
                 info = fetcher()
                 succeeded = true
                 log.put(JSONObject().put("source", label).put("ok", true).put("ms", System.currentTimeMillis() - started)
-                    .put("message", if (info == null) "当前已是最新版本" else "v" + info.latest))
+                    .put("message", if (info == null) "Hiện đã là phiên bản mới nhất" else "v" + info.latest))
                 break
             } catch (e: Exception) {
                 Diag.warn("Update", "$label check failed: ${e.javaClass.simpleName}: ${e.message}")
@@ -461,15 +461,15 @@ object Updater {
     fun saveSettings(ctx: Context, input: JSONObject): JSONObject {
         if (input.has("api")) {
             val api = input.optString("api").trim()
-            require(api.isEmpty() || api.startsWith("https://")) { "自定义更新地址需要以 https:// 开头" }
+            require(api.isEmpty() || api.startsWith("https://")) { "Địa chỉ cập nhật tùy chỉnh phải bắt đầu bằng https://" }
             Prefs.setUpdateApi(ctx, api)
         }
         if (input.has("mirrors")) {
             val raw = input.get("mirrors")
             val list = if (raw is JSONArray) (0 until raw.length()).map { raw.optString(it) } else raw.toString().split('\n', ',')
             val clean = list.map { it.trim() }.filter { it.isNotEmpty() }
-            clean.forEach { require(it.startsWith("https://")) { "镜像地址需要以 https:// 开头：$it" } }
-            require(clean.size <= 10) { "最多填写 10 个镜像" }
+            clean.forEach { require(it.startsWith("https://")) { "Địa chỉ mirror phải bắt đầu bằng https://: $it" } }
+            require(clean.size <= 10) { "Tối đa nhập 10 địa chỉ mirror" }
             Prefs.setUpdateMirrors(ctx, if (input.optBoolean("resetMirrors")) null else clean.joinToString("\n"))
         }
         if (input.has("autoDownload")) {

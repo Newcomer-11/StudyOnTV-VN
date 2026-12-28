@@ -191,7 +191,7 @@ class TimePolicy(
             restWatchedMs: Long,
             restActive: Boolean
         ): CreditAdjustment {
-            require(minutes != 0 && minutes in -480..480) { "调整时长需要为 -480 到 480 分钟，且不能为 0" }
+            require(minutes != 0 && minutes in -480..480) { "Thời gian điều chỉnh phải từ -480 đến 480 phút và khác 0" }
             val delta = minutes * 60_000L
             val maxAdjust = maxOf(480 * 60_000L, (usedMs - baseDailyMs).coerceAtLeast(0L) + 480 * 60_000L)
             if (delta > 0L) {

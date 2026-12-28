@@ -135,7 +135,7 @@ export default function QuestionFormDialog({ initial, meta, onClose, onSaved }: 
       tip: f.tip,
       subject: f.subject.trim(),
       level: f.level.trim(),
-      bank: f.bank.trim() || '默认题库',
+      bank: f.bank.trim() || 'Bộ đề mặc định',
       image: images[0] || '',
       images,
       audio: f.audio.trim(),
@@ -282,7 +282,7 @@ export default function QuestionFormDialog({ initial, meta, onClose, onSaved }: 
                       className="shrink-0"
                       onClick={() => {
                         setManualBank(false);
-                        if (!String(form.bank || '').trim()) field('bank', meta.banks[0] || '默认题库');
+                        if (!String(form.bank || '').trim()) field('bank', meta.banks[0] || 'Bộ đề mặc định');
                       }}
                     >{t('bank.t210')}</Button>
                   </div>
@@ -365,7 +365,7 @@ export default function QuestionFormDialog({ initial, meta, onClose, onSaved }: 
                   label={t('bank.t231')}
                   value={form.language || 'system'}
                   onChange={v => field('language', v === 'system' ? '' : v)}
-                  options={[['zh-CN', t('bank.t232')], ['zh-HK', t('bank.t233')], ['en-US', t('bank.t235')], ['en-GB', t('bank.t236')], ['system', t('bank.t237')]]}
+                  options={[['vi-VN', 'Tiếng Việt'], ['en-US', t('bank.t235')], ['en-GB', t('bank.t236')], ['zh-CN', t('bank.t232')], ['zh-HK', t('bank.t233')], ['system', t('bank.t237')]]}
                 />
               </Field>
               <Field label={t('bank.t238')}>

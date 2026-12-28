@@ -77,7 +77,7 @@ object ParentUpdater {
 
     fun check(context: Context, forceRefresh: Boolean = false, onResult: (UpdateInfo?, String?) -> Unit) {
         if (BuildConfig.LOCAL_ONLY) {
-            onResult(null, "仅本地版不支持在线更新")
+            onResult(null, "Bản chỉ cục bộ không hỗ trợ cập nhật trực tuyến")
             return
         }
         val app = context.applicationContext
@@ -113,7 +113,7 @@ object ParentUpdater {
                     return pgyerRes to null
                 }
             } catch (e: Exception) {
-                errors.add("蒲公英：${e.message}")
+                errors.add("Pgyer: ${e.message}")
                 ParentDiag.warn("Update", "pgyer check failed: ${e.message}")
             }
         }
@@ -143,11 +143,11 @@ object ParentUpdater {
         }
 
         // 若蒲公英接口已明确返回「无新版」且未抛错，则无需报失败
-        if (savedKey.isNotEmpty() && errors.none { it.startsWith("蒲公英：") }) {
+        if (savedKey.isNotEmpty() && errors.none { it.startsWith("Pgyer: ") }) {
             saveCheckResult(context, null)
             return null to null
         }
-        return null to errors.firstOrNull().orEmpty().ifBlank { "检查失败，请检查网络" }
+        return null to errors.firstOrNull().orEmpty().ifBlank { "Kiểm tra thất bại, vui lòng kiểm tra mạng" }
     }
 
     internal fun fetchPgyerDirectApkUrl(context: Context, expectedVersion: String): String? {
@@ -197,7 +197,7 @@ object ParentUpdater {
                 ?.use { it.readBytes().toString(Charsets.UTF_8) }.orEmpty()
             require(code in 200..299) { "HTTP $code" }
             val root = JSONObject(body)
-            require(root.optInt("code", -1) == 0) { root.optString("message").ifEmpty { "接口返回失败" } }
+            require(root.optInt("code", -1) == 0) { root.optString("message").ifEmpty { "API trả về thất bại" } }
             val data = root.optJSONObject("data") ?: return null
             if (!data.optBoolean("haveNewVersion", false)) return null
             val ver = data.optString("version").trim().removePrefix("v")
@@ -211,7 +211,7 @@ object ParentUpdater {
                 pageUrl = page,
                 fallbackUrl = RELEASES_FALLBACK_URL,
                 pgyerKey = appKey,
-                source = "蒲公英",
+                source = "Pgyer",
                 apkUrl = if (dl.startsWith("https://")) dl else "",
                 sha256 = data.optString("sha256").trim().lowercase(Locale.US)
             )
@@ -334,7 +334,7 @@ object ParentUpdater {
             pageUrl = primary,
             fallbackUrl = fallback,
             pgyerKey = pgyerKey,
-            source = if (primary.startsWith("https://www.pgyer.com/")) "蒲公英" else "GitHub Release",
+            source = if (primary.startsWith("https://www.pgyer.com/")) "Pgyer" else "GitHub Release",
             apkUrl = if (assetUrl.startsWith("https://")) assetUrl else "",
             sha256 = sha256
         )
@@ -428,7 +428,7 @@ object ParentUpdater {
         installBtn = ParentUi.primaryButton(
             activity,
             p,
-            if (ready) "立即安装" else activity.getString(R.string.updater_btn_download)
+            if (ready) "Cài đặt ngay" else activity.getString(R.string.updater_btn_download)
         ) {
             installBtn.isEnabled = false
             ParentApkPreloader.installOrDownloadSelfApk(
@@ -437,7 +437,7 @@ object ParentUpdater {
                 onProgress = { msg -> installBtn.text = msg },
                 onFinished = {
                     installBtn.isEnabled = true
-                    installBtn.text = if (ParentApkPreloader.isSelfApkReady(activity, info)) "立即安装"
+                    installBtn.text = if (ParentApkPreloader.isSelfApkReady(activity, info)) "Cài đặt ngay"
                     else activity.getString(R.string.updater_btn_download)
                 }
             )

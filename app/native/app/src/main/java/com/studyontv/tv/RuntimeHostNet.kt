@@ -57,7 +57,7 @@ internal object RuntimeHostNet {
         if (!url.startsWith("https://") && !url.startsWith("http://")) return errJson(0, "unsupported url scheme")
         if (method !in ALLOWED_METHODS) return errJson(0, "unsupported method")
         try {
-            LocalOnlyGuard.requireLocalUrl(url, "网络请求")
+            LocalOnlyGuard.requireLocalUrl(url, "yêu cầu mạng")
         } catch (e: IllegalArgumentException) {
             return errJson(403, e.message ?: "blocked by local-only guard")
         }
@@ -184,7 +184,7 @@ internal object RuntimeHostNet {
             listener.onFailure("unsupported websocket scheme"); return null
         }
         try {
-            LocalOnlyGuard.requireLocalUrl(clean, "长连接服务")
+            LocalOnlyGuard.requireLocalUrl(clean, "dịch vụ kết nối dài hạn")
         } catch (e: IllegalArgumentException) {
             listener.onFailure(e.message ?: "blocked by local-only guard"); return null
         }

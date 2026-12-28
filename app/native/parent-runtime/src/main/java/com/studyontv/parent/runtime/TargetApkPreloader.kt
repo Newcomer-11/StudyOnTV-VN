@@ -205,7 +205,7 @@ object TargetApkPreloader {
                 var redirects = 0
                 while (true) {
                     val u = URL(currentUrl)
-                    require(u.protocol == "https") { "仅允许通过 HTTPS 下载安装包" }
+                    require(u.protocol == "https") { "Chỉ cho phép tải gói cài đặt qua HTTPS" }
                     val c = (u.openConnection() as HttpURLConnection).apply {
                         requestMethod = "GET"
                         connectTimeout = 10_000
@@ -217,7 +217,7 @@ object TargetApkPreloader {
                     if (code in 301..308) {
                         val loc = c.getHeaderField("Location").orEmpty().trim()
                         c.disconnect()
-                        if (loc.isEmpty() || ++redirects > MAX_REDIRECTS) throw IOException("重定向异常 HTTP $code")
+                        if (loc.isEmpty() || ++redirects > MAX_REDIRECTS) throw IOException("Lỗi chuyển hướng HTTP $code")
                         currentUrl = URL(u, loc).toString()
                         continue
                     }
@@ -237,16 +237,16 @@ object TargetApkPreloader {
                             val n = input.read(buf)
                             if (n <= 0) break
                             written += n
-                            if (written > maxBytes) throw IOException("安装包超出体积上限")
+                            if (written > maxBytes) throw IOException("Gói cài đặt vượt giới hạn dung lượng")
                             output.write(buf, 0, n)
                             digest.update(buf, 0, n)
                         }
                     }
                 }
-                if (written < 1024L || !hasZipMagic(tmp)) throw IOException("下载文件不是有效 APK")
+                if (written < 1024L || !hasZipMagic(tmp)) throw IOException("Tệp tải về không phải APK hợp lệ")
                 val actualSha = digest.digest().joinToString("") { "%02x".format(it) }
                 if (cleanExpected.length == 64 && !actualSha.equals(cleanExpected, ignoreCase = true)) {
-                    throw IOException("安装包 SHA-256 校验失败")
+                    throw IOException("Kiểm tra SHA-256 gói cài đặt thất bại")
                 }
                 if (target.exists()) target.delete()
                 if (!tmp.renameTo(target)) {
@@ -261,7 +261,7 @@ object TargetApkPreloader {
                 conn?.disconnect()
             }
         }
-        throw lastError ?: IOException("下载失败")
+        throw lastError ?: IOException("Tải xuống thất bại")
     }
 
     fun preDownloadIfNeeded(

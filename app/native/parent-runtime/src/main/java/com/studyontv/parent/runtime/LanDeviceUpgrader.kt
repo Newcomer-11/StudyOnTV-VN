@@ -205,17 +205,17 @@ object LanDeviceUpgrader {
         return when (state) {
             "error" -> UpgradeUiState(
                 Stage.FALLBACK_ADB,
-                if (serverMsg.isNotEmpty()) "设备更新失败：$serverMsg，已切到无线 ADB" else "设备下载安装包失败，已切到无线 ADB"
+                if (serverMsg.isNotEmpty()) "Cập nhật trên thiết bị thất bại: $serverMsg, đã chuyển sang ADB không dây" else "Thiết bị tải gói cài đặt thất bại, đã chuyển sang ADB không dây"
             )
             "installing" -> if (silentCap == "device_owner" || silentCap == "self_update") {
-                UpgradeUiState(Stage.DONE_SILENT, "已提交后台静默升级$verTag，完成后将自动恢复")
+                UpgradeUiState(Stage.DONE_SILENT, "Đã gửi lệnh nâng cấp ngầm$verTag, dịch vụ sẽ tự khôi phục sau khi xong")
             } else {
-                UpgradeUiState(Stage.DONE_CONFIRM, "已推送到设备屏幕，请在设备上确认安装")
+                UpgradeUiState(Stage.DONE_CONFIRM, "Đã đẩy lên màn hình thiết bị, vui lòng xác nhận cài đặt trên thiết bị")
             }
             "downloading" -> {
                 val pct = statusObj.optInt("installProgress", -1)
                 val pctText = if (pct in 0..100) " $pct%" else ""
-                UpgradeUiState(Stage.INSTALLING, "设备正在下载$verTag$pctText…")
+                UpgradeUiState(Stage.INSTALLING, "Thiết bị đang tải$verTag$pctText…")
             }
             else -> null
         }
@@ -264,11 +264,11 @@ object LanDeviceUpgrader {
     }
 
     private fun mapNonSuccessHttp(resp: HttpResp, stageHint: String): UpgradeUiState = when {
-        resp.status == 401 -> UpgradeUiState(Stage.NEEDS_LOGIN, "需先登录一次设备后台，或直接用无线 ADB 升级")
-        resp.status == 403 -> UpgradeUiState(Stage.LOCAL_ONLY_DEVICE, "该设备为纯本地隐私版，不支持在线更新")
-        resp.status == 404 || resp.status == 405 -> UpgradeUiState(Stage.FALLBACK_ADB, "设备版本不支持局域网安装，已切到无线 ADB")
-        resp.status == 0 -> UpgradeUiState(Stage.FALLBACK_ADB, "无法连接设备接口，已切到无线 ADB")
-        else -> UpgradeUiState(Stage.FALLBACK_ADB, "${stageHint}失败，已切到无线 ADB")
+        resp.status == 401 -> UpgradeUiState(Stage.NEEDS_LOGIN, "Cần đăng nhập bảng quản trị thiết bị trước, hoặc nâng cấp trực tiếp bằng ADB không dây")
+        resp.status == 403 -> UpgradeUiState(Stage.LOCAL_ONLY_DEVICE, "Thiết bị đang chạy bản Local-Only, không hỗ trợ cập nhật trực tuyến")
+        resp.status == 404 || resp.status == 405 -> UpgradeUiState(Stage.FALLBACK_ADB, "Phiên bản thiết bị không hỗ trợ cài qua LAN, đã chuyển sang ADB không dây")
+        resp.status == 0 -> UpgradeUiState(Stage.FALLBACK_ADB, "Không thể kết nối API thiết bị, đã chuyển sang ADB không dây")
+        else -> UpgradeUiState(Stage.FALLBACK_ADB, "${stageHint} thất bại, đã chuyển sang ADB không dây")
     }
 
     /**
@@ -287,26 +287,26 @@ object LanDeviceUpgrader {
             return state
         }
         if (bridge.env.localOnly) {
-            return emit(UpgradeUiState(Stage.LOCAL_ONLY_DEVICE, "纯本地隐私版不支持在线更新"))
+            return emit(UpgradeUiState(Stage.LOCAL_ONLY_DEVICE, "Bản Local-Only không hỗ trợ cập nhật trực tuyến"))
         }
         if (!supportsLanRemoteInstall(dev.version)) {
             bridge.log("info", "ParentUpgrade", "${dev.name} v${dev.version} < 0.5.16, direct ADB fallback")
-            return emit(UpgradeUiState(Stage.FALLBACK_ADB, "v${dev.version} 不支持局域网安装，已切到无线 ADB"))
+            return emit(UpgradeUiState(Stage.FALLBACK_ADB, "v${dev.version} không hỗ trợ cài qua LAN, đã chuyển sang ADB không dây"))
         }
         val baseUrl = dev.baseUrl
         if (baseUrl.isEmpty()) {
-            return emit(UpgradeUiState(Stage.FALLBACK_ADB, "设备地址无效，已切到无线 ADB"))
+            return emit(UpgradeUiState(Stage.FALLBACK_ADB, "Địa chỉ thiết bị không hợp lệ, đã chuyển sang ADB không dây"))
         }
         val token = bridge.getSessionToken(dev.id)
 
-        emit(UpgradeUiState(Stage.CHECKING, "正在连接 ${dev.name}…"))
+        emit(UpgradeUiState(Stage.CHECKING, "Đang kết nối tới ${dev.name}…"))
         var statusResp = callDeviceHttp(bridge, "GET", "$baseUrl/api/update", token, timeoutMs = 5_000)
         if (!statusResp.ok) {
             bridge.log("warn", "ParentUpgrade", "GET /api/update failed status=${statusResp.status} dev=${dev.name}")
-            return emit(mapNonSuccessHttp(statusResp, "读取更新状态"))
+            return emit(mapNonSuccessHttp(statusResp, "Đọc trạng thái cập nhật"))
         }
         var statusObj = parseJsonOrNull(statusResp.body)
-            ?: return emit(UpgradeUiState(Stage.FALLBACK_ADB, "设备返回异常，已切到无线 ADB"))
+            ?: return emit(UpgradeUiState(Stage.FALLBACK_ADB, "Thiết bị phản hồi bất thường, đã chuyển sang ADB không dây"))
 
         // 若设备已经在安装流程中，直接回报当前状态，不重复提交
         val existingState = statusObj.optString("installState").trim().lowercase(Locale.US)
@@ -318,11 +318,11 @@ object LanDeviceUpgrader {
 
         // 若旧设备尚未查出新版，先触发异步 /api/update/check 并短轮询等待结果
         if (!statusObj.optBoolean("hasUpdate", false)) {
-            emit(UpgradeUiState(Stage.CHECKING, "正在通知设备检查新版本…"))
+            emit(UpgradeUiState(Stage.CHECKING, "Đang báo thiết bị kiểm tra phiên bản mới…"))
             val checkResp = callDeviceHttp(bridge, "POST", "$baseUrl/api/update/check", token, body = "{}", timeoutMs = 6_000)
             if (!checkResp.ok) {
                 bridge.log("warn", "ParentUpgrade", "POST /api/update/check failed status=${checkResp.status}")
-                return emit(mapNonSuccessHttp(checkResp, "触发更新检查"))
+                return emit(mapNonSuccessHttp(checkResp, "Kiểm tra cập nhật"))
             }
             parseJsonOrNull(checkResp.body)?.let { statusObj = it }
             var polls = 0
@@ -332,21 +332,21 @@ object LanDeviceUpgrader {
                 sleepMs(CHECK_POLL_INTERVAL_MS)
                 polls++
                 statusResp = callDeviceHttp(bridge, "GET", "$baseUrl/api/update", token, timeoutMs = 5_000)
-                if (!statusResp.ok) return emit(mapNonSuccessHttp(statusResp, "查询更新结果"))
+                if (!statusResp.ok) return emit(mapNonSuccessHttp(statusResp, "Truy vấn kết quả cập nhật"))
                 statusObj = parseJsonOrNull(statusResp.body) ?: break
                 lastSilentCap = statusObj.optString("silentCapability").trim().lowercase(Locale.US).ifEmpty { lastSilentCap }
             }
             if (!statusObj.optBoolean("hasUpdate", false)) {
                 bridge.log("info", "ParentUpgrade", "${dev.name} check found no update (likely DNS/network), fallback ADB")
-                return emit(UpgradeUiState(Stage.FALLBACK_ADB, "设备连不上更新服务器，已切到无线 ADB"))
+                return emit(UpgradeUiState(Stage.FALLBACK_ADB, "Thiết bị không kết nối được máy chủ cập nhật, đã chuyển sang ADB không dây"))
             }
         }
 
-        emit(UpgradeUiState(Stage.INSTALLING, "正在推送更新到设备…"))
+        emit(UpgradeUiState(Stage.INSTALLING, "Đang đẩy bản cập nhật tới thiết bị…"))
         val installResp = callDeviceHttp(bridge, "POST", "$baseUrl/api/update/install", token, body = "{}", timeoutMs = 8_000)
         if (!installResp.ok) {
             bridge.log("warn", "ParentUpgrade", "POST /api/update/install failed status=${installResp.status}")
-            return emit(mapNonSuccessHttp(installResp, "触发局域网安装"))
+            return emit(mapNonSuccessHttp(installResp, "Kích hoạt cài đặt qua LAN"))
         }
         parseJsonOrNull(installResp.body)?.let { obj ->
             lastSilentCap = obj.optString("silentCapability").trim().lowercase(Locale.US).ifEmpty { lastSilentCap }
@@ -365,13 +365,13 @@ object LanDeviceUpgrader {
             if (pollResp.status == 0) {
                 // 静默升级已重启电视端进程时局域网会短暂断开，视为已触发而非失败
                 return if (lastSilentCap == "device_owner" || lastSilentCap == "self_update") {
-                    emit(UpgradeUiState(Stage.DONE_SILENT, "设备正在重启完成静默升级"))
+                    emit(UpgradeUiState(Stage.DONE_SILENT, "Thiết bị đang khởi động lại để hoàn tất nâng cấp ngầm"))
                 } else {
-                    emit(UpgradeUiState(Stage.DONE_CONFIRM, "已触发设备升级，请查看设备屏幕"))
+                    emit(UpgradeUiState(Stage.DONE_CONFIRM, "Đã kích hoạt nâng cấp, vui lòng xem màn hình thiết bị"))
                 }
             }
             if (pollResp.status == 401) {
-                return emit(mapNonSuccessHttp(pollResp, "查询安装进度"))
+                return emit(mapNonSuccessHttp(pollResp, "Kiểm tra tiến trình cài đặt"))
             }
             if (!pollResp.ok) continue
             val obj = parseJsonOrNull(pollResp.body) ?: continue
@@ -382,7 +382,7 @@ object LanDeviceUpgrader {
             if (lastRawState == "idle" && obj.optBoolean("apkReady", false) && !retriedAfterPreDownload) {
                 retriedAfterPreDownload = true
                 val retryResp = callDeviceHttp(bridge, "POST", "$baseUrl/api/update/install", token, body = "{}", timeoutMs = 8_000)
-                if (!retryResp.ok) return emit(mapNonSuccessHttp(retryResp, "触发局域网安装"))
+                if (!retryResp.ok) return emit(mapNonSuccessHttp(retryResp, "Kích hoạt cài đặt qua LAN"))
                 parseJsonOrNull(retryResp.body)?.let { retryObj ->
                     lastSilentCap = retryObj.optString("silentCapability").trim().lowercase(Locale.US).ifEmpty { lastSilentCap }
                     val immediate = classifyPostInstallSnapshot(retryObj, latestVersion)
@@ -402,9 +402,9 @@ object LanDeviceUpgrader {
         }
 
         return if (lastRawState == "downloading") {
-            emit(UpgradeUiState(Stage.DONE_CONFIRM, "设备正在后台下载新版本，完成后会自动提示安装"))
+            emit(UpgradeUiState(Stage.DONE_CONFIRM, "Thiết bị đang tải bản mới ở nền, tải xong sẽ tự nhắc cài đặt"))
         } else {
-            emit(UpgradeUiState(Stage.FALLBACK_ADB, "设备未响应安装请求，已切到无线 ADB"))
+            emit(UpgradeUiState(Stage.FALLBACK_ADB, "Thiết bị không phản hồi yêu cầu cài đặt, đã chuyển sang ADB không dây"))
         }
     }
 
@@ -525,9 +525,9 @@ object LanDeviceUpgrader {
             val busy = state.stage == Stage.CHECKING || state.stage == Stage.INSTALLING
             primaryBtn.isEnabled = !busy
             primaryBtn.text = when {
-                busy -> "升级中…"
-                state.stage == Stage.DONE_SILENT || state.stage == Stage.DONE_CONFIRM -> "重试"
-                else -> "一键升级"
+                busy -> "Đang nâng cấp…"
+                state.stage == Stage.DONE_SILENT || state.stage == Stage.DONE_CONFIRM -> "Thử lại"
+                else -> "Nâng cấp một chạm"
             }
             primaryBtn.setTextColor(if (busy) p.textMuted else p.accentText)
             primaryBtn.background = roundedBg(
@@ -554,22 +554,22 @@ object LanDeviceUpgrader {
             inlineActions.removeAllViews()
             when (state.stage) {
                 Stage.NEEDS_LOGIN -> {
-                    inlineActions.addView(buildInlinePill(activity, p, "去登录后台", primary = true) {
+                    inlineActions.addView(buildInlinePill(activity, p, "Đăng nhập bảng quản trị", primary = true) {
                         bridge.openDeviceConsole(activity, dev.rawJson)
                     })
-                    inlineActions.addView(buildInlinePill(activity, p, "无线 ADB 升级", primary = false, startMarginDp = 8) {
+                    inlineActions.addView(buildInlinePill(activity, p, "Nâng cấp qua ADB không dây", primary = false, startMarginDp = 8) {
                         bridge.openAdbWizard(activity, dev.ip, fixOnly = false, flavor = dev.flavor)
                     })
                     inlineActions.visibility = View.VISIBLE
                 }
                 Stage.DONE_CONFIRM -> {
-                    inlineActions.addView(buildInlinePill(activity, p, "屏幕没弹窗？改用无线 ADB", primary = false) {
+                    inlineActions.addView(buildInlinePill(activity, p, "Màn hình không hiện hộp thoại? Dùng ADB không dây", primary = false) {
                         bridge.openAdbWizard(activity, dev.ip, fixOnly = false, flavor = dev.flavor)
                     })
                     inlineActions.visibility = View.VISIBLE
                 }
                 Stage.FALLBACK_ADB -> {
-                    inlineActions.addView(buildInlinePill(activity, p, "打开无线 ADB 向导", primary = false) {
+                    inlineActions.addView(buildInlinePill(activity, p, "Mở trình cài đặt ADB không dây", primary = false) {
                         bridge.openAdbWizard(activity, dev.ip, fixOnly = false, flavor = dev.flavor)
                     })
                     inlineActions.visibility = View.VISIBLE
@@ -596,7 +596,7 @@ object LanDeviceUpgrader {
 
         primaryBtn.setOnClickListener {
             if (!inFlight.add(dev.id)) return@setOnClickListener
-            val startState = UpgradeUiState(Stage.CHECKING, "正在连接 ${dev.name}…")
+            val startState = UpgradeUiState(Stage.CHECKING, "Đang kết nối tới ${dev.name}…")
             taskStates[dev.id] = startState
             applyState(startState)
             Thread({

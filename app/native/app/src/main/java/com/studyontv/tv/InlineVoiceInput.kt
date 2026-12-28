@@ -51,7 +51,7 @@ object InlineVoiceInput {
         if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) {
             session.start(activity, lang)
         } else {
-            push(web, "error", "未授予麦克风权限，可使用键盘语音按钮")
+            push(web, "error", "Chưa cấp quyền micro, có thể dùng nút micro trên bàn phím")
         }
         return true
     }
@@ -103,7 +103,7 @@ internal class InlineVoiceSession(private val push: (String, String) -> Unit) {
 
     fun start(context: Context, language: String) {
         if (!canRecord(context)) {
-            push("error", "请先在系统设置中授予麦克风权限")
+            push("error", "Vui lòng cấp quyền micro trong Cài đặt hệ thống trước")
             return
         }
         val key = try { SpeechReader.recognizeKey(DeviceRuntime.store) } catch (_: Exception) { "" }
@@ -130,13 +130,13 @@ internal class InlineVoiceSession(private val push: (String, String) -> Unit) {
 
     private fun startSystemRecognizer(appContext: Context, language: String) {
         if (!runCatching { SpeechRecognizer.isRecognitionAvailable(appContext) }.getOrDefault(false)) {
-            push("error", "当前设备无内置语音识别，可使用输入法语音按钮")
+            push("error", "Thiết bị không có nhận diện giọng nói tích hợp, hãy dùng nút micro trên bàn phím")
             return
         }
         releaseRecognizer()
         val sr = try { SpeechRecognizer.createSpeechRecognizer(appContext) } catch (_: Exception) { null }
         if (sr == null) {
-            push("error", "语音识别初始化失败，可使用输入法语音按钮")
+            push("error", "Khởi tạo nhận diện giọng nói thất bại, hãy dùng nút micro trên bàn phím")
             return
         }
         recognizer = sr
@@ -150,10 +150,10 @@ internal class InlineVoiceSession(private val push: (String, String) -> Unit) {
                 if (recognizer !== sr) return
                 releaseRecognizer()
                 val msg = when (error) {
-                    SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "没有听清，请再说一次"
-                    SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "请先授予麦克风权限"
-                    SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> "语音识别网络异常，请重试"
-                    else -> "语音识别暂不可用，可使用输入法语音按钮"
+                    SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "Chưa nghe rõ, vui lòng nói lại"
+                    SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "Vui lòng cấp quyền micro trước"
+                    SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> "Lỗi mạng khi nhận diện giọng nói, vui lòng thử lại"
+                    else -> "Nhận diện giọng nói tạm thời không khả dụng, hãy dùng nút micro trên bàn phím"
                 }
                 push("error", msg)
             }
@@ -161,7 +161,7 @@ internal class InlineVoiceSession(private val push: (String, String) -> Unit) {
                 if (recognizer !== sr) return
                 val text = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull().orEmpty()
                 releaseRecognizer()
-                if (text.isBlank()) push("error", "没有听清，请再说一次")
+                if (text.isBlank()) push("error", "Chưa nghe rõ, vui lòng nói lại")
                 else push("result", text)
             }
             override fun onPartialResults(partialResults: Bundle?) {
@@ -182,7 +182,7 @@ internal class InlineVoiceSession(private val push: (String, String) -> Unit) {
             sr.startListening(intent)
         } catch (_: Exception) {
             releaseRecognizer()
-            push("error", "无法启动语音识别，可使用输入法语音按钮")
+            push("error", "Không thể khởi chạy nhận diện giọng nói, hãy dùng nút micro trên bàn phím")
         }
     }
 

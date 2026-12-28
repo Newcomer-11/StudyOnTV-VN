@@ -45,7 +45,7 @@ internal object ParentDebugFab {
         val size = ParentUi.dp(activity, 44)
         val fab = FabView(activity, pageProvider, hostProvider).apply {
             tag = FAB_TAG
-            contentDescription = "调试截图标注"
+            contentDescription = "Chụp & ghi chú gỡ lỗi"
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
                 elevation = ParentUi.dp(activity, 24).toFloat()
                 translationZ = ParentUi.dp(activity, 24).toFloat()
@@ -87,7 +87,7 @@ internal object ParentDebugFab {
             visibility = GONE
             removeCallbacks(restoreRunnable)
             postDelayed(restoreRunnable, HIDE_DURATION_MS)
-            Toast.makeText(activity.applicationContext, "已隐藏调试按钮 10 秒", Toast.LENGTH_SHORT).show()
+            Toast.makeText(activity.applicationContext, "Đã ẩn nút gỡ lỗi trong 10 giây", Toast.LENGTH_SHORT).show()
         }
 
         fun syncHiddenState() {

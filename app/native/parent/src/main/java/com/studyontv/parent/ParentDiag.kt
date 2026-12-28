@@ -323,18 +323,18 @@ object ParentDiag {
 
     fun uploadRuntimeLogsIfDue(context: Context, force: Boolean = false, onDone: ((Boolean, String) -> Unit)? = null) {
         if (BuildConfig.LOCAL_ONLY) {
-            onDone?.invoke(false, "仅本地版已关闭上报")
+            onDone?.invoke(false, "Bản chỉ cục bộ đã tắt gửi nhật ký")
             return
         }
         if (!force && !telemetryEnabled(context)) return
         val endpoint = BuildConfig.CRASH_ENDPOINT.trim()
         if (endpoint.isBlank()) {
-            onDone?.invoke(false, "未配置上报地址")
+            onDone?.invoke(false, "Chưa cấu hình địa chỉ gửi nhật ký")
             return
         }
         if (!force && System.currentTimeMillis() - lastUploadAt(context) < RUNTIME_UPLOAD_INTERVAL_MS) return
         if (!runtimeUploading.compareAndSet(false, true)) {
-            onDone?.invoke(false, "正在上报…")
+            onDone?.invoke(false, "Đang gửi nhật ký…")
             return
         }
         val app = context.applicationContext
@@ -349,14 +349,14 @@ object ParentDiag {
                     setLastUploadAt(app, System.currentTimeMillis())
                     info("Telemetry", "parent runtime log upload ok (${zipBytes.size} bytes, HTTP $code)")
                     ok = true
-                    msg = "日志已上报"
+                    msg = "Đã gửi nhật ký"
                 } else {
                     warn("Telemetry", "parent runtime log upload failed: HTTP $code")
-                    msg = "上报失败（HTTP $code）"
+                    msg = "Gửi nhật ký thất bại (HTTP $code)"
                 }
             } catch (e: Exception) {
                 warn("Telemetry", "parent runtime log upload error: ${e.javaClass.simpleName}: ${e.message}")
-                msg = "上报失败：${e.message ?: e.javaClass.simpleName}"
+                msg = "Gửi nhật ký thất bại: ${e.message ?: e.javaClass.simpleName}"
             } finally {
                 runtimeUploading.set(false)
             }
@@ -374,7 +374,7 @@ object ParentDiag {
             if (onChangeLanguage != null) {
                 onChangeLanguage()
             } else {
-                Toast.makeText(activity, "v${BuildConfig.VERSION_NAME} · 仅本地版", Toast.LENGTH_SHORT).show()
+                Toast.makeText(activity, "v${BuildConfig.VERSION_NAME} · Chỉ cục bộ", Toast.LENGTH_SHORT).show()
             }
             return
         }
@@ -382,12 +382,12 @@ object ParentDiag {
         if (onChangeLanguage != null) {
             items.add(Triple(activity.getString(R.string.lang_dialog_title), "", onChangeLanguage))
         }
-        items.add(Triple("检查更新", "") {
-            Toast.makeText(activity, "检查中…", Toast.LENGTH_SHORT).show()
+        items.add(Triple("Kiểm tra cập nhật", "") {
+            Toast.makeText(activity, "Đang kiểm tra…", Toast.LENGTH_SHORT).show()
             ParentRuntimeManager.startCheck(activity, forceRefresh = true) { hotVer ->
                 if (!hotVer.isNullOrBlank()) {
                     activity.runOnUiThread {
-                        if (!activity.isFinishing) Toast.makeText(activity, "内核已更新至 v$hotVer", Toast.LENGTH_SHORT).show()
+                        if (!activity.isFinishing) Toast.makeText(activity, "Lõi đã cập nhật lên v$hotVer", Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -403,8 +403,8 @@ object ParentDiag {
                                 ParentUpdater.openDownloadPage(activity, info)
                             }
                         }
-                        !err.isNullOrBlank() -> Toast.makeText(activity, "检查失败：$err", Toast.LENGTH_LONG).show()
-                        else -> Toast.makeText(activity, "已是最新版", Toast.LENGTH_SHORT).show()
+                        !err.isNullOrBlank() -> Toast.makeText(activity, "Kiểm tra thất bại: $err", Toast.LENGTH_LONG).show()
+                        else -> Toast.makeText(activity, "Đã là bản mới nhất", Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -413,7 +413,7 @@ object ParentDiag {
             activity = activity,
             p = p,
             title = activity.getString(R.string.app_name),
-            subtitle = "v${BuildConfig.VERSION_NAME} · 内核 v${ParentRuntimeManager.activeVersion()}",
+            subtitle = "v${BuildConfig.VERSION_NAME} · Lõi v${ParentRuntimeManager.activeVersion()}",
             items = items
         )
     }

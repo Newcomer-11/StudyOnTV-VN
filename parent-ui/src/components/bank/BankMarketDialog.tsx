@@ -39,9 +39,9 @@ export default function BankMarketDialog({open,onOpenChange,sessionId,onBankAdde
     const first=result.issues[0];
     throw new Error(first?t('bank.t110', { p1: first.index, p2: first.reason }):t('bank.t111'));
    }
-   const name=String(bank.name||'').trim()||'默认题库';
+   const name=String(bank.name||'').trim()||'Bộ đề mặc định';
    const itemsToSave=result.items.map((q:any)=>({...q,bank:q.bank||name}));
-   const importedBanks=Array.from(new Set(itemsToSave.map((q:any)=>String(q?.bank||'').trim()||'默认题库')));
+   const importedBanks=Array.from(new Set(itemsToSave.map((q:any)=>String(q?.bank||'').trim()||'Bộ đề mặc định')));
    const saved=await api('/api/questions','POST',{items:itemsToSave,skipDuplicates:true},60000);
    setAddedBanks(list=>[...list,bank.url]);
    client.invalidateQueries({queryKey:['bank']});client.invalidateQueries({queryKey:['bank-meta']});

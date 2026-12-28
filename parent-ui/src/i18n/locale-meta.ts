@@ -74,7 +74,7 @@ export function detectBrowserLocale(candidates?: readonly string[]): LocaleCode 
     const matched = matchSupportedLocale(tag);
     if (matched) return matched;
   }
-  return 'en';
+  return 'vi';
 }
 
 export function resolveLocaleCode(

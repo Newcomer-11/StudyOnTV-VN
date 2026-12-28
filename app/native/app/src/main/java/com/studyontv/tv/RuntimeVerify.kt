@@ -165,7 +165,7 @@ internal object RuntimeVerify {
             validPgyer.downloadUrls.forEach { (label, u) ->
                 addUrl(label, u)
                 Pgyer.alternateHostUrl(u)?.let { alt ->
-                    addUrl(if (alt.contains(Pgyer.FALLBACK_HOST)) "蒲公英备用" else "蒲公英", alt)
+                    addUrl(if (alt.contains(Pgyer.FALLBACK_HOST)) "Pgyer dự phòng" else "Pgyer", alt)
                 }
             }
         }
@@ -174,7 +174,7 @@ internal object RuntimeVerify {
                 if (u.startsWith("https://github.com/")) {
                     mirrors.forEach { m ->
                         val mirrored = Updater.applyMirror(m, u)
-                        if (mirrored.isNotEmpty()) addUrl("镜像", mirrored)
+                        if (mirrored.isNotEmpty()) addUrl("Mirror", mirrored)
                     }
                 }
                 addUrl(label, u)
@@ -308,7 +308,7 @@ internal object RuntimeVerify {
             val text = (if (code in 200..299) conn.inputStream else conn.errorStream)
                 ?.use { it.readBytes().toString(Charsets.UTF_8) }.orEmpty()
             require(code in 200..299) { "HTTP $code" }
-            require(text.length < 1_000_000) { "响应过大" }
+            require(text.length < 1_000_000) { "Phản hồi quá lớn" }
             return text
         } finally {
             conn.disconnect()
@@ -317,7 +317,7 @@ internal object RuntimeVerify {
 
     fun downloadApk(url: String, dest: File) {
         var current = java.net.URL(url)
-        require(current.protocol == "https") { "仅允许 HTTPS 下载" }
+        require(current.protocol == "https") { "Chỉ cho phép tải qua HTTPS" }
         var redirects = 0
         while (true) {
             val conn = (current.openConnection() as java.net.HttpURLConnection).apply {
@@ -332,7 +332,7 @@ internal object RuntimeVerify {
                 if (code in listOf(301, 302, 303, 307, 308) && redirects++ < 6) {
                     val loc = requireNotNull(conn.getHeaderField("Location")?.trim()?.takeIf { it.isNotEmpty() }) { "重定向缺少目标地址" }
                     val next = java.net.URL(current, loc)
-                    require(next.protocol == "https") { "仅允许 HTTPS 下载" }
+                    require(next.protocol == "https") { "Chỉ cho phép tải qua HTTPS" }
                     current = next
                     continue
                 }

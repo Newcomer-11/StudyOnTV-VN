@@ -1,6 +1,7 @@
 import { Fragment, createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import zhCN from './locales/zh-CN.json';
 import en from './locales/en.json';
+import vi from './locales/vi.json';
 import {
   LANGUAGE_OPTIONS,
   SYSTEM_LANGUAGE,
@@ -19,6 +20,7 @@ const STORAGE_KEY = 'sotv_ui_language';
 const cache: Partial<Record<LocaleCode, Dictionary>> = {
   'zh-CN': zhCN,
   en,
+  vi,
 };
 
 async function loadLocalePack(code: LocaleCode): Promise<Dictionary> {
@@ -26,7 +28,7 @@ async function loadLocalePack(code: LocaleCode): Promise<Dictionary> {
   let mod: { default: Dictionary };
   switch (code) {
     case 'zh-TW': mod = await import('./locales/zh-TW.json'); break;
-    case 'vi': mod = await import('./locales/vi.json'); break;
+    case 'vi': return vi;
     case 'ja': mod = await import('./locales/ja.json'); break;
     case 'ko': mod = await import('./locales/ko.json'); break;
     case 'es': mod = await import('./locales/es.json'); break;
@@ -45,16 +47,16 @@ async function loadLocalePack(code: LocaleCode): Promise<Dictionary> {
 
 function readStoredSetting(): LanguageSetting {
   try {
-    return normalizeLanguageSetting(window.localStorage.getItem(STORAGE_KEY));
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    return raw ? normalizeLanguageSetting(raw) : 'vi';
   } catch {
-    return SYSTEM_LANGUAGE;
+    return 'vi';
   }
 }
 
 function persistSetting(value: LanguageSetting) {
   try {
-    if (value === SYSTEM_LANGUAGE) window.localStorage.removeItem(STORAGE_KEY);
-    else window.localStorage.setItem(STORAGE_KEY, value);
+    window.localStorage.setItem(STORAGE_KEY, value);
   } catch {
     // 忽略无痕模式或受限环境下的存储异常
   }
@@ -85,7 +87,7 @@ export function t(key: MessageKey | string, params?: MessageParams): string {
   const raw =
     dict && Object.prototype.hasOwnProperty.call(dict, key)
       ? dict[key]
-      : (en[key as MessageKey] ?? zhCN[key as MessageKey] ?? key);
+      : (vi[key as MessageKey] ?? en[key as MessageKey] ?? zhCN[key as MessageKey] ?? key);
   return formatMessage(raw, params);
 }
 

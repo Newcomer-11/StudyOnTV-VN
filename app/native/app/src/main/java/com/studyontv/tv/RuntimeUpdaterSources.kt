@@ -28,13 +28,13 @@ internal object RuntimeUpdaterSources {
 
         fun probePgyer(key: String): RuntimeVerify.RuntimeRelease? {
             if (key.isEmpty()) return null
-            for ((label, host) in listOf("蒲公英内核" to Pgyer.PRIMARY_HOST, "蒲公英内核备用" to Pgyer.FALLBACK_HOST)) {
+            for ((label, host) in listOf("Lõi Pgyer" to Pgyer.PRIMARY_HOST, "Lõi Pgyer dự phòng" to Pgyer.FALLBACK_HOST)) {
                 val t0 = System.currentTimeMillis()
                 try {
                     val info = Pgyer.runtimeInfo(key, currentVer, currentCode, host)
                     pgyerLogs.add(
                         JSONObject().put("source", label).put("ok", true).put("ms", System.currentTimeMillis() - t0)
-                            .put("message", if (info == null) "当前已是最新内核" else "v${info.version} (#${info.code})")
+                            .put("message", if (info == null) "Lõi hiện tại đã là mới nhất" else "v${info.version} (#${info.code})")
                     )
                     return info
                 } catch (e: Exception) {
@@ -56,10 +56,10 @@ internal object RuntimeUpdaterSources {
         val githubUrls = ArrayList<Pair<String, String>>()
         mirrors.forEach { m ->
             val u = Updater.applyMirror(m, RUNTIME_JSON_RAW)
-            if (u.isNotEmpty()) githubUrls.add("镜像清单" to u)
+            if (u.isNotEmpty()) githubUrls.add("Danh sách mirror" to u)
         }
-        githubUrls.add("jsDelivr 清单" to RUNTIME_JSON_JSDELIVR)
-        githubUrls.add("GitHub 清单" to RUNTIME_JSON_RAW)
+        githubUrls.add("Danh sách jsDelivr" to RUNTIME_JSON_JSDELIVR)
+        githubUrls.add("Danh sách GitHub" to RUNTIME_JSON_RAW)
         for ((label, url) in githubUrls) {
             val t0 = System.currentTimeMillis()
             try {
@@ -89,7 +89,7 @@ internal object RuntimeUpdaterSources {
                 githubRelease = parsed
                 githubLogs.add(
                     JSONObject().put("source", "GitHub Release").put("ok", true).put("ms", System.currentTimeMillis() - t0)
-                        .put("message", if (parsed == null) "当前已是最新内核" else "v${parsed.version} (#${parsed.code})")
+                        .put("message", if (parsed == null) "Lõi hiện tại đã là mới nhất" else "v${parsed.version} (#${parsed.code})")
                 )
             } catch (e: Exception) {
                 githubLogs.add(
@@ -121,13 +121,13 @@ internal object RuntimeUpdaterSources {
             try {
                 RuntimeVerify.downloadApk(candidateUrl, dest)
                 if (release.sha256.isNotEmpty() && !RuntimeVerify.sha256File(dest).equals(release.sha256, ignoreCase = true)) {
-                    onError("$label 校验和不一致")
+                    onError("Mã kiểm tra $label không khớp")
                     dest.delete()
                     continue
                 }
                 return label
             } catch (e: Exception) {
-                onError("$label 下载失败：${(e.message ?: e.javaClass.simpleName).take(80)}")
+                onError("Tải $label thất bại: ${(e.message ?: e.javaClass.simpleName).take(80)}")
                 dest.delete()
             }
         }

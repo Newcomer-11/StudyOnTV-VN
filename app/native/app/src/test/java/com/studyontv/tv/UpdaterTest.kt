@@ -46,11 +46,11 @@ class UpdaterTest {
         )
         val localOnlyRes = Updater.validateRemoteInstallPrecondition(localOnly = true, newerInfo = validInfo)
         assertEquals(403, localOnlyRes?.first)
-        assertTrue(localOnlyRes!!.second.contains("纯本地版本"))
+        assertTrue(localOnlyRes!!.second.contains("chỉ cục bộ"))
 
         val noUpdateRes = Updater.validateRemoteInstallPrecondition(localOnly = false, newerInfo = null)
         assertEquals(400, noUpdateRes?.first)
-        assertTrue(noUpdateRes!!.second.contains("没有可安装的新版本"))
+        assertTrue(noUpdateRes!!.second.contains("chưa có bản mới"))
 
         val blankUrlRes = Updater.validateRemoteInstallPrecondition(localOnly = false, newerInfo = validInfo.copy(url = ""))
         assertEquals(400, blankUrlRes?.first)
@@ -99,7 +99,7 @@ class UpdaterTest {
         val expired = Updater.currentInstallSnapshot(t0 + Updater.INSTALLING_TTL_MS)
         assertEquals("error", expired.state)
         assertEquals(100, expired.progress)
-        assertTrue(expired.message.contains("安装尚未完成"))
+        assertTrue(expired.message.contains("Cài đặt chưa hoàn tất"))
         assertEquals("0.5.5", expired.version)
         // Still retryable immediately after the stale state is surfaced
         assertTrue(Updater.tryBeginInstall("0.5.5", nowMs = t0 + Updater.INSTALLING_TTL_MS + 1L))
@@ -127,7 +127,7 @@ class UpdaterTest {
         val restoredWaiting = InstallStateStore.reconcile(waiting, "0.5.20", t0 + Updater.CONFIRM_TTL_MS - 1_000L)
         assertEquals("installing", restoredWaiting?.state)
         assertTrue(restoredWaiting?.waitingUser == true)
-        assertTrue(restoredWaiting!!.message.contains("继续更新"))
+        assertTrue(restoredWaiting!!.message.contains("xác nhận cài đặt"))
 
         // 即使 waitingUser 未落盘，但系统 PackageInstaller 仍有本应用活跃会话，也保持等待确认
         val restoredBySession = InstallStateStore.reconcile(
@@ -143,7 +143,7 @@ class UpdaterTest {
         val expiredGrace = InstallStateStore.reconcile(installing, "0.5.20", t0 + Updater.HANDOFF_RESTORE_GRACE_MS + 1_000L)
         assertEquals("error", expiredGrace?.state)
         assertEquals("0.6.2", expiredGrace?.version)
-        assertTrue(expiredGrace!!.message.contains("上次安装未完成"))
+        assertTrue(expiredGrace!!.message.contains("chưa hoàn tất"))
         assertTrue(expiredGrace.message.contains("0.6.2"))
 
         // 超过 15 分钟确认超时：即使 waitingUser=true 也转为可重试 error
@@ -289,7 +289,7 @@ class UpdaterTest {
         Updater.onInstallPendingUserAction(nowMs = t0 + 1_000L)
         val pending = Updater.currentInstallSnapshot(t0 + 1_000L)
         assertEquals("installing", pending.state)
-        assertTrue(pending.message.contains("确认安装"))
+        assertTrue(pending.message.contains("xác nhận cài đặt"))
         assertEquals("0.5.6", pending.version)
 
         Updater.onInstallResult(success = false, message = "安装被取消", nowMs = t0 + 2_000L)
@@ -327,7 +327,7 @@ class UpdaterTest {
         assertFalse(Updater.compareAndUpdateInstallState(before3, "installing", 100, "已提交后台静默更新", "0.5.6", nowMs = t0 + 500L))
         val afterRace2 = Updater.currentInstallSnapshot(t0 + 500L)
         assertEquals("installing", afterRace2.state)
-        assertTrue(afterRace2.message.contains("确认安装"))
+        assertTrue(afterRace2.message.contains("xác nhận cài đặt"))
     }
 
     @Test
@@ -341,7 +341,7 @@ class UpdaterTest {
         assertNull(ApkInstaller.validateSignatureSets(setOf(certA, certB), setOf(certB)))
         // Genuine mismatch when both sides parsed certificates must be rejected
         val mismatch = ApkInstaller.validateSignatureSets(setOf(certA), setOf(certB))
-        assertTrue(mismatch != null && mismatch.contains("安装包签名与当前版本不一致"))
+        assertTrue(mismatch != null && mismatch.contains("Chữ ký gói cài đặt không khớp"))
         // Android 9/10 ROM bug: archive signature parse returns empty -> defer to OS PackageInstaller instead of false rejection
         assertNull(ApkInstaller.validateSignatureSets(setOf(certA), emptySet()))
         assertNull(ApkInstaller.validateSignatureSets(emptySet(), setOf(certA)))
@@ -472,7 +472,7 @@ class UpdaterTest {
             mirrors = listOf("https://ghproxy.example.com", "https://proxy.example.com/get?url=")
         )
         assertEquals(
-            listOf("自定义源", "蒲公英", "蒲公英备用", "镜像", "镜像", "GitHub Release"),
+            listOf("Nguồn tùy chỉnh", "Pgyer", "Pgyer dự phòng", "Mirror", "Mirror", "GitHub Release"),
             withCustom.map { it.label }
         )
         assertEquals("https://updates.myhome.example/update.json", withCustom[0].target)
@@ -481,9 +481,9 @@ class UpdaterTest {
 
         // 未配置或非 https 自定义源时，蒲公英仍居首位
         val defaultOrder = Updater.planCheckSources(customApi = "", mirrors = emptyList())
-        assertEquals(listOf("蒲公英", "蒲公英备用", "GitHub Release"), defaultOrder.map { it.label })
+        assertEquals(listOf("Pgyer", "Pgyer dự phòng", "GitHub Release"), defaultOrder.map { it.label })
         val httpIgnored = Updater.planCheckSources(customApi = "http://insecure.example/update.json", mirrors = emptyList())
-        assertEquals(listOf("蒲公英", "蒲公英备用", "GitHub Release"), httpIgnored.map { it.label })
+        assertEquals(listOf("Pgyer", "Pgyer dự phòng", "GitHub Release"), httpIgnored.map { it.label })
     }
 
     @Test

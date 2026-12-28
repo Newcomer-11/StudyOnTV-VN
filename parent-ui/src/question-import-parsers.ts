@@ -15,12 +15,12 @@ export const QUESTION_TYPES: Record<string, string> = {
   '简答': 'subjective', '简答题': 'subjective', '解答题': 'subjective', '论述题': 'subjective', '应用题': 'subjective',
 };
 
-export const STEM_KEYS = ['q', 'stem', 'question', 'questionText', 'title', 'content', 'text', '题干', '题目', '问题', '题目内容', '题目文字'];
-export const OPTION_KEYS = ['a', 'options', 'choices', 'opts', 'option', 'items', '选择项', '选项', '选项列表', '备选项', '答案选项'];
-export const TIP_KEYS = ['tip', 'explanation', 'explain', 'analysis', 'answerAnalysis', '解析', '解答', '说明', '讲解', '题目解析'];
-export const SUBJECT_KEYS = ['subject', '学科', '科目'];
-export const LEVEL_KEYS = ['level', 'grade', '年级', '学段'];
-export const BANK_KEYS = ['bank', 'bankName', '题库', '题库名称', '题库名'];
+export const STEM_KEYS = ['q', 'stem', 'question', 'questionText', 'title', 'content', 'text', 'câu hỏi', 'đề bài', '题干', '题目', '问题', '题目内容', '题目文字'];
+export const OPTION_KEYS = ['a', 'options', 'choices', 'opts', 'option', 'items', 'lựa chọn', 'các đáp án', '选择项', '选项', '选项列表', '备选项', '答案选项'];
+export const TIP_KEYS = ['tip', 'explanation', 'explain', 'analysis', 'answerAnalysis', 'giải thích', 'hướng dẫn', '解析', '解答', '说明', '讲解', '题目解析'];
+export const SUBJECT_KEYS = ['subject', 'môn', 'môn học', '学科', '科目'];
+export const LEVEL_KEYS = ['level', 'grade', 'lớp', 'khối', '年级', '学段'];
+export const BANK_KEYS = ['bank', 'bankName', 'bộ đề', 'ngân hàng đề', '题库', '题库名称', '题库名'];
 export const IMAGE_KEYS = ['image', 'imageUrl', 'img', '图片', '图片地址'];
 export const IMAGES_KEYS = ['images', 'imageUrls', 'imgs', '配图', '图片列表'];
 export const OPTION_IMAGES_KEYS = ['optionImages', 'option_images', '选项配图', '选项图片'];
@@ -31,7 +31,7 @@ export const LANGUAGE_KEYS = ['language', 'lang', '语言'];
 
 // 本项目的答案字段（序号从 0 开始）；其余答案字段（answer / 答案…）的序号规则要看整份题库。
 export const OWN_ANSWER_KEYS = ['correctIndices', 'correctIndex', 'correct_index', 'k'];
-export const ANSWER_KEYS = ['answers', 'answer', 'correct', 'correctAnswer', 'correctAnswers', 'key', 'solution', '正确答案', '答案', '正确选项', '参考答案'];
+export const ANSWER_KEYS = ['answers', 'answer', 'correct', 'correctAnswer', 'correctAnswers', 'key', 'solution', 'đáp án', 'đáp án đúng', 'câu trả lời', '正确答案', '答案', '正确选项', '参考答案'];
 
 const BLOCK_BREAK = /<br\b[^>]*>|<\/(?:p|div|li|tr|h[1-6])\b[^>]*>/gi;
 const TAG = /<\/?(?:p|br|div|span|b|i|u|s|strong|em|sub|sup|li|ul|ol|table|tbody|tr|td|th|h[1-6])\b[^>]*>/gi;
@@ -140,8 +140,8 @@ export function boolOf(raw: any): boolean | null {
   if (typeof raw === 'boolean') return raw;
   if (Array.isArray(raw)) return raw.length === 1 ? boolOf(raw[0]) : null;
   const s = String(raw ?? '').trim().toLowerCase();
-  if (['正确', '对', '是', '真', '√', '✓', 'v', 't', 'true', 'yes', 'y', '1'].includes(s)) return true;
-  if (['错误', '错', '否', '假', '×', '✗', 'x', 'f', 'false', 'no', 'n', '0'].includes(s)) return false;
+  if (['đúng', 'dung', '正确', '对', '是', '真', '√', '✓', 'v', 't', 'true', 'yes', 'y', '1'].includes(s)) return true;
+  if (['sai', '错误', '错', '否', '假', '×', '✗', 'x', 'f', 'false', 'no', 'n', '0'].includes(s)) return false;
   return null;
 }
 
@@ -215,7 +215,8 @@ export function answerTexts(raw: any): string[] {
 export function languageOf(raw: any): string {
   const s = String(raw ?? '').trim().replace(/_/g, '-').toLowerCase();
   const map: Record<string, string> = {
-    '': '', zh: 'zh-CN', 'zh-cn': 'zh-CN', 'zh-hans': 'zh-CN',
+    '': '', vi: 'vi-VN', 'vi-vn': 'vi-VN',
+    zh: 'zh-CN', 'zh-cn': 'zh-CN', 'zh-hans': 'zh-CN',
     'zh-hk': 'zh-HK', 'zh-tw': 'zh-TW', 'zh-hant': 'zh-TW',
     en: 'en-US', 'en-us': 'en-US', 'en-gb': 'en-GB',
   };
@@ -227,14 +228,14 @@ export function difficultyOf(item: any): number {
   const numeric = parseFloat(String(raw ?? ''));
   if (Number.isFinite(numeric)) return Math.min(5, Math.max(1, Math.round(numeric)));
   const word = String(raw ?? '').trim().toLowerCase();
-  if (['简单', '容易', '易', 'easy', 'low'].includes(word)) return 2;
-  if (['中等', '一般', '普通', 'medium', 'normal'].includes(word)) return 3;
-  if (['困难', '难', '较难', 'high', 'hard', 'difficult'].includes(word)) return 4;
+  if (['dễ', '简单', '容易', '易', 'easy', 'low'].includes(word)) return 2;
+  if (['trung bình', 'vừa', '中等', '一般', '普通', 'medium', 'normal'].includes(word)) return 3;
+  if (['khó', '困难', '难', '较难', 'high', 'hard', 'difficult'].includes(word)) return 4;
   return 2;
 }
 
 export function typeOf(item: any, options: string[], answer: any, numbering: 'zero' | 'one'): string {
-  const declared = lookup(item, ['type', '题型', '类型', 'questionType']);
+  const declared = lookup(item, ['type', 'loại câu hỏi', 'dạng câu', '题型', '类型', 'questionType']);
   const key = String(declared ?? '').toLowerCase().replace(/[\s_\-]/g, '');
   if (key && QUESTION_TYPES[key]) return QUESTION_TYPES[key];
   if (key) {
@@ -242,10 +243,10 @@ export function typeOf(item: any, options: string[], answer: any, numbering: 'ze
     if (options.length >= 2 && ['choice', '选择', 'pick'].includes(key)) {
       return parseSelection(answer, options, numbering).length > 1 ? 'multiple' : 'single';
     }
-    throw new Error(`不支持的题型：${declared}`);
+    throw new Error(`Không hỗ trợ dạng câu hỏi: ${declared}`);
   }
   if (options.length >= 2) return parseSelection(answer, options, numbering).length > 1 ? 'multiple' : 'single';
   if (boolWord(answer) !== null) return 'boolean';
   if (clean(answer)) return 'text';
-  throw new Error('缺少选项和答案，无法判断题型');
+  throw new Error('Thiếu lựa chọn và đáp án, không thể xác định dạng câu hỏi');
 }

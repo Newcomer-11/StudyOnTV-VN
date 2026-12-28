@@ -56,7 +56,7 @@ object ParentRemoteTunnel {
             .put("lastSeenAt", lastSeenAt)
     }
 
-    const val MAINTENANCE_MESSAGE = "正在维护中，请稍后再试。"
+    const val MAINTENANCE_MESSAGE = "Hệ thống đang bảo trì, vui lòng thử lại sau."
     /** 协议能力代次：2 表示家长端已支持本地离线面板包与 PWA 短路，便于中继精准区分老版本静态流量。 */
     const val PARENT_PROTOCOL_VERSION = 2
     private const val INTERNET_CHECK_TTL_MS = 20_000L
@@ -77,7 +77,7 @@ object ParentRemoteTunnel {
     internal fun classifyRelayFailure(errorMsg: String): RelayFailureKind {
         val m = errorMsg.trim().lowercase(Locale.US)
         if (m.isEmpty()) return RelayFailureKind.OTHER
-        if (m.contains("local_only") || m.contains("仅本地隐私版") || m.contains("invalid_pair_code") || m.contains("配对码")) {
+        if (m.contains("local_only") || m.contains("local-only") || m.contains("仅本地隐私版") || m.contains("invalid_pair_code") || m.contains("mã ghép nối") || m.contains("配对码")) {
             return RelayFailureKind.OTHER
         }
         if (m.contains("econnrefused") ||
@@ -93,10 +93,10 @@ object ParentRemoteTunnel {
         }
         if (m.contains("timed out") ||
             m.contains("timeout") ||
-            m.contains("连接超时") ||
+            m.contains("Kết nối quá thời gian") ||
             m.contains("failed to connect") ||
             m.contains("unable to connect") ||
-            m.contains("无法连接中继服务器") ||
+            m.contains("Không thể kết nối máy chủ chuyển tiếp") ||
             m.contains("ehostunreach") ||
             m.contains("enetunreach") ||
             m.contains("no route to host") ||
@@ -218,7 +218,7 @@ object ParentRemoteTunnel {
             out.add(
                 RemoteDevice(
                     id = id,
-                    name = o.optString("name").trim().ifEmpty { "远程设备" },
+                    name = o.optString("name").trim().ifEmpty { "Thiết bị từ xa" },
                     pairCode = parsed.normalizedCode,
                     relayUrl = resolved.relayUrl.ifEmpty { parsed.relayUrl.ifEmpty { savedRelayUrl } },
                     roomId = keys.roomId,
@@ -273,7 +273,7 @@ object ParentRemoteTunnel {
         context: Context? = null,
         internetProbe: (() -> Boolean)? = null
     ): ProbeResult {
-        if (bridge.env.localOnly) return ProbeResult(ok = false, online = false, error = "仅本地隐私版不支持远程连接")
+        if (bridge.env.localOnly) return ProbeResult(ok = false, online = false, error = "Bản riêng tư Local-Only không hỗ trợ kết nối từ xa")
         if (ParentRelayEndpoint.current() == null) {
             ParentRelayEndpoint.loadCached(bridge)
             if (ParentRelayEndpoint.current() == null) ParentRelayEndpoint.refresh(bridge, force = false)
@@ -282,7 +282,7 @@ object ParentRemoteTunnel {
             rawPairCode,
             defaultRelayUrl = ParentRelayEndpoint.currentDefaultRelayUrl(),
             allowEmptyRelayUrl = true
-        ) ?: return ProbeResult(ok = false, online = false, error = "配对码格式无效")
+        ) ?: return ProbeResult(ok = false, online = false, error = "Định dạng mã ghép nối không hợp lệ")
         val fallbackRelayUrl = parsed.relayUrl.ifEmpty { existing?.relayUrl.orEmpty() }
         var resolved = ParentRelayEndpoint.resolveForPair(rawPairCode, fallbackRelayUrl)
         if (resolved.usingOfficial && resolved.maintenanceMessage == null && resolved.relayUrl.isEmpty()) {
@@ -372,7 +372,7 @@ object ParentRemoteTunnel {
                         relayReached.set(true)
                         val linkKey = ecdh.deriveLinkKey(keys.roomId, env.optString("pub"))
                         if (linkKey == null) {
-                            finish(ProbeResult(ok = false, online = false, error = "密钥协商失败"))
+                            finish(ProbeResult(ok = false, online = false, error = "Thỏa thuận khóa thất bại"))
                             return
                         }
                         linkKeyRef.set(linkKey)
@@ -383,7 +383,7 @@ object ParentRemoteTunnel {
                                     online = false,
                                     device = existing ?: RemoteDevice(
                                         id = fallbackId(),
-                                        name = "远程设备",
+                                        name = "Thiết bị từ xa",
                                         pairCode = parsed.normalizedCode,
                                         relayUrl = targetRelayUrl,
                                         roomId = keys.roomId,
@@ -407,7 +407,7 @@ object ParentRemoteTunnel {
                         val obj = try { JSONObject(String(plain, Charsets.UTF_8)) } catch (_: Exception) { return }
                         if (obj.optString("k") == "pong" && obj.optString("id") == reqId) {
                             val devId = obj.optString("deviceId").trim().ifEmpty { fallbackId() }
-                            val devName = obj.optString("name").trim().ifEmpty { existing?.name?.takeIf { it.isNotBlank() } ?: "远程设备" }
+                            val devName = obj.optString("name").trim().ifEmpty { existing?.name?.takeIf { it.isNotBlank() } ?: "Thiết bị từ xa" }
                             val devVer = LanDeviceUpgrader.cleanVersion(obj.optString("version")).ifBlank { existing?.version.orEmpty() }
                             val devQ = obj.optInt("questions", existing?.questions ?: 0).coerceAtLeast(0)
                             val devIsTv = if (obj.has("isTv")) obj.optBoolean("isTv", existing?.isTv ?: true) else (existing?.isTv ?: true)
@@ -439,11 +439,11 @@ object ParentRemoteTunnel {
             }
 
             override fun onFailure(message: String) = finish(ProbeResult(ok = false, online = false, error = message.take(120)))
-            override fun onClosed(code: Int, reason: String) = finish(ProbeResult(ok = false, online = false, error = reason.ifBlank { "连接已断开" }))
+            override fun onClosed(code: Int, reason: String) = finish(ProbeResult(ok = false, online = false, error = reason.ifBlank { "Kết nối đã bị ngắt" }))
         })
         wsRef.set(ws)
         wsReady.countDown()
-        if (ws == null) return decorateFailure(ProbeResult(ok = false, online = false, error = "无法连接中继服务器"))
+        if (ws == null) return decorateFailure(ProbeResult(ok = false, online = false, error = "Không thể kết nối máy chủ chuyển tiếp"))
         try {
             latch.await(timeoutMs.coerceIn(1_500L, 12_000L), TimeUnit.MILLISECONDS)
         } catch (_: InterruptedException) {
@@ -455,7 +455,7 @@ object ParentRemoteTunnel {
         if (relayConfirmedOnline.get()) {
             val merged = (existing ?: RemoteDevice(
                 id = fallbackId(),
-                name = "远程设备",
+                name = "Thiết bị từ xa",
                 pairCode = parsed.normalizedCode,
                 relayUrl = targetRelayUrl,
                 roomId = keys.roomId,
@@ -466,7 +466,7 @@ object ParentRemoteTunnel {
             )).copy(relayUrl = targetRelayUrl, lastSeenAt = System.currentTimeMillis())
             return ProbeResult(ok = true, online = true, device = merged)
         }
-        return decorateFailure(ProbeResult(ok = false, online = false, error = "连接超时"))
+        return decorateFailure(ProbeResult(ok = false, online = false, error = "Kết nối quá thời gian"))
     }
 
     /** 单次远程加密 API 调用：用于首页快捷操作，无需启动 WebView，单次请求约 300 字节。 */
@@ -481,7 +481,7 @@ object ParentRemoteTunnel {
         context: Context? = null,
         internetProbe: (() -> Boolean)? = null
     ): ApiCallResult {
-        if (bridge.env.localOnly) return ApiCallResult(false, 403, error = "仅本地隐私版不支持远程连接")
+        if (bridge.env.localOnly) return ApiCallResult(false, 403, error = "Bản riêng tư Local-Only không hỗ trợ kết nối từ xa")
         if (ParentRelayEndpoint.current() == null) {
             ParentRelayEndpoint.loadCached(bridge)
             if (ParentRelayEndpoint.current() == null) ParentRelayEndpoint.refresh(bridge, force = false)
@@ -490,7 +490,7 @@ object ParentRemoteTunnel {
             rawPairCode,
             defaultRelayUrl = ParentRelayEndpoint.currentDefaultRelayUrl(),
             allowEmptyRelayUrl = true
-        ) ?: return ApiCallResult(false, 400, error = "配对码格式无效")
+        ) ?: return ApiCallResult(false, 400, error = "Định dạng mã ghép nối không hợp lệ")
         val fallbackRelayUrl = parsed.relayUrl.ifEmpty { existing?.relayUrl.orEmpty() }
         var resolved = ParentRelayEndpoint.resolveForPair(rawPairCode, fallbackRelayUrl)
         if (resolved.usingOfficial && resolved.maintenanceMessage == null && resolved.relayUrl.isEmpty()) {
@@ -584,12 +584,12 @@ object ParentRemoteTunnel {
                         relayReached.set(true)
                         val linkKey = ecdh.deriveLinkKey(keys.roomId, env.optString("pub"))
                         if (linkKey == null) {
-                            finish(ApiCallResult(false, 0, error = "密钥协商失败"))
+                            finish(ApiCallResult(false, 0, error = "Thỏa thuận khóa thất bại"))
                             return
                         }
                         linkKeyRef.set(linkKey)
                         if (!env.optBoolean("online", false)) {
-                            finish(ApiCallResult(false, 503, error = "设备暂不在线"))
+                            finish(ApiCallResult(false, 503, error = "Thiết bị tạm thời ngoại tuyến"))
                             return
                         }
                         val (wireBytes, gz) = ParentRemoteCrypto.gzipIfSmaller(bodyBytes, contentType)
@@ -605,7 +605,7 @@ object ParentRemoteTunnel {
                             .put("b", ParentRemoteCrypto.encodeBase64(wireBytes))
                         val cipher = ParentRemoteCrypto.encrypt(linkKey, keys.roomId, "c2s", inner.toString().toByteArray(Charsets.UTF_8))
                         if (wsRef.get()?.sendText(JSONObject().put("t", "msg").put("d", cipher).toString()) != true) {
-                            finish(ApiCallResult(false, 0, error = "指令发送失败"))
+                            finish(ApiCallResult(false, 0, error = "Gửi lệnh thất bại"))
                         }
                     }
                     "msg" -> {
@@ -642,18 +642,18 @@ object ParentRemoteTunnel {
             }
 
             override fun onFailure(message: String) = finish(ApiCallResult(false, 0, error = message.take(120)))
-            override fun onClosed(code: Int, reason: String) = finish(ApiCallResult(false, 0, error = reason.ifBlank { "连接已断开" }))
+            override fun onClosed(code: Int, reason: String) = finish(ApiCallResult(false, 0, error = reason.ifBlank { "Kết nối đã bị ngắt" }))
         })
         wsRef.set(ws)
         wsReady.countDown()
-        if (ws == null) return decorateFailure(ApiCallResult(false, 0, error = "无法连接中继服务器"))
+        if (ws == null) return decorateFailure(ApiCallResult(false, 0, error = "Không thể kết nối máy chủ chuyển tiếp"))
         try {
             latch.await(timeoutMs.coerceIn(2_000L, 15_000L), TimeUnit.MILLISECONDS)
         } catch (_: InterruptedException) {
         } finally {
             try { ws.close(1000, "single_api_done") } catch (_: Exception) { }
         }
-        return decorateFailure(resultRef.get() ?: ApiCallResult(false, 0, error = "请求超时"))
+        return decorateFailure(resultRef.get() ?: ApiCallResult(false, 0, error = "Yêu cầu quá thời gian"))
     }
 
     /** 本机 127.0.0.1 反向 HTTP 代理，把 WebView 请求端到端加密后经中继转发至目标电视/平板。 */
@@ -785,14 +785,14 @@ object ParentRemoteTunnel {
             synchronized(wsLock) { ws = created }
             wsReady.countDown()
             if (created == null) {
-                handleWsDrop("reconnecting", "无法连接中继服务器")
+                handleWsDrop("reconnecting", "Không thể kết nối máy chủ chuyển tiếp")
                 return
             }
             pingTask?.cancel(false)
             pingTask = scheduler.scheduleAtFixedRate({
                 if (!closed.get()) {
                     val ok = synchronized(wsLock) { ws?.sendText("""{"t":"ping"}""") == true }
-                    if (!ok) handleWsDrop("reconnecting", "心跳发送失败")
+                    if (!ok) handleWsDrop("reconnecting", "Gửi tín hiệu giữ kết nối thất bại")
                 }
             }, 25, 25, TimeUnit.SECONDS)
         }
@@ -983,7 +983,7 @@ object ParentRemoteTunnel {
                         if (isMaint) """{"error":"relay_maintenance","message":"$MAINTENANCE_MESSAGE"}"""
                         else """{"error":"remote_offline","message":"设备暂不在线，请稍后重试"}"""
                     } else {
-                        if (isMaint) MAINTENANCE_MESSAGE else "设备暂不在线"
+                        if (isMaint) MAINTENANCE_MESSAGE else "Thiết bị tạm thời ngoại tuyến"
                     }
                     writeHttp(sock, 503, if (target.startsWith("/api/")) "application/json; charset=utf-8" else "text/plain; charset=utf-8", body.toByteArray())
                     return

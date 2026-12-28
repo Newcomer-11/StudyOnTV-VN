@@ -129,7 +129,7 @@ class ParentConsoleDelegate(
         val candidate = "$rawScheme://${if (rawPort == if (rawScheme == "https") 443 else 80) rawIp else "$rawIp:$rawPort"}"
         val parsed = ParentHomeRuntimeView.parseManualHost(candidate, kernel.env.localOnly)
         if (parsed == null) {
-            Toast.makeText(activity, "无效的设备地址", Toast.LENGTH_SHORT).show()
+            Toast.makeText(activity, "Địa chỉ thiết bị không hợp lệ", Toast.LENGTH_SHORT).show()
             activity.finish()
             return
         }
@@ -172,7 +172,7 @@ class ParentConsoleDelegate(
         }
         topBar = bar
         bar.addView(TextView(activity).apply {
-            this.text = "‹ 返回"
+            this.text = "‹ Quay lại"
             setTextColor(accent)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
             setPadding(dp(4), dp(4), dp(10), dp(4))
@@ -186,14 +186,14 @@ class ParentConsoleDelegate(
             maxLines = 1
         }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         bar.addView(TextView(activity).apply {
-            this.text = "复制地址"
+            this.text = "Sao chép địa chỉ"
             setTextColor(muted)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
             setPadding(dp(8), dp(4), dp(8), dp(4))
-            setOnClickListener { kernel.bridge.copyToClipboard(activity, "StudyOnTV Admin", adminUrl, "已复制 $adminUrl") }
+            setOnClickListener { kernel.bridge.copyToClipboard(activity, "StudyOnTV Admin", adminUrl, "Đã sao chép $adminUrl") }
         })
         bar.addView(TextView(activity).apply {
-            this.text = "刷新"
+            this.text = "Làm mới"
             setTextColor(accent)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
             setPadding(dp(8), dp(4), dp(4), dp(4))
@@ -222,7 +222,7 @@ class ParentConsoleDelegate(
         }
         offlineBox = offline
         offline.addView(TextView(activity).apply {
-            this.text = "暂时连不上设备"
+            this.text = "Tạm thời không kết nối được thiết bị"
             setTextColor(text)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
             paint.isFakeBoldText = true
@@ -236,7 +236,7 @@ class ParentConsoleDelegate(
         offlineReason = reasonView
         offline.addView(reasonView)
         offline.addView(Button(activity).apply {
-            this.text = "重新连接"
+            this.text = "Kết nối lại"
             setOnClickListener { hideOffline(); webView?.loadUrl(adminUrl) }
         })
         container.addView(offline, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
@@ -255,7 +255,7 @@ class ParentConsoleDelegate(
             fun copyText(text: String?): Boolean {
                 val value = text.orEmpty()
                 if (value.isEmpty()) return false
-                activity.runOnUiThread { kernel.bridge.copyToClipboard(activity, "StudyOnTV", value, "已复制") }
+                activity.runOnUiThread { kernel.bridge.copyToClipboard(activity, "StudyOnTV", value, "Đã sao chép") }
                 return true
             }
         }, "SOTVNative")
@@ -341,21 +341,21 @@ class ParentConsoleDelegate(
                     } catch (_: Exception) { }
                 }
                 pendingFileCallback = null
-                Toast.makeText(activity, "打不开文件选择器，请复制网址到浏览器导入", Toast.LENGTH_LONG).show()
+                Toast.makeText(activity, "Không mở được trình chọn tệp, hãy sao chép URL vào trình duyệt để nhập", Toast.LENGTH_LONG).show()
                 return false
             }
 
             override fun onJsAlert(view: WebView, url: String, message: String, result: JsResult): Boolean {
                 AlertDialog.Builder(activity).setMessage(message)
-                    .setPositiveButton("知道了") { _, _ -> result.confirm() }
+                    .setPositiveButton("Đã hiểu") { _, _ -> result.confirm() }
                     .setOnCancelListener { result.cancel() }.show()
                 return true
             }
 
             override fun onJsConfirm(view: WebView, url: String, message: String, result: JsResult): Boolean {
                 AlertDialog.Builder(activity).setMessage(message)
-                    .setPositiveButton("确定") { _, _ -> result.confirm() }
-                    .setNegativeButton("取消") { _, _ -> result.cancel() }
+                    .setPositiveButton("Xác nhận") { _, _ -> result.confirm() }
+                    .setNegativeButton("Hủy") { _, _ -> result.cancel() }
                     .setOnCancelListener { result.cancel() }.show()
                 return true
             }
@@ -363,15 +363,15 @@ class ParentConsoleDelegate(
             override fun onJsPrompt(view: WebView, url: String, message: String, defaultValue: String?, result: JsPromptResult): Boolean {
                 val input = EditText(activity).apply { setText(defaultValue.orEmpty()) }
                 AlertDialog.Builder(activity).setMessage(message).setView(input)
-                    .setPositiveButton("确定") { _, _ -> result.confirm(input.text?.toString().orEmpty()) }
-                    .setNegativeButton("取消") { _, _ -> result.cancel() }
+                    .setPositiveButton("Xác nhận") { _, _ -> result.confirm(input.text?.toString().orEmpty()) }
+                    .setNegativeButton("Hủy") { _, _ -> result.cancel() }
                     .setOnCancelListener { result.cancel() }.show()
                 return true
             }
         }
         wv.setDownloadListener(DownloadListener { url, userAgent, contentDisposition, mimeType, _ ->
             if (!url.startsWith("$baseUrl/")) {
-                Toast.makeText(activity, "请更新后台后重新导出", Toast.LENGTH_SHORT).show()
+                Toast.makeText(activity, "Vui lòng cập nhật bảng quản trị rồi xuất lại", Toast.LENGTH_SHORT).show()
                 return@DownloadListener
             }
             val fileName = URLUtil.guessFileName(url, contentDisposition, mimeType)
@@ -385,7 +385,7 @@ class ParentConsoleDelegate(
 
     private fun showOffline(reason: String) {
         activity.runOnUiThread {
-            offlineReason?.text = reason.ifBlank { "请确认手机与设备在同一个 Wi-Fi 下" }
+            offlineReason?.text = reason.ifBlank { "Vui lòng đảm bảo điện thoại và thiết bị dùng chung Wi-Fi" }
             offlineBox?.visibility = View.VISIBLE
         }
     }
@@ -529,7 +529,7 @@ class ParentConsoleDelegate(
                 }
                 out
             }
-            Toast.makeText(activity, "已移除设备", Toast.LENGTH_SHORT).show()
+            Toast.makeText(activity, "Đã gỡ thiết bị", Toast.LENGTH_SHORT).show()
             activity.finish()
         }
     }

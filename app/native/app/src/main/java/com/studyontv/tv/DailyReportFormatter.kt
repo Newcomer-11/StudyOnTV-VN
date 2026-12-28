@@ -37,7 +37,7 @@ internal object DailyReportFormatter {
         val children: List<ChildSnapshot>
     ) {
         val hasActivity: Boolean get() = children.any { it.answered > 0 || it.watchMinutes >= 0.5 || it.pendingReviews > 0 }
-        val title: String get() = "【学习日报】$date · $device"
+        val title: String get() = "[Báo cáo học tập] $date · $device"
     }
 
     private fun ReportData.toHostInput(): DailyReportInput = DailyReportInput(
@@ -64,18 +64,18 @@ internal object DailyReportFormatter {
     /** 校验 Webhook 地址：公网必须 HTTPS，HTTP 仅限局域网/本机；EU 隐私版严格禁止公网地址。 */
     fun validateUrl(raw: String, localOnly: Boolean = LocalOnlyGuard.enabled): URL {
         val trimmed = raw.trim()
-        require(trimmed.isNotEmpty() && trimmed.length <= 2048) { "请填写有效的 Webhook 地址" }
+        require(trimmed.isNotEmpty() && trimmed.length <= 2048) { "Vui lòng nhập địa chỉ Webhook hợp lệ" }
         val url = try { URL(trimmed) } catch (_: Exception) {
-            throw IllegalArgumentException("Webhook 地址格式不正确，请以 https:// 开头")
+            throw IllegalArgumentException("Địa chỉ Webhook không đúng định dạng, hãy bắt đầu bằng https://")
         }
         require(url.protocol in listOf("http", "https") && url.userInfo == null && url.ref == null && url.host.isNotEmpty()) {
-            "请填写不含用户名密码的 HTTP/HTTPS 地址"
+            "Vui lòng nhập địa chỉ HTTP/HTTPS không chứa tên đăng nhập/mật khẩu"
         }
         if (localOnly && !LocalOnlyGuard.isLocalUrl(trimmed)) {
-            throw IllegalArgumentException("仅本地隐私版（EU Local-Only）仅允许推送到本机或局域网内的 Webhook 服务")
+            throw IllegalArgumentException("Bản riêng tư Local-Only chỉ cho phép gửi tới Webhook cục bộ hoặc trong mạng LAN")
         }
         require(url.protocol == "https" || LocalOnlyGuard.isLocalHost(url.host)) {
-            "公网 Webhook 地址必须使用 HTTPS；HTTP 只允许局域网或本机地址"
+            "Webhook công khai phải dùng HTTPS; HTTP chỉ cho phép mạng LAN hoặc cục bộ"
         }
         return url
     }
@@ -89,7 +89,7 @@ internal object DailyReportFormatter {
             val port = if (u.port > 0) ":${u.port}" else ""
             "${u.protocol}://${u.host}$port/••••"
         } catch (_: Exception) {
-            "已配置"
+            "Đã cấu hình"
         }
     }
 

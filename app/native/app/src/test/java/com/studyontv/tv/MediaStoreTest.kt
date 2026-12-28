@@ -265,10 +265,10 @@ class MediaStoreTest {
     @Test
     fun questionDedupKeyDistinguishesPureListeningItemsWithSameDefaultStem() {
         val k1 = questionDedupKey("", "apple")
-        val k2 = questionDedupKey("听录音作答", "banana")
-        val k1Dup = questionDedupKey("听录音作答", "Apple!")
-        assertEquals("听录音作答|apple", k1)
-        assertEquals("听录音作答|banana", k2)
+        val k2 = questionDedupKey("Nghe âm thanh và trả lời", "banana")
+        val k1Dup = questionDedupKey("Nghe âm thanh và trả lời", "Apple!")
+        assertEquals("ngheâmthanhvàtrảlời|apple", k1)
+        assertEquals("ngheâmthanhvàtrảlời|banana", k2)
         assertEquals(k1, k1Dup)
         // 普通题目不带 listen 时仍按题干归一化去重
         assertEquals("1+1=", questionDedupKey(" 1 + 1 = ? ", ""))

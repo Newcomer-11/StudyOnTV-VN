@@ -65,18 +65,18 @@ internal object ParentRemoteConsoleDialog {
                 val (color, label) = when (st) {
                     "online" -> {
                         maintenanceToastShown = false
-                        p.green to "远程已连"
+                        p.green to "Đã kết nối từ xa"
                     }
-                    "offline" -> p.amber to "设备离线"
+                    "offline" -> p.amber to "Thiết bị ngoại tuyến"
                     "maintenance" -> {
                         if (!maintenanceToastShown) {
                             maintenanceToastShown = true
                             Toast.makeText(activity, ParentRemoteTunnel.MAINTENANCE_MESSAGE, Toast.LENGTH_LONG).show()
                         }
-                        p.amber to "维护中"
+                        p.amber to "Đang bảo trì"
                     }
-                    "error" -> p.amber to "连接异常"
-                    else -> p.accent to "连接中…"
+                    "error" -> p.amber to "Lỗi kết nối"
+                    else -> p.accent to "Đang kết nối…"
                 }
                 statusDot.background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(color) }
                 statusLabel.text = label
@@ -120,7 +120,7 @@ internal object ParentRemoteConsoleDialog {
             layoutParams = LinearLayout.LayoutParams(dp(7), dp(7)).apply { marginEnd = dp(6) }
         }
         statusLabel = TextView(activity).apply {
-            text = "连接中…"
+            text = "Đang kết nối…"
             textSize = 12f
             setTextColor(p.accent)
             layoutParams = LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { marginEnd = dp(10) }
@@ -128,7 +128,7 @@ internal object ParentRemoteConsoleDialog {
         topBar.addView(statusDot)
         topBar.addView(statusLabel)
         topBar.addView(TextView(activity).apply {
-            text = "刷新"
+            text = "Làm mới"
             textSize = 13f
             setTextColor(p.accentText)
             setPadding(dp(8), dp(4), dp(4), dp(4))
@@ -207,7 +207,7 @@ internal object ParentRemoteConsoleDialog {
                 it.start()
             }
         } catch (e: Exception) {
-            Toast.makeText(activity, "无法启动远程连接：${e.message}", Toast.LENGTH_LONG).show()
+            Toast.makeText(activity, "Không thể bắt đầu kết nối từ xa: ${e.message}", Toast.LENGTH_LONG).show()
             return
         }
         ParentAdminUiStore.syncAsync(activity, bridge, force = false)
@@ -252,7 +252,7 @@ internal object ParentRemoteConsoleDialog {
 
             @JavascriptInterface
             fun openAdbFix() {
-                activity.runOnUiThread { Toast.makeText(activity, "远程模式下暂不支持无线 ADB", Toast.LENGTH_SHORT).show() }
+                activity.runOnUiThread { Toast.makeText(activity, "Chế độ từ xa chưa hỗ trợ ADB không dây", Toast.LENGTH_SHORT).show() }
             }
 
             @JavascriptInterface
@@ -268,7 +268,7 @@ internal object ParentRemoteConsoleDialog {
             fun removeDevice() {
                 activity.runOnUiThread {
                     ParentRemoteTunnel.removeByRoomOrId(bridge, device.roomId)
-                    Toast.makeText(activity, "已移除远程设备", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(activity, "Đã gỡ thiết bị từ xa", Toast.LENGTH_SHORT).show()
                     onRemoved()
                     dialog.dismiss()
                 }
@@ -281,7 +281,7 @@ internal object ParentRemoteConsoleDialog {
                 val value = text.orEmpty()
                 if (value.isEmpty()) return false
                 activity.runOnUiThread {
-                    bridge.copyToClipboard(activity, "StudyOnTV", value, "已复制")
+                    bridge.copyToClipboard(activity, "StudyOnTV", value, "Đã sao chép")
                 }
                 return true
             }
@@ -335,7 +335,7 @@ internal object ParentRemoteConsoleDialog {
             override fun onJsAlert(view: WebView, url: String, message: String, result: JsResult): Boolean {
                 AlertDialog.Builder(activity)
                     .setMessage(message)
-                    .setPositiveButton("知道了") { _, _ -> result.confirm() }
+                    .setPositiveButton("Đã hiểu") { _, _ -> result.confirm() }
                     .setOnCancelListener { result.cancel() }
                     .show()
                 return true
@@ -344,8 +344,8 @@ internal object ParentRemoteConsoleDialog {
             override fun onJsConfirm(view: WebView, url: String, message: String, result: JsResult): Boolean {
                 AlertDialog.Builder(activity)
                     .setMessage(message)
-                    .setPositiveButton("确定") { _, _ -> result.confirm() }
-                    .setNegativeButton("取消") { _, _ -> result.cancel() }
+                    .setPositiveButton("Xác nhận") { _, _ -> result.confirm() }
+                    .setNegativeButton("Hủy") { _, _ -> result.cancel() }
                     .setOnCancelListener { result.cancel() }
                     .show()
                 return true

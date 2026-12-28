@@ -23,7 +23,7 @@ class LanServerTest {
                 LanServer.decodePathSegment(bad)
                 fail("Expected IllegalArgumentException for '$bad'")
             } catch (e: IllegalArgumentException) {
-                assertTrue(e.message!!.contains("编码无效"))
+                assertTrue(e.message!!.contains("không hợp lệ"))
             }
         }
     }
@@ -38,7 +38,7 @@ class LanServerTest {
             LanServer.readExactBody(ByteArrayInputStream(truncated), payload.size)
             fail("Expected EOFException on truncated stream")
         } catch (e: EOFException) {
-            assertTrue(e.message!!.contains("未接收完整"))
+            assertTrue(e.message!!.contains("Chưa nhận đủ"))
         }
     }
 }

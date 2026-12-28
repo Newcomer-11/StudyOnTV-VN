@@ -68,7 +68,7 @@ class VideoLessons(private val store: LocalStore, private val random: Random = R
                         .apply { if (context !is android.app.Activity) addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK) }
                 )
             } catch (e: Exception) {
-                android.widget.Toast.makeText(context, e.message ?: "无法打开视频", android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(context, e.message ?: "Không mở được video", android.widget.Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -89,7 +89,7 @@ class VideoLessons(private val store: LocalStore, private val random: Random = R
     fun start(config: JSONObject): JSONObject {
         val requiredMs = config.optLong("videoMinutes", 1).coerceIn(1, 30) * 60000L
         val urls = extractUrls(config)
-        require(urls.isNotEmpty()) { "请先由家长添加公益视频地址" }
+        require(urls.isNotEmpty()) { "Vui lòng nhờ phụ huynh thêm đường dẫn video học tập trước" }
         val playOrder = config.optString("videoPlayOrder", ORDER_SEQUENCE).takeIf { it in VALID_ORDERS } ?: ORDER_SEQUENCE
         val existing = store.get("video_lesson")
         if (existing.isNotBlank()) {
@@ -147,8 +147,8 @@ class VideoLessons(private val store: LocalStore, private val random: Random = R
 
     fun complete(id: String) {
         val result = progress(id, false)
-        require(!result.optBoolean("expired")) { "视频任务已更新，请重新开始" }
-        require(result.optLong("remainingSeconds") == 0L) { "请先完成视频学习时长" }
+        require(!result.optBoolean("expired")) { "Nhiệm vụ video đã cập nhật, vui lòng bắt đầu lại" }
+        require(result.optLong("remainingSeconds") == 0L) { "Vui lòng xem đủ thời lượng video học tập trước" }
         store.set("video_lesson", "")
         store.set("video_sequence", ((store.get("video_sequence", "0").toIntOrNull() ?: 0) + 1).toString())
     }

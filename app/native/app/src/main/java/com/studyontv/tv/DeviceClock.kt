@@ -39,6 +39,7 @@ object DeviceClock {
     /** 面板可选项；空字符串表示跟随设备 */
     val ZONES = listOf(
         "", "UTC",
+        "Asia/Ho_Chi_Minh", "Asia/Bangkok",
         "Asia/Shanghai", "Asia/Hong_Kong", "Asia/Taipei", "Asia/Tokyo", "Asia/Seoul", "Asia/Singapore", "Asia/Dubai",
         "Europe/London", "Europe/Paris", "Europe/Berlin", "Europe/Moscow",
         "America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles", "America/Sao_Paulo",
@@ -62,15 +63,16 @@ object DeviceClock {
     /** 孩子端「下次可用」用配置的时区显示，免得设备时区不对时和家长的设置对不上 */
     fun format(millis: Long, store: LocalStore): String {
         val zone = zone(store)
-        val time = java.text.SimpleDateFormat("HH:mm", java.util.Locale.CHINA).apply { timeZone = zone }
+        val locale = java.util.Locale("vi", "VN")
+        val time = java.text.SimpleDateFormat("HH:mm", locale).apply { timeZone = zone }
             .format(java.util.Date(millis))
         // 今明两天说「今天 / 明天」，孩子不用换算日期（Issue #147）
         val now = calendar(store)
         val target = Calendar.getInstance(zone).apply { timeInMillis = millis }
-        if (sameDay(now, target)) return "今天 $time"
+        if (sameDay(now, target)) return "Hôm nay $time"
         now.add(Calendar.DATE, 1)
-        if (sameDay(now, target)) return "明天 $time"
-        return java.text.SimpleDateFormat("M 月 d 日 HH:mm", java.util.Locale.CHINA).apply { timeZone = zone }
+        if (sameDay(now, target)) return "Ngày mai $time"
+        return java.text.SimpleDateFormat("dd/MM HH:mm", locale).apply { timeZone = zone }
             .format(java.util.Date(millis))
     }
 

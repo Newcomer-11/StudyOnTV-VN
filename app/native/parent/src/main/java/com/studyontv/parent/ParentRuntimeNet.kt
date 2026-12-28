@@ -76,7 +76,7 @@ internal object ParentRuntimeNet {
         val method = req.optString("method", "GET").trim().uppercase(Locale.US)
         if (!url.startsWith("https://") && !url.startsWith("http://")) return errJson(0, "unsupported url scheme")
         if (method !in ALLOWED_METHODS) return errJson(0, "unsupported method")
-        if (localOnly && !isLocalUrl(url)) return errJson(403, "仅本地隐私版禁止访问公网地址")
+        if (localOnly && !isLocalUrl(url)) return errJson(403, "Bản Local-Only cấm truy cập địa chỉ internet công cộng")
         val timeoutMs = req.optInt("timeoutMs", 12_000).coerceIn(1_000, 60_000)
         val binary = req.optBoolean("binaryResponse", false)
         var conn: HttpURLConnection? = null
@@ -162,7 +162,7 @@ internal object ParentRuntimeNet {
             listener.onFailure("unsupported websocket scheme"); return null
         }
         if (localOnly && !isLocalUrl(clean)) {
-            listener.onFailure("仅本地隐私版禁止建立公网长连接"); return null
+            listener.onFailure("Bản Local-Only cấm tạo kết nối dài hạn ra internet công cộng"); return null
         }
         val headers = try { JSONObject(headersJson.ifBlank { "{}" }) } catch (_: Exception) { JSONObject() }
         return SimpleWebSocket(uri, scheme == "wss", headers, listener).also { it.connectAsync() }

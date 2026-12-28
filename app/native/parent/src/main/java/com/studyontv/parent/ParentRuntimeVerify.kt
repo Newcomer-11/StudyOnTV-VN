@@ -132,7 +132,7 @@ internal object ParentRuntimeVerify {
                 ?.use { it.readBytes().toString(Charsets.UTF_8) }.orEmpty()
             require(code in 200..299) { "HTTP $code" }
             val root = JSONObject(text)
-            require(root.optInt("code", -1) == 0) { root.optString("message").ifEmpty { "蒲公英内核查询失败" } }
+            require(root.optInt("code", -1) == 0) { root.optString("message").ifEmpty { "Kiểm tra lõi Pgyer thất bại" } }
             val data = root.optJSONObject("data") ?: return null
             if (!data.optBoolean("haveNewVersion", false)) return null
             val version = data.optString("version").trim().removePrefix("v").removePrefix("V")
@@ -146,7 +146,7 @@ internal object ParentRuntimeVerify {
                 dl = dl.replaceFirst("https://$PGYER_PRIMARY_HOST/", "https://$PGYER_FALLBACK_HOST/")
             }
             val (minApi, maxApi) = parseHostApiRange(notes) ?: (1 to 1)
-            val label = if (host == PGYER_PRIMARY_HOST) "蒲公英内核" else "蒲公英内核备用"
+            val label = if (host == PGYER_PRIMARY_HOST) "Lõi Pgyer" else "Lõi Pgyer dự phòng"
             RuntimeRelease(
                 version = version,
                 code = buildCode,
@@ -187,7 +187,7 @@ internal object ParentRuntimeVerify {
             validPgyer.downloadUrls.forEach { (label, u) ->
                 addUrl(label, u)
                 alternatePgyerUrl(u)?.let { alt ->
-                    addUrl(if (alt.contains(PGYER_FALLBACK_HOST)) "蒲公英备用" else "蒲公英", alt)
+                    addUrl(if (alt.contains(PGYER_FALLBACK_HOST)) "Pgyer dự phòng" else "Pgyer", alt)
                 }
             }
         }
@@ -327,7 +327,7 @@ internal object ParentRuntimeVerify {
             val text = (if (code in 200..299) conn.inputStream else conn.errorStream)
                 ?.use { it.readBytes().toString(Charsets.UTF_8) }.orEmpty()
             require(code in 200..299) { "HTTP $code" }
-            require(text.length < 1_000_000) { "响应过大" }
+            require(text.length < 1_000_000) { "Phản hồi quá lớn" }
             return text
         } finally {
             conn.disconnect()
@@ -336,7 +336,7 @@ internal object ParentRuntimeVerify {
 
     fun downloadApk(url: String, dest: File) {
         var current = URL(url)
-        require(current.protocol == "https") { "仅允许 HTTPS 下载" }
+        require(current.protocol == "https") { "Chỉ cho phép tải qua HTTPS" }
         var redirects = 0
         while (true) {
             val conn = (current.openConnection() as HttpURLConnection).apply {
@@ -351,7 +351,7 @@ internal object ParentRuntimeVerify {
                 if (code in listOf(301, 302, 303, 307, 308) && redirects++ < 6) {
                     val loc = requireNotNull(conn.getHeaderField("Location")?.trim()?.takeIf { it.isNotEmpty() }) { "重定向缺少目标地址" }
                     val next = URL(current, loc)
-                    require(next.protocol == "https") { "仅允许 HTTPS 下载" }
+                    require(next.protocol == "https") { "Chỉ cho phép tải qua HTTPS" }
                     current = next
                     continue
                 }

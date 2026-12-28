@@ -61,7 +61,7 @@ export default function WrongQuestionCard({
     labels[item.type] || item.type || t('bank.t311'),
     item.subject,
     item.level,
-    item.bank && item.bank !== '默认题库' ? item.bank : '',
+    item.bank && item.bank !== 'Bộ đề mặc định' ? item.bank : '',
   ]
     .filter(Boolean)
     .join(' · ');

@@ -67,7 +67,7 @@ class DailyReportWebhookTest {
         try {
             DailyReportWebhook.validateUrl("https://open.feishu.cn/open-apis/bot/v2/hook/token", localOnly = true)
         } catch (e: IllegalArgumentException) {
-            blockedEu = e.message.orEmpty().contains("仅本地隐私版")
+            blockedEu = e.message.orEmpty().contains("Local-Only")
         }
         assertTrue(blockedEu)
 
@@ -126,23 +126,23 @@ class DailyReportWebhookTest {
 
         val feishu = DailyReportWebhook.buildPayload("feishu", report)
         assertEquals("text", feishu.getString("msg_type"))
-        assertTrue(feishu.getJSONObject("content").getString("text").contains("正确率 87%"))
+        assertTrue(feishu.getJSONObject("content").getString("text").contains("đúng 87%"))
         assertNull(DailyReportWebhook.verifyProviderResponse("feishu", 200, """{"code":0,"msg":"success"}"""))
         assertNotNull(DailyReportWebhook.verifyProviderResponse("feishu", 200, """{"code":19024,"msg":"Key Words Not Found"}"""))
 
         val dingtalk = DailyReportWebhook.buildPayload("dingtalk", report)
         assertEquals("markdown", dingtalk.getString("msgtype"))
-        assertTrue(dingtalk.getJSONObject("markdown").getString("title").contains("学习日报"))
+        assertTrue(dingtalk.getJSONObject("markdown").getString("title").contains("Báo cáo học tập"))
         assertNotNull(DailyReportWebhook.verifyProviderResponse("dingtalk", 200, """{"errcode":310000,"errmsg":"sign not match"}"""))
 
         val bark = DailyReportWebhook.buildPayload("bark", report)
-        assertEquals("题了个题", bark.getString("group"))
-        assertTrue(bark.getString("body").contains("待家长批改：1 题"))
+        assertEquals("StudyOnTV", bark.getString("group"))
+        assertTrue(bark.getString("body").contains("Chờ phụ huynh chấm: 1 câu"))
         assertNull(DailyReportWebhook.verifyProviderResponse("bark", 200, """{"code":200,"message":"success"}"""))
         assertNotNull(DailyReportWebhook.verifyProviderResponse("bark", 200, """{"code":400,"message":"failed to get device token"}"""))
 
         val serverchan = DailyReportWebhook.buildPayload("serverchan", report)
-        assertTrue(serverchan.getString("desp").contains("连胜：5 天"))
+        assertTrue(serverchan.getString("desp").contains("Chuỗi ngày học: 5 ngày"))
         assertNull(DailyReportWebhook.verifyProviderResponse("serverchan", 200, """{"code":0,"message":""}"""))
         assertNotNull(DailyReportWebhook.verifyProviderResponse("serverchan", 200, """{"code":40001,"message":"invalid sendkey"}"""))
 

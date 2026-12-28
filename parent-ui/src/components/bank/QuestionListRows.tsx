@@ -98,8 +98,8 @@ export default function QuestionListRows(props: Props) {
                   <TableCell className="px-3 text-muted-foreground">{q.subject || '—'}</TableCell>
                   <TableCell className="px-3 text-muted-foreground">{q.level || '—'}</TableCell>
                   <TableCell className="px-3 text-muted-foreground">
-                    <span className="block max-w-24 truncate" title={q.bank || '默认题库'}>
-                      {q.bank || '默认题库'}
+                    <span className="block max-w-24 truncate" title={q.bank || 'Bộ đề mặc định'}>
+                      {q.bank || 'Bộ đề mặc định'}
                     </span>
                   </TableCell>
                   <TableCell className="px-3">
@@ -179,7 +179,7 @@ export default function QuestionListRows(props: Props) {
                 <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
                   {q.subject || t('bank.t318')}
                   {q.level ? ' · ' + q.level : ''}
-                  {' · ' + (q.bank || '默认题库')}
+                  {' · ' + (q.bank || 'Bộ đề mặc định')}
                 </span>
                 {q.enabled === false && (
                   <Button

@@ -354,7 +354,7 @@
     // 有配图时电视上图在左、题目在右
     $('qAsk').className = 'ask' + (shown ? ' has-image' : '');
     if (item.audio && /^(\/api\/media\/|https?:\/\/)/.test(item.audio)) {
-      if (window.SOTVNative) { var play = document.createElement('button'); play.className = 'btn btn-ghost focusable'; play.setAttribute('data-action', 'play-audio'); play.textContent = '播放题目音频'; box.appendChild(play); }
+      if (window.SOTVNative) { var play = document.createElement('button'); play.className = 'btn btn-ghost focusable'; play.setAttribute('data-action', 'play-audio'); play.textContent = T('practice.playAudio'); box.appendChild(play); }
       else { var audio = document.createElement('audio'); audio.src = item.audio; audio.controls = true; audio.className = 'focusable'; audio.preload = 'none'; box.appendChild(audio); }
     }
     // 听力题：不摆音频文件，点按钮让设备朗读 listen（listenTimes 次为上限）
@@ -363,7 +363,7 @@
       var listenBtn = document.createElement('button');
       listenBtn.id = 'listenBtn';
       listenBtn.className = 'btn btn-ghost' + (left > 0 ? ' focusable' : ' answered');
-      listenBtn.textContent = left > 0 ? '▶ 播放听力（还可播 ' + left + ' 次）' : '听力已播放完';
+      listenBtn.textContent = left > 0 ? T('quiz.listenPlay', { left: left }) : T('quiz.listenDone');
       listenBtn.disabled = left <= 0;
       if (window.SOTVNative) listenBtn.setAttribute('data-action', 'play-listen');
       else listenBtn.onclick = function () { app.playListen(item); };
