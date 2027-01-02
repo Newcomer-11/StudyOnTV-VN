@@ -113,7 +113,7 @@
     if (app.handleEarlyAction && app.handleEarlyAction(action, el)) return;
     if (action === 'submit') app.submit();
     if (action === 'next') app.proceed();
-    if (action === 'back-hub') { app.renderHub(); return; }
+    if (action === 'back-hub') { if (app.stopClips) app.stopClips(); if (app.isHubAvailable()) app.renderHub(); else app.start(); return; }
     if (action === 'choose-child') { state.chosen = false; app.clearRound(); app.chooseChild(); return; }
     if (action === 'start-study') {
       app.start({ focus: el.getAttribute('data-focus') || 'quiz', memorizeFirst: el.getAttribute('data-memorize') === '1' });

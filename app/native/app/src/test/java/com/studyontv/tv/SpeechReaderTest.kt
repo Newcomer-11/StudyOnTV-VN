@@ -2,6 +2,7 @@ package com.studyontv.tv
 
 import android.media.AudioAttributes
 import android.media.AudioTrack
+import android.speech.tts.TextToSpeech
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -351,5 +352,26 @@ class SpeechReaderTest {
             SpeechReader.StartTimeoutAction.IGNORE,
             SpeechReader.evaluateStartTimeout(requestGen = 4, currentGen = 5, started = false, alreadyRetried = true, engineSpeaking = false)
         )
+    }
+
+    @Test
+    fun vietnameseSpeechNeverFallsBackToChineseVoice() {
+        assertEquals("vi-VN", SpeechReader.normalizeLanguageTag("zh-CN"))
+        assertEquals("vi-VN", SpeechReader.normalizeLanguageTag("zh-Hans-CN"))
+        assertEquals("vi-VN", SpeechReader.normalizeLanguageTag(""))
+        assertEquals("en-US", SpeechReader.normalizeLanguageTag("en-US"))
+
+        val plan = SpeechReader.resolveLanguage("vi-VN", fallback = "zh-CN") { tag ->
+            if (tag.startsWith("vi", ignoreCase = true)) TextToSpeech.LANG_NOT_SUPPORTED
+            else TextToSpeech.LANG_AVAILABLE
+        }
+        assertFalse(plan.accepted)
+        assertEquals("vi-VN", plan.language)
+
+        val chineseReq = SpeechReader.resolveLanguage("zh-CN", fallback = "vi-VN") { tag ->
+            if (tag == "vi-VN") TextToSpeech.LANG_AVAILABLE else TextToSpeech.LANG_NOT_SUPPORTED
+        }
+        assertTrue(chineseReq.accepted)
+        assertEquals("vi-VN", chineseReq.language)
     }
 }

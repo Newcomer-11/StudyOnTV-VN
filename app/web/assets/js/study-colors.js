@@ -107,7 +107,8 @@
     lines: OUTLINED,
     cards: OUTLINED.concat('.sum{background:$card}'),
     playful: OUTLINED.concat([
-      '.option,.hub-card,.dict-ans-item{background:$card;border-color:$line;box-shadow:0 6px 18px $shade}',
+      '.option,.hub-card,.dict-ans-item{background:$card;border-color:$line}',
+      'html:not(.tv-device) .option,html:not(.tv-device) .hub-card,html:not(.tv-device) .dict-ans-item{box-shadow:0 6px 18px $shade}',
       'html.tv-device .option.focused,html.tv-device .hub-card.focused{box-shadow:0 0 0 .5rem $page,0 0 0 1rem #E8833A}',
       '.sum{background:$card}'
     ]),

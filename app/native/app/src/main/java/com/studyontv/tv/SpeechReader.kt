@@ -84,7 +84,6 @@ object SpeechReader {
                     deepseekKey(config).isNotEmpty() -> "deepseek"
                     config.optString("azureKey").isNotEmpty() -> "azure"
                     config.optString("aliyunSecret").isNotEmpty() -> "aliyun"
-                    TtsProbe.defaultEngine(app).isNotEmpty() -> "system"
                     else -> "edge"
                 }
                 // 电视没有内置语音引擎时，如果家长已在「模型 API」配过 DeepSeek Key，自动兜底使用 DeepSeek 朗读
@@ -97,10 +96,11 @@ object SpeechReader {
             this.notice = notice
             cachedContext = app
             val clean = safeTruncate(text, 10000)
+            val normalizedLang = if (language.startsWith("zh", ignoreCase = true)) "vi-VN" else language
             val spoken = when (val override = config.optString("readLanguage").trim()) {
                 "system" -> ""
-                "" -> language
-                else -> override
+                "" -> normalizedLang.ifEmpty { "vi-VN" }
+                else -> if (override.startsWith("zh", ignoreCase = true)) "vi-VN" else override
             }
             if (chosen == "system") systemRead(app, clean, spoken, request)
             else SpeechAudioPlayer.cloudPart(app, main, cloudChunks(clean, chosen), 0, spoken, config, chosen, request)
@@ -165,7 +165,7 @@ object SpeechReader {
             tag.startsWith("vi", ignoreCase = true) -> "vi-VN"
             tag.startsWith("en-US", ignoreCase = true) || tag.equals("en", ignoreCase = true) -> "en-US"
             tag.startsWith("en-GB", ignoreCase = true) || tag.startsWith("en-", ignoreCase = true) -> "en-GB"
-            else -> tag
+            else -> "vi-VN"
         }
     }
 
@@ -174,13 +174,18 @@ object SpeechReader {
     data class LanguagePlan(val requested: String, val language: String, val accepted: Boolean, val degraded: Boolean, val reason: String)
 
     fun resolveLanguage(requested: String, fallback: String = defaultLanguage(), available: (String) -> Int?): LanguagePlan {
-        val want = requested.trim()
-        val primary = want.ifEmpty { fallback }
+        val want = requested.trim().let { if (it.startsWith("zh", ignoreCase = true)) "vi-VN" else it }
+        val safeFallback = normalizeLanguageTag(fallback)
+        val primary = want.ifEmpty { safeFallback }
         val status = ask(available, primary)
         if (status == null || status >= TextToSpeech.LANG_AVAILABLE) return LanguagePlan(want, primary, true, false, "available")
-        if (primary == fallback) return LanguagePlan(want, primary, false, true, "unavailable")
-        val fallbackStatus = ask(available, fallback)
-        if (fallbackStatus == null || fallbackStatus >= TextToSpeech.LANG_AVAILABLE) return LanguagePlan(want, fallback, true, true, "fallback")
+        if (primary == safeFallback) return LanguagePlan(want, primary, false, true, "unavailable")
+        // Never silently read Vietnamese text with a Chinese/English system voice
+        if (primary.startsWith("vi", ignoreCase = true) && !safeFallback.startsWith("vi", ignoreCase = true)) {
+            return LanguagePlan(want, primary, false, true, "unavailable")
+        }
+        val fallbackStatus = ask(available, safeFallback)
+        if (fallbackStatus == null || fallbackStatus >= TextToSpeech.LANG_AVAILABLE) return LanguagePlan(want, safeFallback, true, true, "fallback")
         return LanguagePlan(want, primary, false, true, "unavailable")
     }
 
@@ -349,6 +354,12 @@ object SpeechReader {
         }
         if (plan.reason == "fallback") Diag.info("Speech", "language ${plan.requested} unavailable, fell back to ${plan.language}")
         if (!plan.accepted) {
+            if (cloudError.isEmpty() && !LocalOnlyGuard.enabled) {
+                Diag.info("Speech", "system TTS lacks ${plan.requested}, switching to Edge neural voice")
+                val cfg = currentSettings()
+                SpeechAudioPlayer.cloudPart(context, main, cloudChunks(text, "edge"), 0, plan.requested.ifEmpty { "vi-VN" }, cfg, "edge", request)
+                return
+            }
             val msg = if (cloudError.isNotEmpty()) {
                 "$cloudError (và giọng đọc hệ thống không hỗ trợ ${plan.requested})"
             } else {

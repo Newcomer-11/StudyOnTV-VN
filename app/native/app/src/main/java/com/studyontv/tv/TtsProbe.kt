@@ -232,7 +232,7 @@ object TtsProbe {
      * 探测默认引擎能不能朗读 `language`。会阻塞最多 `timeoutMs`，只能在后台线程调用。
      * 返回 {ok, engine, language, langStatus, hint}，hint 直接给家长看。
      */
-    fun probe(context: Context, language: String = "zh-CN", timeoutMs: Long = TIMEOUT_MS): JSONObject {
+    fun probe(context: Context, language: String = "vi-VN", timeoutMs: Long = TIMEOUT_MS): JSONObject {
         val app = context.applicationContext
         val engine = defaultEngine(app)
         val tag = SpeechReader.normalizeLanguageTag(language)

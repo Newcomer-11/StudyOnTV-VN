@@ -6,7 +6,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var all = function (selector) { return Array.prototype.slice.call(document.querySelectorAll(selector)); };
   var T = function (k, p) { return window.SOTV_T ? window.SOTV_T(k, p) : k; };
-  var MEDIA_SRC_RE = /^(\/api\/media\/|https?:\/\/|data:image\/)/i;
+  var MEDIA_SRC_RE = /^(\/api\/media\/|\/assets\/img\/|https?:\/\/|data:image\/)/i;
   var QUESTION_INPUT_GUARD_MS = 450;
   var ROUND_KEY = 'sotv_round';
   function isSvgSrc(src) { var s = String(src || ''); return /^data:image\/svg\+xml/i.test(s) || /\.svg(?:[?#]|$)/i.test(s); }
@@ -184,7 +184,7 @@
     return parts.filter(Boolean).reduce(function (spoken, part) {
       if (!spoken) return part;
       if (/[.!?。！？]["'”’）)]*$/.test(spoken)) return spoken + ' ' + part;
-      return spoken + (english ? '. ' : '。') + part;
+      return spoken + '. ' + part;
     }, '');
   }
   function formatSpokenOption(item, i) {

@@ -160,7 +160,7 @@
     var clock = $('clock'), time = new Date().toTimeString().slice(0, 5);
     if (clock.textContent !== time) clock.textContent = time;
     if (app.pollDictation) app.pollDictation(false);
-    if (state.screen === 'dictation') return;
+    if (state.screen === 'dictation' || state.screen === 'early') return;
     if (rt.stateLoads || !app.pollAllowed()) return;
     var version = state.config.version, quizGeneration = state.learning.quizGeneration || 0;
     var wasFree = !!state.learning.free, wasPure = app.isPureStudyMode(), prevOvKey = app.overrideKey(state.learning);
@@ -255,7 +255,7 @@
     try { var cached = app.nativeCall('updateInfo'); if (cached) window.SOTV_UPDATE(JSON.parse(cached)); } catch (e) {}
     if (app.pollRuntimeTextInput) app.pollRuntimeTextInput();
     route();
-    window.setInterval(pollTick, 2000);
+    window.setInterval(pollTick, (app.isTv && app.isTv()) ? 5000 : 2500);
   }
 
   app.route = route;
@@ -310,6 +310,11 @@
     back: function () {
       if (app.isPinModalOpen()) { app.closePinModal(); return; }
       if (app.handleDictationBack && app.handleDictationBack()) return;
+      if (state.screen === 'early') {
+        if (app.stopClips) app.stopClips();
+        if (app.isHubAvailable()) app.renderHub(); else app.start();
+        return;
+      }
       if (state.screen === 'pair') { app.nativeCall('backToQuiz'); return; }
       if (!state.choosingChild && (state.screen === 'quiz' || (state.screen === 'lock' && state.lockReason !== 'settings' && state.lockReason !== 'app_restricted')) && app.isHubAvailable()) {
         app.renderHub();

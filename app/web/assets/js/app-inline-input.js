@@ -266,7 +266,7 @@
     }
     try {
       webRec = new SR();
-      webRec.lang = lang || (window.SOTV_I18N ? window.SOTV_I18N.code() : 'zh-CN');
+      webRec.lang = lang || (window.SOTV_I18N ? window.SOTV_I18N.code() : 'vi-VN');
       webRec.interimResults = true;
       webRec.onstart = function () { applyVoiceButton('recording'); };
       webRec.onresult = function (ev) {

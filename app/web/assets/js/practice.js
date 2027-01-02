@@ -56,7 +56,7 @@
  function nextQuestion(){if(!round||!feedback)return;round.index++;if(round.index>=round.target){var history=load('history',[]);history.unshift({at:Date.now(),total:round.target,correct:round.correct});save('history',history.slice(0,100));$('summary').textContent=T('practice.roundDone',{correct:round.correct,total:round.target});$('next').style.display='none';round=null;syncReadButton();}else render();}
  $('submit').onclick=answer;$('next').onclick=nextQuestion;
  $('written').onkeydown=function(e){e=e||window.event;var code=e.keyCode||e.which;if(code===13){if(e.preventDefault)e.preventDefault();if(!round)return;if(feedback)nextQuestion();else answer();}};
- $('read').onclick=function(){if(!round||!window.speechSynthesis){error(T('practice.noSpeech'));return;}var q=round.items[round.index%round.items.length],speech=new SpeechSynthesisUtterance(q.listen||q.q);speech.lang=q.language||(q.listen?'en-US':(window.SOTV_I18N?window.SOTV_I18N.code():'zh-CN'));speechSynthesis.cancel();speechSynthesis.speak(speech);};
+ $('read').onclick=function(){if(!round||!window.speechSynthesis){error(T('practice.noSpeech'));return;}var q=round.items[round.index%round.items.length],speech=new SpeechSynthesisUtterance(q.listen||q.q);speech.lang=q.language||(q.listen?'en-US':(window.SOTV_I18N?window.SOTV_I18N.code():'vi-VN'));speechSynthesis.cancel();speechSynthesis.speak(speech);};
  levels();syncReadButton();var history=load('history',[]);if(history.length)$('summary').textContent=T('practice.lastSummary',{correct:history[0].correct,total:history[0].total});
  if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('practice-sw.js').catch(function(){});
 })();

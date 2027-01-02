@@ -144,4 +144,18 @@ html.tv-device .grade-card { min-width: 20rem !important; min-height: 17rem; pad
 html.tv-device .grade-card-badge { width: 6.4rem; height: 6.4rem; font-size: 3.4rem; }
 html.tv-device .grade-card-name { font-size: 3.2rem; }
 html.tv-device .grade-card-count { font-size: 2.1rem; }
-html.tv-device .grade-card.focused { -webkit-transform: scale(1.05); transform: scale(1.05); }
+html.tv-device .grade-card.focused { border-color: #E8833A; }
+.grade-early-section { flex-basis: 100%; width: 100%; margin-top: 10px; display: flex; flex-direction: column; align-items: center; }
+.grade-early-section .early-bar-row { justify-content: center; }
+html.tv-device .grade-early-section { margin-top: 1.8rem; }
+
+/* Low-end Android TV performance: eliminate infinite software-composited animations & heavy blur shadows */
+html.tv-device .anim-bob,
+html.tv-device .anim-spin-slow { -webkit-animation: none !important; animation: none !important; }
+html.tv-device .early-chip { transition: none; }
+html.tv-device .early-chip.focused { -webkit-transform: none; transform: none; }
+html.tv-device .early-board { box-shadow: none; border: 3px solid #CFE0DC; }
+html.tv-device[data-look="playful"] .question-media-image,
+html.tv-device[data-look="playful"] .opt-image { box-shadow: none; }
+html.tv-device[data-look="playful"] .option.focused,
+html.tv-device[data-look="playful"] .hub-card.focused { -webkit-transform: none; transform: none; }

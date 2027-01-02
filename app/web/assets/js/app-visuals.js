@@ -172,6 +172,7 @@
   }
 
   function spawnConfetti() {
+    if (app.isTv && app.isTv()) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var layer = document.createElement('div');
     layer.className = 'confetti-layer';
@@ -292,6 +293,23 @@
       '<span class="grade-card-name">' + T('quiz.allLevels') + '</span>' +
       (totalAll > 0 ? '<span class="grade-card-count">' + T('quiz.levelQuestionCount', { count: totalAll }) + '</span>' : '');
     actions.appendChild(allBtn);
+    var earlyModes = [
+      ['dem', T('early.modeCount'), 'assets/img/topics/meo.webp'],
+      ['chu', T('early.modeLetters'), 'assets/img/letters/a.webp'],
+      ['van', T('early.modeSpell'), 'assets/img/letters/b.webp'],
+      ['so', T('early.modeNumbers'), 'assets/img/topics/clock-60m.svg']
+    ];
+    var earlyBox = document.createElement('div');
+    earlyBox.className = 'grade-early-section';
+    var eHtml = '<div class="early-bar-title">' + T('early.barTitle') + '</div><div class="early-bar-row">';
+    for (var ei = 0; ei < earlyModes.length; ei++) {
+      eHtml += '<button class="early-chip focusable" data-action="early-start" data-mode="' + earlyModes[ei][0] + '">' +
+        '<img class="early-chip-img" src="' + earlyModes[ei][2] + '" alt="">' +
+        '<span class="early-chip-name">' + earlyModes[ei][1] + '</span></button>';
+    }
+    eHtml += '</div>';
+    earlyBox.innerHTML = eHtml;
+    actions.appendChild(earlyBox);
     app.focusDefault();
   }
 

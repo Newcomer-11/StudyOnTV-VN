@@ -41,7 +41,7 @@ class WebShell(private val context: Context) {
         s.databaseEnabled = true
         
         
-        s.cacheMode = WebSettings.LOAD_NO_CACHE
+        s.cacheMode = WebSettings.LOAD_DEFAULT
         s.loadsImagesAutomatically = true
         s.blockNetworkImage = false
         s.mediaPlaybackRequiresUserGesture = false

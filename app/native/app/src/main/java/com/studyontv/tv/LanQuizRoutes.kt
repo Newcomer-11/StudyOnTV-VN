@@ -11,24 +11,23 @@ internal fun LanServer.registerQuizRoutes() {
         val config = store.config()
         val speech = SpeechReader.settings(store)
         val learning = DeviceRuntime.learning.status()
-        val starDoc = StarLedger.read(store)
         val page = JSONObject()
             .put("config", config)
             .put("learning", learning)
             .put("children", store.children()).put("activeChild", store.activeChild())
             .put("speech", JSONObject().put("autoRead", speech.optBoolean("autoRead"))
                 .put("readScope", speech.optString("readScope", "question")))
-            .put("stars", JSONObject()
-                .put("balance", starDoc.optInt("balance", 0))
-                .put("minutesPerStar", config.optInt("minutesPerStar", 5))
-                .put("starRewardEnabled", config.optBoolean("starRewardEnabled", false))
-                .put("dailyRemainingMinutes", DeviceRuntime.learning.dailyRemainingWatchMinutes())
-                .put("dailyLimitEnabled", config.optBoolean("dailyLimitEnabled", true)))
-            .put("studyLevels", StudyLevels.summary(store))
         GateService.restrictedAppInfo(context)?.let { page.put("restrictedApp", it) }
-        if (ctx.query["study"] == "1" || !config.optBoolean("supervisionEnabled", true) ||
-            learning.optBoolean("free")) {
+        if (ctx.query["study"] == "1") {
+            val starDoc = StarLedger.read(store)
             page.put("study", store.studySummary())
+                .put("stars", JSONObject()
+                    .put("balance", starDoc.optInt("balance", 0))
+                    .put("minutesPerStar", config.optInt("minutesPerStar", 5))
+                    .put("starRewardEnabled", config.optBoolean("starRewardEnabled", false))
+                    .put("dailyRemainingMinutes", DeviceRuntime.learning.dailyRemainingWatchMinutes())
+                    .put("dailyLimitEnabled", config.optBoolean("dailyLimitEnabled", true)))
+                .put("studyLevels", StudyLevels.summary(store))
         }
         json(ctx, 200, page)
     }

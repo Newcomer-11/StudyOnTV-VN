@@ -47,7 +47,8 @@ internal object RuntimeMessagingProtocol {
     }
 
     fun resolveEdgeVoice(text: String, configuredVoice: String, language: String): String {
-        val base = configuredVoice.trim().ifEmpty { defaultEdgeVoice(language) }
+        val raw = configuredVoice.trim()
+        val base = if (raw.isEmpty() || raw.startsWith("zh-", ignoreCase = true)) defaultEdgeVoice(language) else raw
         if (base.startsWith("en-", ignoreCase = true) && containsVietnameseDiacritics(text)) return "vi-VN-HoaiMyNeural"
         return base
     }

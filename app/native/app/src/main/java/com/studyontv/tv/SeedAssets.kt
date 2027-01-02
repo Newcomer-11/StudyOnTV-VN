@@ -21,9 +21,9 @@ object SeedAssets {
         return context.assets.open("questions.json").use { it.readBytes().toString(Charsets.UTF_8) }
     }
 
-    private const val PACK_MARKER = "seed_pack_tong_hop_tieu_hoc_v2"
+    private const val PACK_MARKER = "seed_pack_tong_hop_tieu_hoc_v3"
 
-    private fun cleanGuillemetsInDb(store: LocalStore) {
+    private fun migrateLegacyData(store: LocalStore, seedItems: JSONArray) {
         try {
             val db = store.writableDatabase
             db.execSQL(
@@ -31,9 +31,52 @@ object SeedAssets {
                     "stem = REPLACE(REPLACE(stem, '«', '\"'), '»', '\"'), " +
                     "options = REPLACE(REPLACE(options, '«', '\\\"'), '»', '\\\"'), " +
                     "tip = REPLACE(REPLACE(tip, '«', '\"'), '»', '\"'), " +
-                    "details = REPLACE(REPLACE(details, '«', '\\\"'), '»', '\\\"') " +
-                    "WHERE stem LIKE '%«%' OR stem LIKE '%»%' OR tip LIKE '%«%' OR tip LIKE '%»%' OR details LIKE '%«%' OR details LIKE '%»%'"
+                    "details = REPLACE(REPLACE(REPLACE(details, '«', '\\\"'), '»', '\\\"'), '\"zh-CN\"', '\"vi-VN\"') " +
+                    "WHERE stem LIKE '%«%' OR stem LIKE '%»%' OR tip LIKE '%«%' OR tip LIKE '%»%' OR details LIKE '%«%' OR details LIKE '%»%' OR details LIKE '%zh-CN%'"
             )
+            val speechRaw = store.get("speech_settings", "")
+            if (speechRaw.contains("zh-", ignoreCase = true)) {
+                val obj = JSONObject(speechRaw)
+                if (obj.optString("readLanguage").startsWith("zh", ignoreCase = true)) obj.put("readLanguage", "")
+                if (obj.optString("edgeVoice").startsWith("zh", ignoreCase = true)) obj.put("edgeVoice", "")
+                store.set("speech_settings", obj.toString())
+            }
+            val mediaByStem = HashMap<String, JSONObject>()
+            for (i in 0 until seedItems.length()) {
+                val item = seedItems.optJSONObject(i) ?: continue
+                val img = item.optString("image").trim()
+                val optImgs = item.optJSONArray("optionImages")
+                if (img.isNotEmpty() || (optImgs != null && optImgs.length() > 0)) {
+                    val stem = item.optString("q", item.optString("stem")).trim()
+                    if (stem.isNotEmpty()) mediaByStem[stem] = item
+                }
+            }
+            if (mediaByStem.isNotEmpty()) {
+                db.beginTransaction()
+                try {
+                    db.rawQuery("SELECT id, stem, details FROM questions", null).use { c ->
+                        while (c.moveToNext()) {
+                            val id = c.getString(0) ?: continue
+                            val stem = c.getString(1)?.trim() ?: continue
+                            val seed = mediaByStem[stem] ?: continue
+                            val details = try { JSONObject(c.getString(2) ?: "{}") } catch (_: Exception) { continue }
+                            var changed = false
+                            if (details.optString("image").isBlank() && seed.optString("image").isNotBlank()) {
+                                details.put("image", seed.optString("image"))
+                                changed = true
+                            }
+                            if (details.optJSONArray("optionImages") == null && seed.optJSONArray("optionImages") != null) {
+                                details.put("optionImages", seed.optJSONArray("optionImages"))
+                                changed = true
+                            }
+                            if (changed) {
+                                db.execSQL("UPDATE questions SET details=? WHERE id=?", arrayOf(details.toString(), id))
+                            }
+                        }
+                    }
+                    db.setTransactionSuccessful()
+                } finally { db.endTransaction() }
+            }
         } catch (_: Exception) { }
     }
 
@@ -66,15 +109,12 @@ object SeedAssets {
             val arr = JSONArray(raw)
             val normalized = JSONArray()
             for (i in 0 until arr.length()) {
-                val src = arr.getJSONObject(i)
-                if (existingCount == 0 || src.optString("bank") == "Tong_hop_tieu_hoc") {
-                    normalized.put(normalizeSeedItem(src))
-                }
+                normalized.put(normalizeSeedItem(arr.getJSONObject(i)))
             }
             if (normalized.length() > 0) {
                 store.importQuestions(normalized, skipDuplicates = true)
             }
-            cleanGuillemetsInDb(store)
+            migrateLegacyData(store, arr)
             store.set(PACK_MARKER, "1")
         } catch (e: Exception) {
             Diag.warn("Seed", "ensureQuestions failed: ${e.message}")
