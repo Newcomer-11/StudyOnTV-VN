@@ -30,7 +30,7 @@ internal fun planUsageDeductionImpl(
 }
 
 internal fun hasUsableWatchQuotaImpl(remainingMs: Long, freeQuotaMs: Long): Boolean =
-    (remainingMs / 1000L) > 0L || (freeQuotaMs / 1000L) > 0L
+    (remainingMs.coerceAtLeast(0L) + freeQuotaMs.coerceAtLeast(0L)) >= 1000L
 
 internal fun isDailyGoalDoneImpl(targetQuestions: Int, todayCorrect: Int): Boolean =
     targetQuestions > 0 && todayCorrect >= targetQuestions
@@ -60,10 +60,10 @@ internal fun resolveStatusReasonImpl(
     usedMs >= dailyLimitMs -> "quota"
     scheduleMode != "control" && !inWindow -> "schedule"
     dailyGoalDone -> ""
-    freeQuotaMs > 0 -> ""
-    roundsLimitEnabled && rounds >= roundsPerDay && remainingMs <= 0 -> "rounds"
+    hasUsableWatchQuotaImpl(0L, freeQuotaMs) -> ""
+    roundsLimitEnabled && rounds >= roundsPerDay && !hasUsableWatchQuotaImpl(remainingMs, freeQuotaMs) -> "rounds"
     roundsLimitEnabled && rounds >= roundsPerDay -> ""
-    remainingMs > 0 -> ""
+    hasUsableWatchQuotaImpl(remainingMs, freeQuotaMs) -> ""
     else -> "timeup"
 }
 
@@ -235,7 +235,8 @@ internal fun LearningEngine.statusImpl(): JSONObject {
     val heldFeedback = try { JSONObject(store.get("feedback_result").ifEmpty { "{}" }) } catch (_: Exception) { JSONObject() }
     val heldResult = heldFeedback.optJSONObject("result")
     val heldReviewId = heldResult?.optString("reviewId").orEmpty()
-    val result = JSONObject().put("remainingSeconds", remaining / 1000).put("usedMinutes", used / 60000.0)
+    val totalRemainingSeconds = (remaining.coerceAtLeast(0L) + freeQuota.coerceAtLeast(0L)) / 1000
+    val result = JSONObject().put("remainingSeconds", remaining / 1000).put("totalRemainingSeconds", totalRemainingSeconds).put("usedMinutes", used / 60000.0)
         .put("supervisionEnabled", supervision)
         .put("quizGeneration", number("quiz_generation"))
         .put("activeRoundId", activeRound?.optString("id").orEmpty())
@@ -299,20 +300,24 @@ internal fun LearningEngine.consumeUsage(milliseconds: Long) {
     val db = store.writableDatabase
     db.beginTransaction()
     try {
+        val nextFree = (freeQuotaNow - plan.freeQuotaConsumed).coerceAtLeast(0L)
+        val nextBoot = (bootQuotaNow - plan.bootQuotaConsumed).coerceAtLeast(0L)
+        val nextCredit = (creditNow - plan.creditConsumed).coerceAtLeast(0L)
         if (plan.freeQuotaConsumed > 0L) {
-            put("free_quota_ms", (freeQuotaNow - plan.freeQuotaConsumed).coerceAtLeast(0L))
+            put("free_quota_ms", nextFree)
             put("free_used_ms", number("free_used_ms") + plan.freeQuotaConsumed)
         }
         if (plan.bootQuotaConsumed > 0L) {
-            put("boot_quota_ms", (bootQuotaNow - plan.bootQuotaConsumed).coerceAtLeast(0L))
+            put("boot_quota_ms", nextBoot)
         }
         if (plan.creditConsumed > 0L) {
-            put("credit_ms", (creditNow - plan.creditConsumed).coerceAtLeast(0L))
+            put("credit_ms", nextCredit)
         }
         put("used_ms", number("used_ms") + plan.totalConsumed)
         pendingUsageMs += plan.totalConsumed
         time.consumed(config, plan.totalConsumed)
-        val quotaExhausted = (plan.freeQuotaConsumed > 0L && freeQuotaNow <= plan.freeQuotaConsumed) ||
+        val quotaExhausted = (nextFree + nextBoot + nextCredit) < 1000L ||
+            (plan.freeQuotaConsumed > 0L && freeQuotaNow <= plan.freeQuotaConsumed) ||
             (plan.bootQuotaConsumed > 0L && bootQuotaNow <= plan.bootQuotaConsumed) ||
             (plan.creditConsumed > 0L && creditNow <= plan.creditConsumed) ||
             (plan.goalFreeConsumed > 0L && availableNow <= plan.totalConsumed)

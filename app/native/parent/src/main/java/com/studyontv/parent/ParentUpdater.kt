@@ -32,14 +32,14 @@ object ParentUpdater {
     private const val CACHE_MS = 6L * 60 * 60 * 1000L
     private const val PGYER_CHECK_URL = "https://www.pgyer.com/apiv1/update/check"
     private const val PGYER_SDK_API_KEY = "305092bc73c180b55c26012a94809131"
-    private const val DEFAULT_PGYER_KEY = "cf1fecd88600b38eeea69bea4cc8d1e1"
-    private const val DEFAULT_PGYER_URL = "https://www.pgyer.com/tilegetijiazhangduan"
+    private const val DEFAULT_PGYER_KEY = ""
+    private const val DEFAULT_PGYER_URL = ""
     private const val USER_AGENT = "Mozilla/5.0 (Linux; Android 10; StudyOnTV-Parent) AppleWebKit/537.36"
-    internal const val RELEASES_FALLBACK_URL = "https://github.com/chadyi/StudyOnTV/releases/latest"
+    internal const val RELEASES_FALLBACK_URL = "https://github.com/Newcomer-11/StudyOnTV-VN/releases/latest"
 
     private val MANIFEST_URLS = listOf(
-        "https://cdn.jsdelivr.net/gh/chadyi/StudyOnTV@main/update.json",
-        "https://raw.githubusercontent.com/chadyi/StudyOnTV/main/update.json"
+        "https://cdn.jsdelivr.net/gh/Newcomer-11/StudyOnTV-VN@main/update.json",
+        "https://raw.githubusercontent.com/Newcomer-11/StudyOnTV-VN/main/update.json"
     )
 
     data class UpdateInfo(

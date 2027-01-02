@@ -420,7 +420,7 @@ internal fun GateService.updateCountdownImpl(status: JSONObject, state: GateTick
     if (state.active) { countdownActiveAt = now; countdownPackage = pkg }
     // 同一播放器短暂缓冲时保留角标，切换应用、关屏或进入管控页仍立即隐藏。
     val recentlyActive = countdownActiveAt >= 0 && now - countdownActiveAt < 12_000 && pkg == countdownPackage
-    val seconds = status.optLong("remainingSeconds") + status.optLong("freeQuotaSeconds")
+    val seconds = status.optLong("totalRemainingSeconds", status.optLong("remainingSeconds") + status.optLong("freeQuotaSeconds"))
     val cfg = DeviceRuntime.store.config()
     val show = RuntimeManager.withFallback {
         it.gate.shouldShowCountdown(

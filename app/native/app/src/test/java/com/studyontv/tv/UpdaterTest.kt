@@ -438,8 +438,8 @@ class UpdaterTest {
             listOf(
                 "https://www.pgyer.com/app/installUpdate/abc",
                 "https://api.pgyer.com/app/installUpdate/abc",
-                "https://ghproxy.example.com/https://github.com/chadyi/StudyOnTV/releases/download/v0.6.10/StudyOnTV-Android-TV-v0.6.10.apk",
-                "https://github.com/chadyi/StudyOnTV/releases/download/v0.6.10/StudyOnTV-Android-TV-v0.6.10.apk"
+                "https://ghproxy.example.com/https://github.com/Newcomer-11/StudyOnTV-VN/releases/download/v0.6.10/StudyOnTV-Android-TV-v0.6.10.apk",
+                "https://github.com/Newcomer-11/StudyOnTV-VN/releases/download/v0.6.10/StudyOnTV-Android-TV-v0.6.10.apk"
             ),
             pgyerCandidates.map { it.second }
         )

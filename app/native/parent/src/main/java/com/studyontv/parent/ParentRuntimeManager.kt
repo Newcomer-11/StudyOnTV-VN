@@ -26,8 +26,8 @@ internal object ParentRuntimeManager {
     private const val CHECK_CACHE_MS = 30L * 60L * 1000L
     private const val MAX_BOOT_FAILS = 3
 
-    private const val MANIFEST_RAW = "https://raw.githubusercontent.com/chadyi/StudyOnTV/main/parent-runtime.json"
-    private const val MANIFEST_JSDELIVR = "https://cdn.jsdelivr.net/gh/chadyi/StudyOnTV@main/parent-runtime.json"
+    private const val MANIFEST_RAW = "https://raw.githubusercontent.com/Newcomer-11/StudyOnTV-VN/main/parent-runtime.json"
+    private const val MANIFEST_JSDELIVR = "https://cdn.jsdelivr.net/gh/Newcomer-11/StudyOnTV-VN@main/parent-runtime.json"
 
     private val builtinModule: ParentRuntimeModule = ParentRuntimeEntryImpl()
     @Volatile private var activeModule: ParentRuntimeModule = builtinModule

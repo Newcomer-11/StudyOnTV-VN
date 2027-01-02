@@ -10,7 +10,7 @@ import org.json.JSONObject
  * 自定义源 / 已配置镜像及 GitHub Releases API。EU 仅本地隐私版彻底禁止外联。
  */
 object Updater {
-    const val OWNER_REPO = "chadyi/StudyOnTV"
+    const val OWNER_REPO = "Newcomer-11/StudyOnTV-VN"
     const val GITHUB_RELEASES_API = "https://api.github.com/repos/$OWNER_REPO/releases/latest"
     val DEFAULT_MIRRORS = emptyList<String>()
     private const val CACHE_MS = 6L * 60 * 60 * 1000

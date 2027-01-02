@@ -146,8 +146,37 @@ class LearningEngineStateTest {
         // Free quota alone (remaining=0, free=false, supervision=true, reason="") => canExit = true
         assertTrue(LearningEngine.hasUsableWatchQuota(remainingMs = 0L, freeQuotaMs = 60_000L))
         assertTrue(LearningEngine.computeCanExit(supervision = true, reason = "", remainingMs = 0L, freeQuotaMs = 60_000L, free = false))
-        // Sub-second freeQuota (< 1000ms) does not grant exit
+        // Sub-second freeQuota (< 1000ms) does not grant exit AND triggers timeup immediately (no unlocked dead-zone)
         assertFalse(LearningEngine.computeCanExit(supervision = true, reason = "", remainingMs = 0L, freeQuotaMs = 500L, free = false))
+        assertEquals(
+            "timeup",
+            LearningEngine.resolveStatusReason(
+                supervision = true, locked = false, free = false, restMs = 0L, holdMs = 0L,
+                usedMs = 0L, dailyLimitMs = 2_400_000L, scheduleMode = "allow", inWindow = true,
+                dailyGoalDone = false, freeQuotaMs = 500L, roundsLimitEnabled = true,
+                rounds = 0, roundsPerDay = 3, remainingMs = 0L
+            )
+        )
+        assertEquals(
+            "rounds",
+            LearningEngine.resolveStatusReason(
+                supervision = true, locked = false, free = false, restMs = 0L, holdMs = 0L,
+                usedMs = 0L, dailyLimitMs = 2_400_000L, scheduleMode = "allow", inWindow = true,
+                dailyGoalDone = false, freeQuotaMs = 0L, roundsLimitEnabled = true,
+                rounds = 3, roundsPerDay = 3, remainingMs = 999L
+            )
+        )
+        // Combined fractional credit + freeQuota >= 1000ms stays usable
+        assertTrue(LearningEngine.hasUsableWatchQuota(remainingMs = 600L, freeQuotaMs = 600L))
+        assertEquals(
+            "",
+            LearningEngine.resolveStatusReason(
+                supervision = true, locked = false, free = false, restMs = 0L, holdMs = 0L,
+                usedMs = 0L, dailyLimitMs = 2_400_000L, scheduleMode = "allow", inWindow = true,
+                dailyGoalDone = false, freeQuotaMs = 600L, roundsLimitEnabled = true,
+                rounds = 0, roundsPerDay = 3, remainingMs = 600L
+            )
+        )
         // Blocking reason overrides even if freeQuota > 0
         for (blocked in listOf("locked", "rest", "feedback", "quota", "schedule")) {
             assertFalse(LearningEngine.computeCanExit(supervision = true, reason = blocked, remainingMs = 0L, freeQuotaMs = 60_000L, free = false))

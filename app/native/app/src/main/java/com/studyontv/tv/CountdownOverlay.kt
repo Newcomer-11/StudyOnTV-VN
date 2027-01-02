@@ -99,7 +99,7 @@ class CountdownOverlay(private val context: Context) {
         val chip = chip()
         // Skip setText when the minute value has not changed: re-assigning the same text every
         // second still triggers a layout pass, which shows up as visible jitter on low-end TVs.
-        val label = "Còn ${(seconds + 59) / 60} phút"
+        val label = if (seconds <= 60) "Còn ${seconds} giây" else "Còn ${(seconds + 59) / 60} phút"
         if (label != lastText) { chip.text = label; lastText = label }
         paint(urgent)
         val targetGravity = resolveGravity(normalizedPos)

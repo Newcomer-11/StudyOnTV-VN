@@ -75,7 +75,7 @@ internal class GateOverlayInput(private val context: Context) {
         // 不用函数内 lateinit var + 局部函数：避免 Kotlin 2.0 生成 Ref$ObjectRef 与
         // throwUninitializedPropertyAccessException + aconst_null 在部分 Android 10 ART 上触发 VerifyError。
         val edit = EditText(context)
-        edit.hint = if (passwordMode) "Nhập mật khẩu quản trị phụ huynh" else "Dùng điều khiển hoặc bàn phím nhập đáp án, xong chọn «Xác nhận»"
+        edit.hint = if (passwordMode) "Nhập mật khẩu quản trị phụ huynh" else "Dùng điều khiển hoặc bàn phím nhập đáp án, xong chọn \"Xác nhận\""
         edit.inputType = if (passwordMode) InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             else InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
         edit.imeOptions = EditorInfo.IME_ACTION_DONE or EditorInfo.IME_FLAG_NO_EXTRACT_UI

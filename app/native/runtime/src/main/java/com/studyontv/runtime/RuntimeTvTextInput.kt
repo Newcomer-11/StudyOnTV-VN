@@ -228,7 +228,7 @@ object RuntimeTvTextInput {
             }
 
             val input = EditText(activity).apply {
-                hint = if (passwordMode) "Nhập mật khẩu quản trị phụ huynh" else "Dùng điều khiển hoặc bàn phím nhập đáp án, xong chọn «Xác nhận»"
+                hint = if (passwordMode) "Nhập mật khẩu quản trị phụ huynh" else "Dùng điều khiển hoặc bàn phím nhập đáp án, xong chọn \"Xác nhận\""
                 inputType = if (passwordMode) InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
                 else InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
                 imeOptions = EditorInfo.IME_ACTION_DONE or EditorInfo.IME_FLAG_NO_EXTRACT_UI
