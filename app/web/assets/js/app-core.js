@@ -391,9 +391,9 @@
   }
   // 深色 / 浅色 / 跟随系统（电视系统的深色模式设置）
   function applyTheme(name) {
-    if (name === 'light' || name === 'daylight') name = 'light';
-    else if (name === 'system') { var info = {}; try { info = JSON.parse(nativeCall('deviceInfo') || '{}'); } catch (e) {} name = info.night === false ? 'light' : 'dark'; }
-    else name = 'dark';
+    if (name === 'dark' || name === 'midnight' || name === 'nord' || name === 'amber') name = 'dark';
+    else if (name === 'system') { var info = {}; try { info = JSON.parse(nativeCall('deviceInfo') || '{}'); } catch (e) {} name = info.night === true ? 'dark' : 'light'; }
+    else name = 'light';
     // 换主题会改排法，要重新量一遍放不放得下
     if (window.SOTVColors && window.SOTVColors.paint(name, state.config.learningColor, state.config.learningStyle)) onViewportResize();
   }

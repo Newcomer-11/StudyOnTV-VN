@@ -171,10 +171,9 @@ object RuntimeTvTextInput {
         private fun isDarkTheme(): Boolean {
             val mode = try { JSONObject(kernel.bridge.configJson()).optString("theme") } catch (_: Throwable) { "" }
             return when (mode) {
-                "light" -> false
                 "dark" -> true
-                else -> if (kernel.bridge.isTv() && mode.isEmpty()) true
-                else (activity.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+                "system" -> (activity.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+                else -> false
             }
         }
 

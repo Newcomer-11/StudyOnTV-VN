@@ -31,22 +31,22 @@ object TvUi {
         0xFFE8E8E8.toInt(), 0xFFA3A3A3.toInt(), 0xFF6E6E6E.toInt(),
         0xFF2A2A2A.toInt(), 0xFFF0F0F0.toInt(), 0xFFB5B5B5.toInt(),
         0xFF7BC294.toInt(), 0xFFD9A066.toInt())
-    private val LIGHT = Palette(0xFFF4F4F4.toInt(), 0xFFFFFFFF.toInt(), 0xFFE9E9E9.toInt(),
-        0xFF1E1E1E.toInt(), 0xFF666666.toInt(), 0xFF999999.toInt(),
-        0xFFFFFFFF.toInt(), 0xFF1E1E1E.toInt(), 0xFF666666.toInt(),
-        0xFF2F8A4E.toInt(), 0xFFB0703A.toInt())
+    private val LIGHT = Palette(0xFFF4F9F7.toInt(), 0xFFFFFFFF.toInt(), 0xFFE5F0EC.toInt(),
+        0xFF1A3331.toInt(), 0xFF4F6B68.toInt(), 0xFF7D9693.toInt(),
+        0xFFFFFFFF.toInt(), 0xFF1A3331.toInt(), 0xFF4F6B68.toInt(),
+        0xFF22817E.toInt(), 0xFFE8833A.toInt())
 
     fun systemNight(context: Context): Boolean =
         (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
 
     /** 家长在管理面板「界面与反馈」里选择的外观 */
-    private fun mode(context: Context): String = try { DeviceRuntime.store.config().optString("theme") } catch (_: Throwable) { if (DeviceBridge.isTv(context)) "dark" else "system" }
+    private fun mode(context: Context): String = try { DeviceRuntime.store.config().optString("theme") } catch (_: Throwable) { "light" }
 
-    /** 默认值见 LocalStore.config()：电视深色，手机 / 平板跟随系统 */
+    /** 默认值见 LocalStore.config()：明亮护眼浅色主题 */
     fun dark(context: Context): Boolean = when (mode(context)) {
-        "light" -> false
         "dark" -> true
-        else -> systemNight(context)
+        "system" -> systemNight(context)
+        else -> false
     }
 
     fun palette(context: Context) = if (dark(context)) DARK else LIGHT

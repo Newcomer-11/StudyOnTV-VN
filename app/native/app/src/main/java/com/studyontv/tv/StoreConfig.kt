@@ -56,8 +56,8 @@ internal fun LocalStore.configImpl(child: String): JSONObject {
         .put("starRewardEnabled", false).put("minutesPerStar", 5)
         .put("praisePhrases", JSONArray()).put("encouragePhrases", JSONArray())
         .put("autoNextSeconds", 0).put("soundEffects", false).put("voiceFeedbackEnabled", true)
-        .put("scheduleMode", "allow").put("blockSettingsDuringControl", true).put("theme", if (BuildConfig.FLAVOR == "tv") "dark" else "system")
-        .put("learningColor", LEARNING_COLORS.first()).put("learningStyle", LEARNING_STYLES.first())
+        .put("scheduleMode", "allow").put("blockSettingsDuringControl", true).put("theme", "light")
+        .put("learningColor", "teal").put("learningStyle", "playful")
         .put("avatarId", AVATAR_IDS.first())
         .put("language", Prefs.language(appContext))
         .put("holidayMode", "sunday")
@@ -88,9 +88,9 @@ internal fun LocalStore.configImpl(child: String): JSONObject {
     defaults.put("autoRead", resolvedAutoRead).put("readScope", resolvedReadScope)
     saved.keys().forEach { defaults.put(it, saved.get(it)) }
     defaults.put("autoRead", resolvedAutoRead).put("readScope", resolvedReadScope)
-    defaults.put("theme", when (defaults.optString("theme")) { "light", "daylight" -> "light"; "system" -> "system"; "dark", "midnight", "nord", "amber" -> "dark"; else -> if (BuildConfig.FLAVOR == "tv") "dark" else "system" })
-    if (defaults.optString("learningColor") !in LEARNING_COLORS) defaults.put("learningColor", LEARNING_COLORS.first())
-    if (defaults.optString("learningStyle") !in LEARNING_STYLES) defaults.put("learningStyle", LEARNING_STYLES.first())
+    defaults.put("theme", when (defaults.optString("theme")) { "light", "daylight" -> "light"; "system" -> "system"; "dark", "midnight", "nord", "amber" -> "dark"; else -> "light" })
+    if (defaults.optString("learningColor") !in LEARNING_COLORS) defaults.put("learningColor", "teal")
+    if (defaults.optString("learningStyle") !in LEARNING_STYLES) defaults.put("learningStyle", "playful")
     if (defaults.optString("avatarId") !in AVATAR_IDS) defaults.put("avatarId", AVATAR_IDS.first())
     defaults.put("language", AppLocale.normalizeSetting(defaults.optString("language", Prefs.language(appContext))))
     // 历史版本把中文默认鼓励语直接写进了 config：未改动的旧默认归一化为空数组，以便随界面语言自动切换

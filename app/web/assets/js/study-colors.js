@@ -53,7 +53,7 @@
   var PAPER = {
     split: { light: ['#F5F4F0', '#FFFFFF'], dark: ['#171916', '#2A2E28'] },
     book: { light: ['#FBF8F0', '#FFFDF7'], dark: ['#1B1A16', '#26241E'] },
-    playful: { light: ['#F3F6F4', '#FFFFFF'], dark: ['#122124', '#1B2F32'] }
+    playful: { light: ['#F4F9F7', '#FFFFFF'], dark: ['#122124', '#1B2F32'] }
   };
   var STYLES = ['lines', 'split', 'cards', 'book', 'playful'];
 
@@ -166,9 +166,9 @@
   var painted = '';
   /** 设备不认识或没传的颜色、主题按默认处理；配置每 2 秒轮询一次，没变就不动页面。返回是否真的换了。 */
   function paint(mode, color, look) {
-    mode = mode === 'light' ? 'light' : 'dark';
-    if (!COLORS.hasOwnProperty(color)) color = 'green';
-    if (STYLES.indexOf(look) < 0) look = STYLES[0];
+    mode = mode === 'dark' ? 'dark' : 'light';
+    if (!COLORS.hasOwnProperty(color)) color = 'teal';
+    if (STYLES.indexOf(look) < 0) look = 'playful';
     if (painted === mode + color + look) return false;
     painted = mode + color + look;
     var t = tokensOf(mode, color, look), style = document.getElementById('studyColors'), html = document.documentElement;

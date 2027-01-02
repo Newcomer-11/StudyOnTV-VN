@@ -22,6 +22,30 @@ object SeedAssets {
     }
 
     private const val PACK_MARKER = "seed_pack_tong_hop_tieu_hoc_v3"
+    private const val UI_PREFS_MARKER = "pref_bright_autoread_v1"
+
+    private fun ensureBrightAutoReadPrefs(store: LocalStore) {
+        if (store.get(UI_PREFS_MARKER, "") == "1") return
+        try {
+            val patch = JSONObject()
+                .put("autoRead", true)
+                .put("theme", "light")
+                .put("learningColor", "teal")
+                .put("learningStyle", "playful")
+            val children = store.children()
+            for (i in 0 until children.length()) {
+                val id = children.optJSONObject(i)?.optString("id").orEmpty()
+                if (id.isNotEmpty()) {
+                    store.withChild(id) { store.saveConfig(patch) }
+                }
+            }
+            val speech = try { JSONObject(store.get("speech_settings", "{}")) } catch (_: Exception) { JSONObject() }
+            speech.put("autoRead", true)
+            if (!speech.has("mode") || speech.optString("mode") == "system") speech.put("mode", "auto")
+            store.set("speech_settings", speech.toString())
+            store.set(UI_PREFS_MARKER, "1")
+        } catch (_: Exception) { }
+    }
 
     private fun migrateLegacyData(store: LocalStore, seedItems: JSONArray) {
         try {
@@ -101,6 +125,7 @@ object SeedAssets {
     }
 
     fun ensureQuestions(context: Context, store: LocalStore) {
+        ensureBrightAutoReadPrefs(store)
         val existingCount = store.countQuestions()
         val packApplied = store.get(PACK_MARKER, "") == "1"
         if (existingCount > 0 && packApplied) return

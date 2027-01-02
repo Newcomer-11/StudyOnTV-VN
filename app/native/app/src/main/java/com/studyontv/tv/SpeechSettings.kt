@@ -10,8 +10,8 @@ internal object SpeechSettings {
 
     /** 兼容旧版：孩子配置尚未单独保存朗读偏好时，继承设备级 speech_settings 的历史值。 */
     internal fun resolveChildReadingPrefs(childConfig: JSONObject, legacySpeech: JSONObject): Pair<Boolean, String> {
-        val autoRead = if (childConfig.has("autoRead")) childConfig.optBoolean("autoRead", false)
-        else legacySpeech.optBoolean("autoRead", false)
+        val autoRead = if (childConfig.has("autoRead")) childConfig.optBoolean("autoRead", true)
+        else legacySpeech.optBoolean("autoRead", true)
         val rawScope = if (childConfig.has("readScope")) childConfig.optString("readScope")
         else legacySpeech.optString("readScope")
         val readScope = rawScope.takeIf { it in SpeechReader.READ_SCOPES } ?: "question"
